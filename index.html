@@ -619,8 +619,9 @@ canvas { width: 100%; height: 100%; display: block; mix-blend-mode: screen; touc
       </div>
 
       <div class="title-footer-group">
-        <div class="title-btn-group">
+<div class="title-btn-group">
           <button class="btn" id="btn-enter-game" onclick="playSynthPopSFX()">開始共鳴</button>
+          <button class="btn gold" id="btn-enter-hunt" onclick="playSynthPopSFX()">討伐戰</button>
           <button class="btn sub" id="btn-open-gallery" onclick="playSynthPopSFX()">回憶畫廊</button>
         </div>
       </div>
@@ -675,6 +676,19 @@ canvas { width: 100%; height: 100%; display: block; mix-blend-mode: screen; touc
         </div>
       </div>
     </div>
+    <!-- 選擇討伐巨獸彈窗 -->
+    <div id="modal-select-monster" class="overlay-modal" style="display: none;">
+      <div class="modal-card">
+        <h3 style="color: #f5a623;">選擇討伐 / 試煉目標</h3>
+        <div class="leader-grid" id="monster-list"></div>
+        <div id="monster-desc" style="font-size: 11px; color: #ddd; min-height: 56px; text-align: left; background: rgba(18, 24, 32, 0.85); padding: 8px; border-radius: 8px; margin-top: 6px; border: 1px solid rgba(245, 166, 35, 0.3);"></div>
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <button class="btn gold" id="btn-confirm-monster" style="flex: 1; margin-top: 0;" onclick="playSynthPopSFX()">展開討伐</button>
+          <button class="btn sub" id="btn-monster-back" style="flex: 1;" onclick="playSynthPopSFX()">重選隊長</button>
+        </div>
+      </div>
+    </div>
+
 
     <!-- 本局五元素配置彈窗 -->
     <div id="modal-match-brief" class="overlay-modal" style="display: none;">
@@ -682,7 +696,7 @@ canvas { width: 100%; height: 100%; display: block; mix-blend-mode: screen; touc
         <h3>Stage 1 角色配置</h3>
         <div id="brief-characters" style="display: flex; flex-direction: column; gap: 6px; text-align: left; max-height: 280px; overflow-y: auto; margin-top: 10px;"></div>
         <div style="display: flex; gap: 8px; margin-top: 14px;">
-          <button class="btn" id="btn-start-play" style="flex: 1; margin-top: 0;" onclick="playSynthPopSFX()">展開共鳴</button>
+          <button class="btn" id="btn-start-play" style="flex: 1; margin-top: 0;" onclick="playSynthPopSFX()">出擊</button>
           <button class="btn sub" id="btn-brief-back" style="flex: 1;" onclick="playSynthPopSFX()">返回首頁</button>
         </div>
       </div>
@@ -743,10 +757,14 @@ canvas { width: 100%; height: 100%; display: block; mix-blend-mode: screen; touc
       </div>
     </div>
 
-    <div id="modal-gallery" class="overlay-modal" style="display: none;">
+<div id="modal-gallery" class="overlay-modal" style="display: none;">
       <div class="modal-card" style="max-width: 380px;">
         <h3>回憶畫廊</h3>
-        <p style="font-size: 11px; color: #aaa; margin-top: 2px;">已解鎖的結局及專屬語錄</p>
+        <p id="gallery-subtitle" style="font-size: 11px; color: #aaa; margin-top: 2px;">已解鎖的結局及專屬語錄</p>
+        <div style="display: flex; gap: 8px; margin: 10px 0 4px;">
+          <button class="btn" id="tab-gallery-chars" style="flex: 1; padding: 6px 10px; font-size: 11px;" onclick="switchGalleryTab('chars'); playSynthPopSFX();">角色結局</button>
+          <button class="btn sub" id="tab-gallery-monsters" style="flex: 1; padding: 6px 10px; font-size: 11px;" onclick="switchGalleryTab('monsters'); playSynthPopSFX();">怪獸圖鑑</button>
+        </div>
         <div class="gallery-grid" id="gallery-container"></div>
         <button class="btn sub" id="btn-close-gallery" style="margin-top: 10px;" onclick="playSynthPopSFX()">返回首頁</button>
       </div>
@@ -1086,8 +1104,9 @@ function resetToTitleScreen() {
   document.getElementById('ending-stage-screen').style.display = 'none';
   document.getElementById('modal-result').style.display = 'none';
   document.getElementById('modal-stage-cheer').style.display = 'none';
-  document.getElementById('modal-match-brief').style.display = 'none';
+document.getElementById('modal-match-brief').style.display = 'none';
   document.getElementById('modal-select-leader').style.display = 'none';
+  document.getElementById('modal-select-monster').style.display = 'none';
   document.getElementById('modal-gallery').style.display = 'none';
   document.getElementById('modal-confirm-quit').style.display = 'none';
 
@@ -1608,7 +1627,218 @@ const CHARACTER_DATABASE = [
     endingText: '你身上沒有半點令人討厭的惡意，反倒有股使人安心的沉穩呢。辛苦了，我剛熬好一鍋藥草湯，雖然苦了點但對恢復精神很有幫助，快過來趁熱喝了吧。' 
   }
 ];
+/* ================= 16 隻巨獸與召喚獸討伐資料庫 ================= */
+const MONSTER_DATABASE = [
+  {
+    id: "firedragon", name: "熔岩龍",
+    tags: { chapter: ["無盡探途"], type: ["脈殤獸"] },
+    bgImage: "images/firedragon_bg.webp",
+    hp: 36000, skillInterval: 15, skillName: "熔核噴發", skillType: "bomb",
+    skillDesc: "落下 2 顆超載珠，並將盤面隨機 3 顆珠子轉變為熔岩龍珠。",
+    weakness: ["水屬性", "冰屬性", "leon"],
+    introDialogue: "「吼——！！滾燙的地脈熱浪正從火山口湧出，小心那些高熱超載珠！」",
+    desc: `盤踞於西方大陸維那嶺周邊的火山地帶。體型龐大、鱗甲堅硬且伴隨極高熱能，因捕獵活動嚴重威脅維那嶺領民安危並使地脈持續惡化，由現任領主萊昂・維那委託無盡元素探索隊前往火山展開討伐。`,
+    cleared: false
+  },
+  {
+    id: "icewolf", name: "以亞哈",
+    tags: { chapter: ["無盡探途"], type: ["脈殤獸"] },
+    bgImage: "images/icewolf_bg.webp",
+    hp: 38000, skillInterval: 15, skillName: "極寒白霜", skillType: "freeze",
+    skillDesc: "冰封盤面隨機 6 顆珠子，並將隨機 3 顆珠子轉變為以亞哈珠。",
+    weakness: ["火屬性", "garoz", "igrahhan"],
+    introDialogue: "「蒼白的狼神受狂暴地脈牽引而失控了，擊碎冰封替牠平息狂暴吧！」",
+    desc: `流傳於北方大陸「白原行族」與東方大陸「巴圖利亞」狼人村傳說中的白狼神。昔日曾與灰狼英雄巴薩查（犺）並肩作戰，在臨終前為壓制威脅選擇將意志沉入地脈之中；在《無盡探途》中，因受狂暴地脈牽引而失控化為脈殤獸，最終在無盡元素探索隊的合力下平息狂暴、迎來安息。`,
+    cleared: false
+  },
+  {
+    id: "mastiff", name: "迅焰獒",
+    tags: { chapter: ["無盡探途"], type: ["原生野獸"] },
+    bgImage: "images/mastiff_bg.webp",
+    hp: 26000, skillInterval: 13, skillName: "疾風奔襲", skillType: "wind",
+    skillDesc: "產生 1.5 秒暴風吹亂盤面，並將隨機 3 顆珠子轉變為迅焰獒珠。",
+    weakness: ["arc", "風屬性"],
+    introDialogue: "「橘白相間的疾影在山林間高速穿梭，跟上牠的奔馳節奏！」",
+    desc: `曾生活於北方大陸自然保留區山林中的原生犬科野獸，毛色呈橘白相間，生性擅長高速奔馳。在薄明之戰中受詛碼團的捕捉與非元素實驗中幾乎全數喪命，被外界宣告滅絕，僅有亞爾克轉化為震元素賦形者倖存下來。`,
+    cleared: false
+  },
+  {
+    id: "biolizard", name: "幽玄蜥",
+    tags: { chapter: ["無盡探途"], type: ["脈殤獸"] },
+    bgImage: "images/biolizard_bg.webp",
+    hp: 34000, skillInterval: 15, skillName: "腐蝕毒霧", skillType: "green",
+    skillDesc: "轉襲 4 顆吞噬珠（每 3 秒替巨獸回復 HP），並將 3 顆珠子轉變為幽玄蜥珠。",
+    weakness: ["grossa", "光屬性"],
+    introDialogue: "「盤踞在北方商道的幽玄蜥噴吐出腐蝕毒氣，快消除吞噬珠！」",
+    desc: `盤踞於北方大陸貿易商道上的強大脈殤獸。因阻斷了門戶港鎮與內陸聚落艾瑞拉之間的交通與商路，使霸潮盟老大格洛薩委託無盡元素探索隊前往討伐，最後成功為北方開闢商道。`,
+    cleared: false
+  },
+  {
+    id: "scarlettiger", name: "紅焰",
+    tags: { chapter: ["無盡探途"], type: ["召喚獸"] },
+    bgImage: "images/scarlettiger_bg.webp",
+    hp: 32000, skillInterval: 16, skillName: "炙火焰嵐", skillType: "bomb_gold",
+    skillDesc: "落下 1 顆超載珠、轉襲 2 顆黃金珠，並將 3 顆珠子轉變為紅焰珠。",
+    weakness: ["jareth", "lanlan"],
+    introDialogue: "「燃燒著熾熱火光的紅色巨虎現身了——展現出駕馭聖火的氣量吧！」",
+    desc: `流傳於星球上與尼爾桑大陸貓族村之間的守護神傳說，形象為燃燒著熾熱火光的紅色巨虎。貓族村世代將其奉為信仰並建有紅焰祭壇與聖地壁畫；在《無盡探途》中作為創哥強大的火光召喚獸現身，本傳裡嵐懶亦曾於貓族村夜空中顯現其火光之姿。`,
+    cleared: false
+  },
+  {
+    id: "toxicmoth", name: "窟磷瘠羅",
+    tags: { chapter: ["無盡探途"], type: ["脈殤獸"] },
+    bgImage: "images/toxicmoth_bg.webp",
+    hp: 36000, skillInterval: 14, skillName: "磷粉迷障", skillType: "blind_green",
+    skillDesc: "轉襲 10 顆幕盲珠與 2 顆吞噬珠，並將 3 顆珠子轉變為窟磷瘠羅珠。",
+    weakness: ["zarion", "rub", "光屬性"],
+    introDialogue: "「溶洞深淵的磷粉遮蔽了視線！用強光與共鳴驅散迷霧！」",
+    desc: `盤踞於巴圖利亞天然溶洞深淵中的巨型飛蛾型脈殤獸，當地獸人部族稱這類受地脈異變影響的怪物為「瘠羅」。因狐族信差哈格深入溶洞採集青光蕈時受到驚動而發動毒霧襲擊，最終被剛踏上巴圖利亞的無盡元素探索隊，藉由耀的強光爆發與劫的腐蝕權能聯手擊敗。`,
+    cleared: false
+  },
+  {
+    id: "worse", name: "沃斯",
+    tags: { chapter: ["薄明之戰", "再契選篇"], type: ["召喚獸"] },
+    bgImage: "images/worse_bg.webp",
+    hp: 35000, skillInterval: 15, skillName: "寂滅黑潮", skillType: "black",
+    skillDesc: "落下 3 顆黑質珠（無法消除的障礙），並將 3 顆珠子轉變為沃斯珠。",
+    weakness: ["volt", "光屬性"],
+    introDialogue: "「高純度的黑紫色寂滅能量凝聚成巨獸——頂住這股壓迫感！」",
+    desc: `弗爾特專屬的召喚獸，以高純度的黑紫色寂滅能量凝聚構築而成。在薄明之戰、市政廳防衛戰等場合曾被多次喚出參戰，憑藉充滿壓迫感的破壞力與能量攻勢作收尾的一擊。`,
+    cleared: false
+  },
+  {
+    id: "thornbeast", name: "怒棘獸",
+    tags: { chapter: ["再契選篇"], type: ["原生野獸"] },
+    bgImage: "images/thornbeast_bg.webp",
+    hp: 34000, skillInterval: 14, skillName: "萬刺齊發", skillType: "quake_black",
+    skillDesc: "落下 3 顆黑質珠伴隨震擊，並將 3 顆珠子轉變為怒棘獸珠。",
+    weakness: ["koushou", "冰屬性", "風屬性"],
+    introDialogue: "「猩紅雙眼鎖定了獵物！怒棘獸正準備爆射全身鋒利巨刺！」",
+    desc: `盤踞於城堡廢墟周邊的兇猛掠食者，擁有強健巨爪、猩紅雙眼以及厚重堅硬的鱗甲，全身布滿鋒利巨刺。受激怒時能將背、肩、尾部的尖刺萬箭齊發般爆射而出，甚至能自巨口凝聚高熱能量砲擊；在咬碎高翔的迴旋鏢後，最終被兩人聯手以樹根與風鎖束縛、剝落尖刺並接連施展火焚與冰封重擊討伐。`,
+    cleared: false
+  },
+  {
+    id: "sentinel", name: "哨衛",
+    tags: { chapter: ["再契選篇"], type: ["召喚獸"] },
+    bgImage: "images/sentinel_bg.webp",
+    hp: 28000, skillInterval: 12, skillName: "泥漿圍獵", skillType: "green",
+    skillDesc: "高頻率轉襲 4 顆吞噬珠，並將 3 顆珠子轉變為哨衛珠。",
+    weakness: ["kokumei", "火屬性"],
+    introDialogue: "「墨綠色的渾沌泥漿翻湧凝聚成狼形哨衛，展開高機動包圍！」",
+    desc: `克明透過權能召喚出的生物兵器，由墨綠色的渾沌泥漿翻湧凝聚而成。在第一次契選以及神域意識流中，克明皆曾呼喚大批狼形的泥漿哨衛進行高機動圍獵，即使遭擊碎亦能透過回流迅速重組數量。`,
+    cleared: false
+  },
+  {
+    id: "zepher", name: "瑟弗爾",
+    tags: { chapter: ["再契選篇"], type: ["脈殤獸"] },
+    bgImage: "images/zepher_bg.webp",
+    hp: 40000, skillInterval: 15, skillName: "荒蕪沙暴", skillType: "wind",
+    skillDesc: "引發 1.5 秒暴風漩渦，並將隨機 3 顆珠子轉變為瑟弗爾珠。",
+    weakness: ["rub", "水屬性"],
+    introDialogue: "「古代遺跡泰坦的石縫流瀉出蒼白光芒，狂暴的沙塵暴席捲而來！」",
+    desc: `在第二次契選中由劫召喚的高階契靈。外型宛如風化的古代遺跡泰坦，石縫間流動著蒼白光芒、雙眼空洞；象徵掌控荒蕪中的無窮智慧與資訊，具備驚人的攻擊力與沙塵暴破壞力。`,
+    cleared: false
+  },
+  {
+    id: "wasorm", name: "瓦索姆",
+    tags: { chapter: ["再契選篇"], type: ["脈殤獸"] },
+    bgImage: "images/wasorm_bg.webp",
+    hp: 45000, skillInterval: 16, skillName: "源能塌縮", skillType: "blackhole",
+    skillDesc: "製造 1.5 秒引力黑洞吸聚盤面，並將 3 顆珠子轉變為瓦索姆珠。",
+    weakness: ["ultima", "rub"],
+    introDialogue: "「巨型泰坦真核降臨戰場！壓倒性的引力場正扭曲整片盤面！」",
+    desc: `在第二次契選終局登場的巨型泰坦真核。劫在對決的關鍵時刻利用「共鳴石」改寫規則、反向強行奪取了阿爾提瑪的源能與抽牌機會，將這尊具壓倒性威能的存在召喚降臨，憑藉其一舉逆轉局勢。`,
+    cleared: false
+  },
+  {
+    id: "lagnor", name: "拉格諾",
+    tags: { chapter: ["再契選篇"], type: ["脈殤獸"] },
+    bgImage: "images/lagnor_bg.webp",
+    hp: 42000, skillInterval: 15, skillName: "崩岩破擊", skillType: "quake_black",
+    skillDesc: "落下 3 顆黑質珠與劇烈震動，並將 3 顆珠子轉變為拉格諾珠。",
+    weakness: ["volt", "proto", "土屬性"],
+    introDialogue: "「巨型石質泰坦踏碎大地，沉重的岩塊與震波迎面襲來！」",
+    desc: `在第二次契選以及尼爾桑南方離島礦坑戰役中登場的巨型石質泰坦，其體型巍峨、極具壓迫感。於南方小島的衝突中，最終被弗爾特與獸化覺醒「霸軀」的普洛特聯手擊碎化為石塊。`,
+    cleared: false
+  },
+  {
+    id: "lodestone", name: "羅德斯通",
+    tags: { chapter: ["再契選篇"], type: ["擬型怪獸"] },
+    bgImage: "images/lodestone_bg.webp",
+    hp: 34000, skillInterval: 14, skillName: "鬼影幻幕", skillType: "blind",
+    skillDesc: "將 10 顆珠子化為幕盲珠遮蔽外觀，並將 3 顆珠子轉變為羅德斯通珠。",
+    weakness: ["kage", "osae", "光屬性"],
+    introDialogue: "「歡迎來到夜辰奇境的鬼屋宅邸……在漆黑的迷霧中辨認出真實吧！」",
+    desc: `登場於「夜辰奇境」遊樂園鬼屋大宅邸設施中的存在。由誓奪爪盟的影利用變質權能化身擬態而成的鬼屋領主，以此設施與偽裝作為掩護，在暗中為制提供共鳴石的能源儲備。`,
+    cleared: false
+  },
+  {
+    id: "dirtywolfy", name: "汙濁狼-人型",
+    tags: { chapter: ["再契選篇"], type: ["不明"] },
+    bgImage: "images/dirtywolfy_bg.webp",
+    hp: 38000, skillInterval: 14, skillName: "濁劍突襲", skillType: "seal_black",
+    skillDesc: "落下 3 顆黑質珠、封印權能 4 秒，並將 3 顆珠子轉變為汙濁狼-人型珠。",
+    weakness: ["kulu", "tia", "deer"],
+    introDialogue: "「自嘯壁白狼神像裂縫滲出的暗影狼人舉起了影之巨劍！」",
+    desc: `自狼人神域「嘯壁」白狼神像裂縫滲出的暗影分靈。在意識流中向克爾、媞婭與鹿茲顯現為覆蓋灰黑硬毛的狼人姿態，能揮舞影之巨劍、並潛伏於對手的影子中發動帶有距離斥力懲罰的突襲。`,
+    cleared: false
+  },
+  {
+    id: "dirtywolf", name: "汙濁狼-獸型",
+    tags: { chapter: ["再契選篇"], type: ["不明"] },
+    bgImage: "images/dirtywolf_bg.webp",
+    hp: 39000, skillInterval: 14, skillName: "濁擊核爆", skillType: "bomb_green",
+    skillDesc: "落下 1 顆超載珠、轉襲 3 顆吞噬珠，並將 3 顆珠子轉變為汙濁狼-獸型珠。",
+    weakness: ["kokumei", "koushou"],
+    introDialogue: "「籠罩著青幽光芒的四足狼影發出不自然的跳幀低吼，暗影球正在凝聚！」",
+    desc: `自白狼神像內部封印鬆動後逸散的暗影殘影，在意識流中向克明與高翔顯現為通體如夜色凝聚、籠罩青幽光芒的四足野獸狼影。動作帶有不自然的跳幀感，能釋放影擊核爆與暗影球，甚至能模仿並生成大量泥漿狼分靈體展開圍攻。`,
+    cleared: false
+  },
+  {
+    id: "elezero", name: "紫電零式",
+    tags: { chapter: ["再契選篇"], type: ["機械獸"] },
+    bgImage: "images/elezero_bg.webp",
+    hp: 44000, skillInterval: 15, skillName: "雷磁砲", skillType: "gravity_black",
+    skillDesc: "落下 3 顆黑質珠與 1 秒重力反轉，並將 3 顆珠子轉變為紫電零式珠。",
+    weakness: ["osae", "arc", "雷屬性"],
+    introDialogue: "「無垠號空投組件磁力合體完成！紫電零式的雷磁砲已鎖定目標！」",
+    desc: `制於第五次契選中，透過飛空艇「無垠號」空投組件並以磁力在半空組合而成的重裝機械狼。機身披覆深紫色合金裝甲，脖頸圍繞深褐色鋼毛，尾端生有金色倒鉤尾刃；載具上刻有共鳴石發動陣勢，能釋放狂暴的地脈壓與雷磁砲。`,
+    cleared: false
+  }
+];
 
+let gameMode = 'RESONANCE'; // 'RESONANCE' (原共鳴模式) 或 'HUNT' (16隻巨獸討伐模式)
+let huntStage = 1;          // 討伐戰階段 (1 或 2)
+let selectedMonster = MONSTER_DATABASE[0];
+let monsterMaxHp = 54000;
+let monsterCurrentHp = 54000;
+let monsterActionTimer = 12;
+const HUNT_SAVE_KEY = 'INFINITY_ELEMENTS_HUNT_SAVE';
+
+// 套用數值調整：基礎血量 1.5 倍、干擾冷卻減少 4 秒
+MONSTER_DATABASE.forEach(m => {
+  m.hp = Math.round(m.hp * 1.5);
+  m.skillInterval = Math.max(4, (m.skillInterval || 15) - 4);
+  m.color = '#3e2723';
+  m.border = '#f5a623';
+});
+
+function saveHuntProgress() {
+  try {
+    const clearedIds = MONSTER_DATABASE.filter(m => m.cleared).map(m => m.id);
+    localStorage.setItem(HUNT_SAVE_KEY, JSON.stringify(clearedIds));
+  } catch (e) {}
+}
+
+function loadHuntProgress() {
+  try {
+    const raw = localStorage.getItem(HUNT_SAVE_KEY);
+    if (!raw) return;
+    const clearedIds = JSON.parse(raw);
+    MONSTER_DATABASE.forEach(m => { m.cleared = clearedIds.includes(m.id); });
+  } catch (e) {}
+}
+loadHuntProgress();
 /* ================= 本地儲存 (localStorage) 持久化進度 ================= */
 const SAVE_KEY = 'INFINITY_ELEMENTS_CHAIN_BURST_SAVE';
 
@@ -1908,6 +2138,9 @@ CHARACTER_DATABASE.forEach(c => {
   charImageCache[c.id] = createHiResAvatarCache(c, false);
   charImageCache[c.id + '_special'] = createHiResAvatarCache(c, true);
 });
+MONSTER_DATABASE.forEach(m => {
+  charImageCache[m.id] = createHiResAvatarCache(m, false);
+});
 
 /* ================= 階段角色抽選邏輯 ================= */
 function shuffleArray(arr) {
@@ -2012,6 +2245,19 @@ function updateTrackersUI(charId) {
 /* ================= UI 事件綁定 ================= */
 document.getElementById('btn-enter-game').onclick = () => {
   playSynthPopSFX();
+  gameMode = 'RESONANCE';
+  document.getElementById('title-screen').style.display = 'none';
+  openGameGuide(() => {
+    document.getElementById('modal-game-guide').style.display = 'none';
+    document.getElementById('modal-select-leader').style.display = 'flex';
+    gameStatus = 'SELECTING';
+    renderLeaderSelection();
+  });
+};
+
+document.getElementById('btn-enter-hunt').onclick = () => {
+  playSynthPopSFX();
+  gameMode = 'HUNT';
   document.getElementById('title-screen').style.display = 'none';
   openGameGuide(() => {
     document.getElementById('modal-game-guide').style.display = 'none';
@@ -2067,6 +2313,14 @@ function refreshLeaderDetails() {
   const variantBox = document.getElementById('variant-box');
   const variantSelector = document.getElementById('variant-selector');
 
+  // 討伐模式：不顯示關卡門檻與挑戰分支，僅顯示角色與權能說明
+  if (gameMode === 'HUNT') {
+    variantBox.style.display = 'none';
+    selectedVariant = null;
+    descEl.innerHTML = `<strong>${selectedLeader.name} (${selectedLeader.element}｜${selectedLeader.roleType || '能力者'})</strong><br>${selectedLeader.desc}`;
+    return;
+  }
+
   if (selectedLeader.variants && selectedLeader.variants.length > 0) {
     variantBox.style.display = 'block';
     variantSelector.innerHTML = '';
@@ -2117,6 +2371,65 @@ function updateVariantDescText() {
 document.getElementById('btn-confirm-leader').onclick = () => {
   playSynthPopSFX();
   document.getElementById('modal-select-leader').style.display = 'none';
+  if (gameMode === 'HUNT') {
+    document.getElementById('modal-select-monster').style.display = 'flex';
+    renderMonsterSelection();
+  } else {
+    setupMatchPool(1);
+    showMatchBrief();
+  }
+};
+
+function renderMonsterSelection() {
+  const listEl = document.getElementById('monster-list');
+  const descEl = document.getElementById('monster-desc');
+  listEl.innerHTML = '';
+
+  MONSTER_DATABASE.forEach(m => {
+    const item = document.createElement('div');
+    item.className = `leader-item ${m.id === selectedMonster.id ? 'selected' : ''}`;
+    item.innerHTML = `
+      <img src="images/${m.id}.webp" onerror="this.src='${m.bgImage}'" class="leader-avatar-thumb" style="border-color: #f5a623;">
+      <div style="font-weight:bold; font-size:11px; color:#fff;">${m.name}</div>
+      <div style="font-size:9px; color:#ffb74d;">${m.tags.type[0]}</div>
+      ${m.cleared ? '<span class="clear-badge">★ 已完成</span>' : ''}
+    `;
+    item.onclick = () => {
+      playSynthPopSFX();
+      selectedMonster = m;
+      renderMonsterSelection();
+    };
+    listEl.appendChild(item);
+  });
+
+  const weakNames = (selectedMonster.weakness || []).map(w => {
+    const charMatch = CHARACTER_DATABASE.find(c => c.id === w);
+    return charMatch ? charMatch.name : w;
+  }).join(' / ');
+
+const hp1 = selectedMonster.hp;
+  const hp2 = Math.round(selectedMonster.hp * 1.6);
+  const cd1 = selectedMonster.skillInterval;
+  const cd2 = Math.max(3, cd1 - 3);
+
+  descEl.innerHTML = `
+    <strong style="color:#f5a623;">${selectedMonster.name}</strong>【${selectedMonster.tags.type[0]}】<br>
+    <span style="color:#45f3ff;">Stage 1 HP：${hp1} (冷卻 ${cd1}s) ｜ Stage 2 HP：${hp2} (冷卻 ${cd2}s)</span><br>
+    <span style="color:#ff8a65;">【${selectedMonster.skillName}】${selectedMonster.skillDesc}</span><br>
+    <span style="color:#ffd700;">弱點共鳴 (+30%)：${weakNames || '無'}</span>
+  `;
+}
+
+document.getElementById('btn-monster-back').onclick = () => {
+  playSynthPopSFX();
+  document.getElementById('modal-select-monster').style.display = 'none';
+  document.getElementById('modal-select-leader').style.display = 'flex';
+};
+
+document.getElementById('btn-confirm-monster').onclick = () => {
+  playSynthPopSFX();
+  document.getElementById('modal-select-monster').style.display = 'none';
+  huntStage = 1;
   setupMatchPool(1);
   showMatchBrief();
 };
@@ -2158,9 +2471,14 @@ document.getElementById('btn-start-play').onclick = () => {
   playSynthPopSFX();
   document.getElementById('modal-match-brief').style.display = 'none';
   document.getElementById('app-body').classList.add('playing-active');
-  currentStage = 1;
-  totalGameScore = 0;
-  startStage(currentStage, false);
+  if (gameMode === 'HUNT') {
+    huntStage = 1;
+    startHuntStage(1, false);
+  } else {
+    currentStage = 1;
+    totalGameScore = 0;
+    startStage(currentStage, false);
+  }
 };
 
 document.getElementById('btn-cheer-back').onclick = () => {
@@ -2193,17 +2511,19 @@ document.getElementById('btn-quit-confirm').onclick = () => {
   resetToTitleScreen();
 };
 let currentGuidePage = 1;
-const totalGuidePages = 4;
+let totalGuidePages = 4;
 let guideActionCallback = null;
 
 function openGameGuide(onCloseCallback) {
   guideActionCallback = onCloseCallback;
   currentGuidePage = 1;
+  totalGuidePages = (gameMode === 'HUNT') ? 1 : 4;
   renderGuidePage();
   document.getElementById('modal-game-guide').style.display = 'flex';
 }
 
 function renderGuidePage() {
+  const titleEl = document.getElementById('guide-title');
   const contentBox = document.getElementById('guide-content-box');
   const pageIndicator = document.getElementById('guide-page-indicator');
   const prevBtn = document.getElementById('guide-prev-btn');
@@ -2219,6 +2539,24 @@ function renderGuidePage() {
   } else {
     actionBtn.innerText = '略過說明';
   }
+
+  // 討伐模式：獨立顯示單頁「討伐指南」
+  if (gameMode === 'HUNT') {
+    titleEl.innerText = '討伐指南';
+    titleEl.style.color = '#f5a623';
+    contentBox.innerHTML = `
+      <div style="font-weight:bold; color:#f5a623; margin-bottom:6px;">【討伐戰・注意事項】</div>
+      <p style="font-size:11px; margin-bottom:6px;">• <strong>二階段討伐</strong>：共分為 2 關，Stage 2 巨獸血量提升為 <strong>1.6 倍</strong>，且干擾冷卻再縮短 <strong>3 秒</strong>。</p>
+      <p style="font-size:11px; margin-bottom:6px;">• <strong>屬性與角色弱點</strong>：選用巨獸弱點對應的隊長或元素屬性出戰，每次消除將造成 <strong>1.3 倍暴擊傷害</strong>。</p>
+      <p style="font-size:11px; margin-bottom:6px;">• <strong>巨獸珠轉變干擾</strong>：巨獸發動干擾時會將盤中隨機 <strong>3 顆珠子轉變為該怪獸珠</strong>佔據空間，需集滿 3 顆相連才可正常點擊消除。</p>
+      <p style="font-size:11px;">• <strong>負面扣血反噬</strong>：場上吞噬珠扣分或超載珠引爆時，會轉化為巨獸的回復量。</p>
+    `;
+    return;
+  }
+
+  // 原共鳴模式：僅顯示原本的 4 頁「共鳴指南」
+  titleEl.innerText = '共鳴指南';
+  titleEl.style.color = '#ff9800';
 
   let html = '';
   switch (currentGuidePage) {
@@ -2346,6 +2684,285 @@ function calculateStageTarget(stage) {
   if (stage === 1) return base;
   if (stage === 2) return Math.floor(base * 1.5);
   return Math.floor(base * 2.0);
+}
+function startHuntStage(stage = 1, shouldReshuffle = true) {
+  huntStage = stage;
+  if (stage === 1) {
+    hasClearedAnyStageInCurrentRun = false;
+    totalRemainingTime = 0;
+  }
+  resizeBoard();
+  balls.forEach(b => World.remove(world, b));
+  balls.length = 0;
+  clearAllActiveEffects();
+
+  currentScore = 0;
+  const hpMultiplier = (stage === 2) ? 1.6 : 1.0;
+  monsterMaxHp = Math.round(selectedMonster.hp * hpMultiplier);
+  monsterCurrentHp = monsterMaxHp;
+
+  const currentCd = (stage === 2)
+    ? Math.max(3, selectedMonster.skillInterval - 3)
+    : selectedMonster.skillInterval;
+  monsterActionTimer = currentCd;
+
+  manualDropRemaining = 3;
+  btnManualDropEl.innerText = `流星火彈 (${manualDropRemaining})`;
+  btnManualDropEl.disabled = false;
+  btnManualDropEl.style.opacity = '1';
+
+  barrierItemRemaining = 1;
+  btnUseBarrierEl.innerText = `震巖流！ (${barrierItemRemaining})`;
+  btnUseBarrierEl.disabled = false;
+  btnUseBarrierEl.style.opacity = '1';
+
+  document.getElementById('stage-badge').innerText = `Stage ${stage}/2`;
+  document.getElementById('target-desc-label').innerHTML = `${selectedMonster.name} HP: <span id="score-text">${monsterCurrentHp}</span> / <span id="target-score">${monsterMaxHp}</span>`;
+  document.getElementById('score-progress').style.width = '100%';
+  document.getElementById('score-progress').style.background = 'linear-gradient(90deg, #e53935, #ff9800)';
+
+  if (shouldReshuffle) {
+    setupMatchPool(stage);
+  }
+
+  timeRemaining = GAME_DURATION;
+  updateTimerDisplay();
+  setGlobalBackground(selectedMonster.bgImage, true, true);
+
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (gameStatus === 'PLAYING') {
+      timeRemaining--;
+      updateTimerDisplay();
+
+      // 巨獸蓄力干擾倒數
+      monsterActionTimer--;
+      if (monsterActionTimer <= 0) {
+        triggerMonsterSkill(selectedMonster);
+        monsterActionTimer = currentCd;
+      }
+
+      if (timeRemaining <= 0) {
+        gameFail(`未能在時間內擊敗【${selectedMonster.name}】。`);
+      }
+    }
+  }, 1000);
+
+  // 關卡下方講話的角色改為同行隊長
+  const stagePrompt = (stage === 1)
+    ? `「前方就是【${selectedMonster.name}】！看準時機連鎖消除，一起壓制牠吧！」`
+    : `「${selectedMonster.name}進入狂暴狀態、力量大幅提升了！別退縮，跟我一鼓作氣拿下牠！」`;
+  setDialogue(selectedLeader.name, stagePrompt);
+
+  gameStatus = 'PLAYING';
+  spawnOpeningWave(MAX_BALLS);
+}
+
+function damageMonster(dmg, isWeakness = false) {
+  if (gameStatus !== 'PLAYING') return;
+  monsterCurrentHp = Math.max(0, monsterCurrentHp - dmg);
+  document.getElementById('score-text').innerText = monsterCurrentHp;
+  const pct = Math.max(0, (monsterCurrentHp / monsterMaxHp) * 100);
+  document.getElementById('score-progress').style.width = `${pct}%`;
+
+  // 頂部中央跳出紅色負號傷害數字（傳入負數 -dmg）
+  addFloatingScore(VIRTUAL_WIDTH / 2, 55, -dmg, isWeakness ? '#ffd700' : '#ff5252', isWeakness);
+  screenShakeTimer = isWeakness ? 0.25 : 0.12;
+
+  if (monsterCurrentHp <= 0) {
+    handleHuntStageClear();
+  }
+}
+
+function handleHuntStageClear() {
+  hasClearedAnyStageInCurrentRun = true;
+  totalRemainingTime += timeRemaining;
+  clearAllActiveEffects();
+
+  if (huntStage < 2) {
+    gameStatus = 'STAGE_CLEARED';
+    if (timerInterval) clearInterval(timerInterval);
+
+    const nextHp = Math.round(selectedMonster.hp * 1.6);
+    const cheerModal = document.getElementById('modal-stage-cheer');
+    document.getElementById('cheer-stage-title').innerText = `Stage 1 壓制成功！ (Stage 2 目標 HP: ${nextHp})`;
+    document.getElementById('cheer-speaker').innerText = selectedLeader.name;
+
+    const cheerMsg = (selectedLeader.cheers && selectedLeader.cheers[0])
+      ? selectedLeader.cheers[0]
+      : `「幹得漂亮！【${selectedMonster.name}】正準備發動更猛烈的反撲，調整好呼吸迎接第二階段！」`;
+    document.getElementById('cheer-text').innerText = `「${cheerMsg}」`;
+
+    setupMatchPool(2);
+
+    const previewEl = document.getElementById('next-stage-preview');
+    previewEl.innerHTML = '';
+    currentMatchChars.forEach(c => {
+      const isLdr = (c.id === selectedLeader.id);
+      const row = document.createElement('div');
+      row.style.display = 'flex'; row.style.alignItems = 'center'; row.style.gap = '8px'; row.style.padding = '4px 6px'; row.style.borderLeft = `3px solid ${c.border}`; row.style.background = 'rgba(0,0,0,0.35)';
+      row.innerHTML = `
+        <img src="images/${c.id}.webp" onerror="this.src='images/background.webp'" style="width:28px; height:28px; border-radius:50%; object-fit:cover; border:1px solid ${c.border}; flex-shrink:0;">
+        <div>
+          <div style="font-weight:bold; font-size:11px; color:#fff;">${c.name} ${isLdr ? '<span style="color:#ff5722;">[同行隊長]</span>' : ''}</div>
+          <div style="font-size:10px; color:#38bdf8; font-weight:bold;">${c.element} ｜ ${c.roleType || '能力者'}</div>
+          <div style="font-size:10px; color:#aaa;">${c.effectDesc || c.desc}</div>
+        </div>
+      `;
+      previewEl.appendChild(row);
+    });
+
+    const btnNextStage = document.getElementById('btn-next-stage');
+    const btnCheerBack = document.getElementById('btn-cheer-back');
+    btnNextStage.disabled = true;
+    btnCheerBack.disabled = true;
+    btnNextStage.innerText = '繼續推進 (1s)';
+    btnCheerBack.innerText = '返回首頁 (1s)';
+
+    setTimeout(() => {
+      btnNextStage.disabled = false;
+      btnCheerBack.disabled = false;
+      btnNextStage.innerText = '繼續推進';
+      btnCheerBack.innerText = '返回首頁';
+    }, 1500);
+
+    cheerModal.style.display = 'flex';
+
+    btnNextStage.onclick = () => {
+      playSynthPopSFX();
+      if (btnNextStage.disabled) return;
+      cheerModal.style.display = 'none';
+      startHuntStage(2, false);
+    };
+
+    btnCheerBack.onclick = () => {
+      playSynthPopSFX();
+      if (btnCheerBack.disabled) return;
+      cheerModal.style.display = 'none';
+      hasClearedAnyStageInCurrentRun = false;
+      resetToTitleScreen();
+    };
+  } else {
+    huntWin();
+  }
+}
+
+function triggerMonsterSkill(monster) {
+  if (isNegativeSealActive) {
+    showBanner(`【恆定】成功抵擋了 ${monster.name} 的「${monster.skillName}」！`);
+    return;
+  }
+  showBanner(`【${monster.name}・${monster.skillName}】發動！`);
+  screenShakeTimer = 0.4;
+
+  // 從盤面現有的普通角色珠中隨機挑選 3 顆，直接轉變為該怪獸珠（分散卡位）
+  const candidates = balls.filter(b => 
+    !b.isSpecialOrb && 
+    !b.isAttributePending && 
+    b.charData.id !== monster.id
+  );
+  const picked = candidates.sort(() => Math.random() - 0.5).slice(0, 3);
+  picked.forEach(b => {
+    b.charData = monster;
+    // 清除原本的特殊狀態，確保成為純粹的怪獸珠
+    b.isGoldBall = false;
+    b.isFrenzy = false;
+    b.isHourglass = false;
+    createVFX(b.position.x, b.position.y, '#f5a623', 12);
+  });
+
+  switch (monster.skillType) {
+    case 'bomb':
+      for (let i = 0; i < 2; i++) {
+        spawnSingleBall(Math.random() * (VIRTUAL_WIDTH - 80) + 40, -30, getRandomWeightedChar(), false, false, false, false, false, false, false, false, false, true);
+      }
+      break;
+    case 'bomb_gold':
+      spawnSingleBall(Math.random() * (VIRTUAL_WIDTH - 80) + 40, -30, getRandomWeightedChar(), false, false, false, false, false, false, false, false, false, true);
+      const cleanG = balls.filter(b => !b.isSpecialOrb && !b.isGoldBall);
+      cleanG.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => { b.isGoldBall = true; });
+      break;
+    case 'freeze':
+      balls.filter(b => !b.isSpecialOrb && !b.isFrozenBall).sort(() => Math.random() - 0.5).slice(0, 6).forEach(b => { b.isFrozenBall = true; });
+      break;
+    case 'green':
+      balls.filter(b => !b.isSpecialOrb && !b.isGreenBall).sort(() => Math.random() - 0.5).slice(0, 4).forEach(b => { b.isGreenBall = true; });
+      break;
+    case 'blind':
+    case 'blind_green':
+      balls.filter(b => !b.isSpecialOrb && !b.isBlindBlack).sort(() => Math.random() - 0.5).slice(0, 10).forEach(b => { b.isBlindBlack = true; });
+      if (monster.skillType === 'blind_green') {
+        balls.filter(b => !b.isSpecialOrb && !b.isGreenBall).sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => { b.isGreenBall = true; });
+      }
+      break;
+    case 'wind':
+      windCenter = { x: VIRTUAL_WIDTH / 2, y: VIRTUAL_HEIGHT * 0.65 };
+      windStormTimer = 1.5;
+      break;
+    case 'blackhole':
+      blackHolePos = { x: VIRTUAL_WIDTH / 2, y: VIRTUAL_HEIGHT * 0.45 };
+      blackHoleTimer = 1.5;
+      break;
+    case 'quake_black':
+    case 'gravity_black':
+    case 'seal_black':
+    case 'black':
+      for (let i = 0; i < 3; i++) {
+        spawnSingleBall(Math.random() * (VIRTUAL_WIDTH - 80) + 40, -30, getRandomWeightedChar(), false, true);
+      }
+      if (monster.skillType === 'gravity_black') {
+        engine.gravity.y = -BASE_GRAVITY;
+        gravityEffectTimer = 1.0;
+      } else if (monster.skillType === 'seal_black') {
+        isSkillSealActive = true;
+        skillSealTimer = 4.0;
+      }
+      break;
+    case 'bomb_green':
+      spawnSingleBall(Math.random() * (VIRTUAL_WIDTH - 80) + 40, -30, getRandomWeightedChar(), false, false, false, false, false, false, false, false, false, true);
+      balls.filter(b => !b.isSpecialOrb && !b.isGreenBall).sort(() => Math.random() - 0.5).slice(0, 3).forEach(b => { b.isGreenBall = true; });
+      break;
+  }
+}
+
+function huntWin() {
+  endGameSession();
+  clearAllActiveEffects();
+  totalRemainingTime += timeRemaining;
+  selectedMonster.cleared = true;
+  saveHuntProgress();
+
+  const resModal = document.getElementById('modal-result');
+  const rankBadgeEl = document.getElementById('result-rank-badge');
+  resModal.style.display = 'flex';
+  document.getElementById('result-title').innerText = `【${selectedMonster.name}】討伐成功！`;
+  document.getElementById('result-title').style.color = '#f5a623';
+
+  const rank = totalRemainingTime >= 240 ? 'S' : (totalRemainingTime >= 140 ? 'A' : 'B');
+  rankBadgeEl.innerText = rank;
+  rankBadgeEl.style.color = '#ffd700';
+  rankBadgeEl.style.borderColor = '#ffd700';
+
+  const m = Math.floor(totalRemainingTime / 60);
+  const s = totalRemainingTime % 60;
+  document.getElementById('result-cg-tag').style.display = 'block';
+  document.getElementById('result-cg-tag').innerText = `【解鎖巨獸檔案：${selectedMonster.name}】`;
+  document.getElementById('result-detail').innerText = `出戰隊長：${selectedLeader.name}\n兩關總剩餘時間：${m}分${String(s).padStart(2, '0')}秒`;
+
+  document.getElementById('btn-proceed-to-cg').innerText = '檢視巨獸檔案';
+  document.getElementById('btn-proceed-to-cg').onclick = () => {
+    playSynthPopSFX();
+    resModal.style.display = 'none';
+    endingScreen.style.display = 'flex';
+    btnEndingBackHome.style.display = 'none';
+    isTypingFinished = false;
+    bgDarkOverlay.classList.remove('active');
+    endingBg.style.backgroundImage = `url("${selectedMonster.bgImage}"), linear-gradient(135deg, #10141d 0%, #0b0c10 100%)`;
+    endingBg.className = 'bg-pan-horizontal';
+    endingSpeaker.innerText = `${selectedMonster.name}（${selectedMonster.tags.type[0]}）`;
+    fullEndingDialogue = selectedMonster.desc;
+    startTypewriterEffect(fullEndingDialogue);
+  };
 }
 
 function startStage(stage, shouldReshuffle = true) {
@@ -3273,8 +3890,9 @@ function executeSingleSkill(orb) {
 canvas.addEventListener('pointerdown', e => handleTap(getPointerCoord(e)));
 
 function addFloatingScore(x, y, points, color = '#ffffff', isCritical = false) {
+  const formattedText = points < 0 ? `${points}` : `+${points}`;
   floatingScores.push({
-    x: x, y: y, text: `+${points}`, color: color, life: 1.0, scale: isCritical ? 1.85 : 1.4, vy: -1.6, isCritical
+    x: x, y: y, text: formattedText, color: color, life: 1.0, scale: isCritical ? 1.85 : 1.4, vy: -1.6, isCritical
   });
 }
 
@@ -3840,7 +4458,22 @@ function executeElimination(chain) {
     if (idx !== -1) balls.splice(idx, 1);
   });
 
-  updateScore(gained);
+if (gameMode === 'HUNT') {
+    const isWeakness = selectedMonster.weakness && (
+      selectedMonster.weakness.includes(selectedLeader.id) ||
+      selectedMonster.weakness.includes(selectedLeader.element)
+    );
+    const finalDamage = isWeakness ? Math.floor(gained * 1.3) : gained;
+
+    chainLasers.push({
+      points: [{ x: avgX, y: avgY }, { x: VIRTUAL_WIDTH / 2, y: 24 }],
+      color: isWeakness ? '#ffd700' : chain[0].charData.border,
+      life: 1.2
+    });
+    damageMonster(finalDamage, isWeakness);
+  } else {
+    updateScore(gained);
+  }
   setTimeout(() => refillBalls(MAX_BALLS), 450);
 }
 
@@ -3869,12 +4502,21 @@ function triggerMilestone(charId) {
 }
 
 function updateScore(delta) {
+  if (gameMode === 'HUNT') {
+    // 討伐模式下若吃到扣分（如吞噬珠或炸彈），改為幫巨獸回復少量 HP
+    if (delta < 0) {
+      monsterCurrentHp = Math.min(monsterMaxHp, monsterCurrentHp + Math.abs(delta));
+      document.getElementById('score-text').innerText = monsterCurrentHp;
+      document.getElementById('score-progress').style.width = `${(monsterCurrentHp / monsterMaxHp) * 100}%`;
+    }
+    return;
+  }
   currentScore = Math.max(0, currentScore + delta);
   totalGameScore = Math.max(0, totalGameScore + delta);
   
   const isSkillCountGoal = selectedVariant && selectedVariant.goalType === 'skillCount';
 
-  if (!isSkillCountGoal) {
+if (!isSkillCountGoal) {
     document.getElementById('score-text').innerText = currentScore;
     const pct = Math.min(100, (currentScore / stageTargetScore) * 100);
     document.getElementById('score-progress').style.width = `${pct}%`;
@@ -3995,6 +4637,12 @@ let totalRemainingTime = 0;
 
 function gameWin() {
   endGameSession();
+  document.getElementById('btn-proceed-to-cg').innerText = '進入結局賞析';
+  document.getElementById('btn-proceed-to-cg').onclick = () => {
+    playSynthPopSFX();
+    document.getElementById('modal-result').style.display = 'none';
+    launchEndingPresentation(selectedLeader, selectedVariant);
+  };
   
   totalRemainingTime += timeRemaining;
 
@@ -4136,11 +4784,30 @@ btnEndingBackHome.onclick = () => { playSynthPopSFX(); resetToTitleScreen(); };
 
 const galleryModal = document.getElementById('modal-gallery');
 const galleryContainer = document.getElementById('gallery-container');
+let currentGalleryTab = 'chars';
+
+function switchGalleryTab(tab) {
+  currentGalleryTab = tab;
+  const charBtn = document.getElementById('tab-gallery-chars');
+  const monBtn = document.getElementById('tab-gallery-monsters');
+  const subtitleEl = document.getElementById('gallery-subtitle');
+
+  if (tab === 'chars') {
+    charBtn.className = 'btn';
+    monBtn.className = 'btn sub';
+    subtitleEl.innerText = '已解鎖的角色結局及專屬語錄';
+  } else {
+    charBtn.className = 'btn sub';
+    monBtn.className = 'btn gold';
+    subtitleEl.innerText = '已討伐解鎖的巨獸檔案與生態紀錄';
+  }
+  renderGallery();
+}
 
 document.getElementById('btn-open-gallery').onclick = () => {
   playSynthPopSFX();
   document.getElementById('title-screen').style.display = 'none';
-  renderGallery();
+  switchGalleryTab('chars');
   galleryModal.style.display = 'flex';
 };
 document.getElementById('btn-close-gallery').onclick = () => {
@@ -4151,6 +4818,37 @@ document.getElementById('btn-close-gallery').onclick = () => {
 
 function renderGallery() {
   galleryContainer.innerHTML = '';
+
+  if (currentGalleryTab === 'monsters') {
+    MONSTER_DATABASE.forEach(m => {
+      const card = document.createElement('div');
+      card.className = `gallery-card ${m.cleared ? 'unlocked' : 'locked'}`;
+      card.innerHTML = `
+        <img src="images/${m.id}.webp" onerror="this.src='${m.bgImage}'" class="leader-avatar-thumb" style="border-color: #f5a623;">
+        <div style="font-size:12px; font-weight:bold; color:#fff;">${m.name}</div>
+        <div style="font-size:10px; color:#ffb74d; margin-top:2px;">${m.tags.type[0]}</div>
+        <div style="font-size:10px; color:${m.cleared ? '#45f3ff' : '#666'}; margin-top:6px;">${m.cleared ? '★ 檢視檔案' : '[未解鎖] 尚未討伐'}</div>
+      `;
+      if (m.cleared) {
+        card.onclick = () => {
+          playSynthPopSFX();
+          galleryModal.style.display = 'none';
+          endingScreen.style.display = 'flex';
+          btnEndingBackHome.style.display = 'none';
+          isTypingFinished = false;
+          bgDarkOverlay.classList.remove('active');
+          endingBg.style.backgroundImage = `url("${m.bgImage}"), linear-gradient(135deg, #10141d 0%, #0b0c10 100%)`;
+          endingBg.className = 'bg-pan-horizontal';
+          endingSpeaker.innerText = `${m.name}（${m.tags.type[0]}）`;
+          fullEndingDialogue = m.desc;
+          startTypewriterEffect(fullEndingDialogue);
+        };
+      }
+      galleryContainer.appendChild(card);
+    });
+    return;
+  }
+
   CHARACTER_DATABASE.forEach(c => {
     if (c.variants) {
       c.variants.forEach(v => {
