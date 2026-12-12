@@ -4,6 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>無限元素 - Chain Burst</title>
+    <meta name="description" content="連鎖消除小遊戲：選擇隊長展開共鳴與討伐戰，解鎖角色結局與巨獸檔案。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="《無限元素》">
+    <meta property="og:title" content="《無限元素》Chain Burst">
+    <meta property="og:description" content="連鎖消除小遊戲：選擇隊長展開共鳴與討伐戰，解鎖角色結局與巨獸檔案。">
+    <meta property="og:url" content="https://rhoxdra.github.io/Eletsum/">
+    <meta property="og:image" content="https://rhoxdra.github.io/intro/images/og-banner.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="《無限元素》Chain Burst">
+    <meta name="twitter:description" content="連鎖消除小遊戲：選擇隊長展開共鳴與討伐戰，解鎖角色結局與巨獸檔案。">
+    <meta name="twitter:image" content="https://rhoxdra.github.io/intro/images/og-banner.webp">
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EJ6S8VYWPY"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-EJ6S8VYWPY');
+</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
   <style>
@@ -777,6 +796,10 @@ canvas { width: 100%; height: 100%; display: block; mix-blend-mode: screen; touc
   <div id="ending-bg"></div>
   <div id="ending-top-hud">
     <button class="btn sub" id="btn-ending-back-home" style="margin: 0; padding: 6px 14px; font-size: 12px; display: none;" onclick="playSynthPopSFX()">返回主選單</button>
+    <span id="ending-exit-links" style="display: none; margin-left: 8px;">
+      <a class="btn sub" style="margin: 0; padding: 6px 14px; font-size: 12px; text-decoration: none;" target="_blank" rel="noopener noreferrer" href="https://rhoxdra.github.io/endless-element-quiz/" onclick="gtag('event', 'Link_Click', {'link_name': 'partner_quiz', 'link_category': 'game', 'source': 'chain_burst_ending', 'item_name': selectedLeader.name, 'item_id': selectedLeader.id, 'item_type': 'character'});">測契合角色</a>
+      <a class="btn sub" style="margin: 0; padding: 6px 14px; font-size: 12px; text-decoration: none;" target="_blank" rel="noopener noreferrer" href="https://myship.7-11.com.tw/general/detail/GM2608074156966" onclick="gtag('event', 'Shop711_Click', {'source': 'chain_burst_ending', 'item_name': selectedLeader.name, 'item_id': selectedLeader.id, 'item_type': 'character'});">官方周邊</a>
+    </span>
   </div>
   <div id="ending-dialogue-container">
     <div id="ending-dialogue-box" onclick="playSynthPopSFX()">
@@ -932,6 +955,7 @@ function updatePlayControlUI() {
 function selectAndPlayTrack(index) {
     initAudioContext();
     currentTrackIndex = index;
+    gtag('event', 'Music_Play', { 'item_name': playlist[index].title, 'item_type': 'music', 'source': 'chain_burst'});
     loadTrack(currentTrackIndex);
 
     const audio = document.getElementById('bgm-audio');
@@ -1891,6 +1915,14 @@ loadGameProgress();
 /* ================= 遊戲運行核心狀態 ================= */
 let selectedLeader = CHARACTER_DATABASE[0];
 let selectedVariant = selectedLeader.variants ? selectedLeader.variants[0] : null;
+try {
+  const leaderParam = new URLSearchParams(location.search).get('leader');
+  const leaderMatch = leaderParam && CHARACTER_DATABASE.find(c => c.id === leaderParam);
+  if (leaderMatch) {
+    selectedLeader = leaderMatch;
+    selectedVariant = (selectedLeader.variants && selectedLeader.variants.length > 0) ? selectedLeader.variants[0] : null;
+  }
+} catch (e) {}
 let currentMatchChars = [];
 let currentTrackers = {};
 
@@ -2242,10 +2274,22 @@ function updateTrackersUI(charId) {
   }
 }
 
+function trackGame(eventName, outcome, value) {
+const params = {
+'item_name': selectedLeader.name,
+'item_id': selectedLeader.id,
+'item_type': gameMode === 'HUNT'? 'chain_burst_hunt': 'chain_burst_resonance',
+'source': gameMode === 'HUNT'? selectedMonster.name: (selectedVariant? selectedVariant.title: '常規'),
+'outcome': outcome
+};
+if (value!== undefined) params.value = value;
+gtag('event', eventName, params);
+}
 /* ================= UI 事件綁定 ================= */
 document.getElementById('btn-enter-game').onclick = () => {
   playSynthPopSFX();
   gameMode = 'RESONANCE';
+  gtag('event', 'Game_Mode_Select', { 'item_name': '共鳴模式', 'item_id': 'resonance', 'item_type': 'chain_burst', 'outcome': 'select'});
   document.getElementById('title-screen').style.display = 'none';
   openGameGuide(() => {
     document.getElementById('modal-game-guide').style.display = 'none';
@@ -2258,6 +2302,7 @@ document.getElementById('btn-enter-game').onclick = () => {
 document.getElementById('btn-enter-hunt').onclick = () => {
   playSynthPopSFX();
   gameMode = 'HUNT';
+  gtag('event', 'Game_Mode_Select', { 'item_name': '討伐戰', 'item_id': 'hunt', 'item_type': 'chain_burst', 'outcome': 'select'});
   document.getElementById('title-screen').style.display = 'none';
   openGameGuide(() => {
     document.getElementById('modal-game-guide').style.display = 'none';
@@ -2369,6 +2414,7 @@ function updateVariantDescText() {
 }
 
 document.getElementById('btn-confirm-leader').onclick = () => {
+  trackGame('Game_Leader_Select', 'confirm');
   playSynthPopSFX();
   document.getElementById('modal-select-leader').style.display = 'none';
   if (gameMode === 'HUNT') {
@@ -2427,6 +2473,7 @@ document.getElementById('btn-monster-back').onclick = () => {
 };
 
 document.getElementById('btn-confirm-monster').onclick = () => {
+  trackGame('Game_Monster_Select', 'confirm');
   playSynthPopSFX();
   document.getElementById('modal-select-monster').style.display = 'none';
   huntStage = 1;
@@ -2468,6 +2515,7 @@ document.getElementById('btn-brief-back').onclick = () => {
 };
 
 document.getElementById('btn-start-play').onclick = () => {
+  trackGame('Game_Start', 'stage_1');
   playSynthPopSFX();
   document.getElementById('modal-match-brief').style.display = 'none';
   document.getElementById('app-body').classList.add('playing-active');
@@ -2506,6 +2554,7 @@ document.getElementById('btn-open-guide-in-game').onclick = () => {
   });
 };
 document.getElementById('btn-quit-confirm').onclick = () => {
+  trackGame('Game_End', 'quit_stage_' + (gameMode === 'HUNT'? huntStage: currentStage), gameMode === 'HUNT'? monsterCurrentHp: currentScore);
   playSynthPopSFX();
   hasClearedAnyStageInCurrentRun = false; // 中途放棄時重置背景標記，使主畫面變回預設
   resetToTitleScreen();
@@ -2775,6 +2824,7 @@ function damageMonster(dmg, isWeakness = false) {
 }
 
 function handleHuntStageClear() {
+  trackGame('Game_Stage_Clear', 'stage_' + huntStage, timeRemaining);
   hasClearedAnyStageInCurrentRun = true;
   totalRemainingTime += timeRemaining;
   clearAllActiveEffects();
@@ -2947,6 +2997,7 @@ function huntWin() {
   const s = totalRemainingTime % 60;
   document.getElementById('result-cg-tag').style.display = 'block';
   document.getElementById('result-cg-tag').innerText = `【解鎖巨獸檔案：${selectedMonster.name}】`;
+  trackGame('Game_End', 'win_' + rank, totalRemainingTime);
   document.getElementById('result-detail').innerText = `出戰隊長：${selectedLeader.name}\n兩關總剩餘時間：${m}分${String(s).padStart(2, '0')}秒`;
 
   document.getElementById('btn-proceed-to-cg').innerText = '檢視巨獸檔案';
@@ -2955,6 +3006,8 @@ function huntWin() {
     resModal.style.display = 'none';
     endingScreen.style.display = 'flex';
     btnEndingBackHome.style.display = 'none';
+    const exitLinksEl = document.getElementById('ending-exit-links');
+    if (exitLinksEl) exitLinksEl.style.display = 'none';
     isTypingFinished = false;
     bgDarkOverlay.classList.remove('active');
     endingBg.style.backgroundImage = `url("${selectedMonster.bgImage}"), linear-gradient(135deg, #10141d 0%, #0b0c10 100%)`;
@@ -4528,6 +4581,7 @@ if (!isSkillCountGoal) {
 }
 
 function handleStageClear() {
+  trackGame('Game_Stage_Clear', 'stage_' + currentStage, currentScore);
   hasClearedAnyStageInCurrentRun = true;
   totalRemainingTime += timeRemaining;
 
@@ -4675,6 +4729,7 @@ function gameWin() {
   const s = totalRemainingTime % 60;
   const timeStr = `${m}分${String(s).padStart(2, '0')}秒`;
 
+  trackGame('Game_End', 'win_' + rank, totalGameScore);
   document.getElementById('result-detail').innerText = `最終評價：【 ${rank} 級 】\n三關總剩餘時間：${timeStr} (累積得分: ${totalGameScore})`;
 
   const rankValues = { 'S': 3, 'A': 2, 'B': 1 };
@@ -4704,6 +4759,7 @@ function gameWin() {
 }
 
 function gameFail(reason) {
+  trackGame('Game_End', 'fail_stage_' + (gameMode === 'HUNT'? huntStage: currentStage), gameMode === 'HUNT'? monsterCurrentHp: currentScore);
   endGameSession();
   hasClearedAnyStageInCurrentRun = false; // 失敗時重置通關標記，確保返回主畫面時背景變回預設
   const resModal = document.getElementById('modal-result');
@@ -4743,6 +4799,8 @@ document.getElementById('btn-proceed-to-cg').onclick = () => {
 function launchEndingPresentation(leader, variant) {
   endingScreen.style.display = 'flex';
   btnEndingBackHome.style.display = 'none';
+    const exitLinksEl = document.getElementById('ending-exit-links');
+    if (exitLinksEl) exitLinksEl.style.display = 'none';
   isTypingFinished = false;
   bgDarkOverlay.classList.remove('active');
 
@@ -4774,6 +4832,8 @@ function finishTypewriter() {
   isTypingFinished = true;
   endingTextBody.innerHTML = fullEndingDialogue;
   btnEndingBackHome.style.display = 'inline-block';
+  const exitLinks = document.getElementById('ending-exit-links');
+  if (exitLinks) exitLinks.style.display = 'inline';
 }
 
 document.getElementById('ending-dialogue-box').onclick = () => { 
@@ -4835,6 +4895,8 @@ function renderGallery() {
           galleryModal.style.display = 'none';
           endingScreen.style.display = 'flex';
           btnEndingBackHome.style.display = 'none';
+    const exitLinksEl = document.getElementById('ending-exit-links');
+    if (exitLinksEl) exitLinksEl.style.display = 'none';
           isTypingFinished = false;
           bgDarkOverlay.classList.remove('active');
           endingBg.style.backgroundImage = `url("${m.bgImage}"), linear-gradient(135deg, #10141d 0%, #0b0c10 100%)`;
