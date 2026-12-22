@@ -212,7 +212,15 @@ body[data-skin=arena] .label:before{height:13px;transform:skew(-20deg);width:4px
 html,body[data-page="game"] #view,body[data-page="game"] .board,body[data-page="game"] .intro{overflow:hidden}
 @supports(overflow:clip){body[data-page="game"] #view,body[data-page="game"] .board,body[data-page="game"] .intro{overflow:clip}}
 body[data-page="game"] .arena>*{min-inline-size:0}
-body[data-page="game"] #talk{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;max-height:4.95em;overflow-wrap:anywhere}
+body[data-page="game"] #talk {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3; /* 補上這行 */
+  max-height: 4.95em;
+  overflow-wrap: anywhere;
+}
 /* Suppress browser double-tap zoom without disabling accessible pinch zoom.
    #view and the native dialog can each be their own scroll container. */
 html,body,#view,#modal{touch-action:manipulation}
@@ -229,7 +237,13 @@ html,body,#view,#modal{touch-action:manipulation}
 .orb-example.orb-rock{border-radius:25% 38% 33% 24%}
 .homeHead .tools{gap:4px}.homeHead .tools>.btn{max-width:125px;padding-inline:10px;white-space:nowrap}
 @media(max-width:400px){.homeHead .tools>.btn{max-width:100px;font-size:12px;padding-inline:7px}.homeHead .tools .icon{width:31px}}
-@media(max-width:780px) and (orientation:portrait){body[data-page="game"] #talk{-webkit-line-clamp:2;max-height:2.7em}}
+@media(max-width:780px) and (orientation:portrait) {
+  body[data-page="game"] #talk {
+    -webkit-line-clamp: 2;
+    line-clamp: 2; /* 補上這行 */
+    max-height: 2.7em;
+  }
+}
 
 dialog{overflow-x:hidden;overflow-y:auto;max-inline-size:calc(100% - 16px)}
 #modal .pop{grid-template-columns:minmax(0,1fr);min-inline-size:0;overflow-wrap:anywhere}
@@ -283,8 +297,15 @@ body[data-page=game] .members>.fx-desktop{margin-block:0 -2px}
  .homeHead .brand{position:static;grid-area:brand;transform:none;width:clamp(148px,46vw,220px);max-width:85%}
  .homeHead .tools{grid-area:tools;justify-self:end}
  
- body[data-page=game] .arena #talk{height:auto;line-height:1.29;min-height:1.29em;max-height:2.58em;-webkit-line-clamp:2;font-size:clamp(12px,3.2vw,13px)}
- .cast-feed .cast-card:not(:first-child){display:none}
+body[data-page=game] .arena #talk {
+  height: auto;
+  line-height: 1.29;
+  min-height: 1.29em;
+  max-height: 2.58em;
+  -webkit-line-clamp: 2;
+  line-clamp: 2; /* 補上這行 */
+  font-size: clamp(12px, 3.2vw, 13px);
+} .cast-feed .cast-card:not(:first-child){display:none}
  .cast-feed .cast-card{display:flex;gap:4px;padding:3px 5px;align-items:center;min-width:0}
  .cast-feed .cast-card svg{flex:none;width:15px;height:15px}
  .cast-feed .cast-detail{display:none}
@@ -384,7 +405,7 @@ body[data-art-view] #view>*:not(#artViewer){visibility:hidden}
 </style></head>
 <body><div id="art"></div><div id="shade"></div>
 <main id="view"></main><dialog id="modal"></dialog><audio id="audio" preload="none"></audio>
-<script id="release-dialogue" type="application/json">{}</script><script>
+<script id="release-dialogue" type="application/json">{"kulu.help":"接得好。這邊換我來。","kulu.b":"搞定，我們一起突破最後的挑戰吧！","kulu.end":"和那隻笨狗不同，與你的調和的默契我很滿意，看來你已經掌握與我行動的節奏了。有興趣加入狩獵派嗎？","arc.start":"我想試試這回由我來領跑，你跟得上嗎？","arc.chain":"對，就是這個步調！","arc.a":"太好了！這段共鳴的節奏非常棒！調整好呼吸，下一階段也要好好幫我喔！","arc.end":"這段共鳴感覺太棒了！謝謝你一直陪伴著我，下次有機會也要和我一起跑馬拉松喔，不見不散！","roar.chain":"嘿！這擊夠厲害。","roar.help":"好，趁勢突破！","roar.a":"有你幫忙，真的是輕鬆多了。","roar.b":"聞到香氣了嗎？再等一下，正好趕上開飯。","roar.end":"幹得好！這場勝利屬於野性之聲的每一個人！走吧，一起回餐館慶功，讓我下廚招待大家！","takawa.start":"我有先預排解題順序，你要是有更好的想法就照你的。","takawa.chain":"啊，這一步我倒沒想到呢。","takawa.a":"比我預計的還快，正好可以歇口氣。","takawa.help":"有你支援真好！","takawa.b":"剩下的我原本打算自己來就好，但……你還有空嗎？","takawa.end":"調查完了，接下來要不要和我一起到聚學舍聽講座呢？去圖書館也是可以的喔！不然……我們一起去找五十嵐老師怎麼樣？我想他應該會很樂意的。","koushou.start":"你先選好挑戰吧，我保證都跟得上！","koushou.chain":"欸，這段感覺不錯！","koushou.help":"漂亮！接著交給我吧！","koushou.b":"搞定，感覺身體完全活動開了呢！","koushou.end":"這場共鳴太過癮了！下次要不要跟我一起到尼爾桑的大森林去野營啊？我知道很多好地點喔！要不要也找克明一起去呢？","kokumei.start":"這次讓我出主意，但你可別先去問我哥喔。","kokumei.help":"嘿，正好順手變個花樣。","kokumei.end":"不論是我哥哥還是高翔，他們都擔心我過頭了啦！這次共鳴的結果不就證明我有能力掌控全局了嗎？謝謝你的幫忙，願狼神保佑你。","igarashi.help":"來，起風了。","igarashi.a":"很好，你的行動沒有絲毫慌亂，基本功很紮實。","igarashi.b":"不妨換你來指路吧，為師也想開開眼界。","igarashi.end":"共鳴的結果已證明你具備展翅翱翔的氣量，為師由衷為你感到自豪。作為慶祝，我們一起去偷吃瓦奇瑪的甜點如何？放心，不會被發現的。","area.a":"給黑夜魔君我拿筆來！這一招非得取個好名字。","area.b":"想到了！……呃，等我吃完這個蛋糕再告訴你。","area.end":"我是自奈落而來的的黑夜魔君，你也快想個稱號，我們和瓦奇瑪一起並列艾瑞爾軍三巨頭如何？羅菲娜一定會看傻眼的！","wakima.start":"先說好，慶祝用的甜點得由本大明神我來挑才行。","wakima.help":"人情我記在帳上了！","wakima.a":"第一份供品嘛……我想吃布丁。","wakima.end":"哈哈，共鳴大成功！本大明神正式冊封你為頭號信徒，特許你天天都有吃不完的甜點！不過說好了，收到的甜食全都得拿來供奉本人我才行！","rofena.start":"先別管盯著你的鏡頭，待會兒我會給暗號，照作就行了。","rofena.end":"不愧是我的同行者，真是精采絕倫的表現！記得每天晚上都要準時收看我的直播喔！菲羅放送等著你的到來！","volt.start":"我只等你一次，看準了再行動。","volt.chain":"……繼續吧。","volt.a":"雜訊已被徹底湮滅，繼續執行清除作業。","volt.b":"很好，剩下的你應該知道怎麼做了。","volt.end":"哼，你的應對能力超出了我原本的預期，比那個普洛特有用多了。這場共鳴真是印象深刻，但我還得去忙，剩下的就交給五十九號映像者陪你吧。","proto.start":"今天由學長打頭陣，你看哪裡礙眼就指給我處理！","proto.chain":"哈哈，這才痛快！","proto.a":"怎樣，有學長我出馬，夠嗆吧？","proto.b":"欸，剛才那招再來一次！學長我想試著跟你配合。","proto.end":"我的得力助手，和你作戰的感覺真好，要不要來新生詛碼團一起打拼啊？泊信一定也會很高興的。","veil.start":"等掌聲結束後，你就可以登場了。","veil.help":"多謝替我接續這一幕。","veil.b":"接下來我想稍微改個演法，你願意奉陪嗎？","veil.end":"不負所望的完美結果。這簡直是一場無可挑剔的華麗謝幕，我很期待在不久的將來，還能有機會與你再度同台共演。","zoma.start":"在我的美學面前，阻礙終究只是點綴雲煙。","zoma.end":"這場共鳴所迸發出的張力與震撼感，實在讓人永生難忘。來吧，接受這份究極的榮光吧，這絕對是你值得引以為傲的輝煌成就！","ultima.start":"先照你的想法走，我想看看其中的可能性。","ultima.b":"別理會我的計算，照你的直覺做就好。","ultima.end":"究極的力量果然非同凡響，這場共鳴的完美結果，正是你擁有掌控全局能力的最佳證明。加入詛碼團吧，我們非常需要像你這樣實力堅強的夥伴！","lanlan.start":"先陪我忙完這一件，剩下的嘛……以後再說。","lanlan.a":"剛才那一下你也看到了吧？我有在做事喔，對吧？","lanlan.end":"哼，這下總該相信我了吧？我平常可是很勤奮的！既然事情都忙完了，那接下來……我們就趕快回窩裡，舒舒服服地睡上一場大懶覺吧～","zarion.start":"我想製作新的蘊華罐，你願意跟我一起嗎？","zarion.chain":"啊，那邊也閃閃發亮的！","zarion.help":"謝謝，這次換我幫你了。","zarion.a":"我有幫上忙嗎？真是太好了。","zarion.b":"這一次，我絕對不會停止閃耀！","zarion.end":"太好了……我們真的做到了！一路上多虧有你一直陪在這樣的我身邊，給了我無盡的勇氣與安心感。所以……答應我，我們要永遠在一起喔！","jareth.start":"跑快一點，搞不好還能趕上打烊前的最後一攤！","jareth.a":"你餓了嗎？我剛才聽見有人肚子在叫耶。","jareth.b":"好啦，是我啦。","jareth.end":"做得太棒了，沒想到你對於賦形也頗有一手的！走走走，今天一起去夜市吃片所有攤位吧！但千萬別找五十嵐來喔。","kuzure.start":"自己站穩，我出手後可沒空回頭找你。","kuzure.a":"腳步別亂，跟上吧。","kuzure.end":"完勝！只要戴著這條紅色圍巾，我的拳頭就會為約定的承諾揮動到底！你也有想完成的事嗎？那就讓我們一起努力吧。","osae.start":"我新加了幾個小機關，待會兒幫我聽聽是哪裡在響。","osae.b":"好，再試一次，這回保證不會散開！","osae.end":"跟你搭檔的感覺太痛快啦！接著你想搭乘無垠號和我一起兜個風，還是陪我一起發明新東西呢？不管哪個都很有趣喔！","kage.start":"想看我表演？那你可得先讓我有點興致才行。","kage.help":"行，算你厲害。","kage.b":"這段留給你，我倒要看看能玩出什麼。","kage.end":"拿去，我可是很難得替粉絲簽名的喔。夜晚還長得很，接著要不要一起去夜店晃一晃啊？我想你一定會喜歡的。","rub.start":"快了，就都快是我的了。","rub.help":"我會記得是誰伸了手。","rub.a":"哼，這點程度不過是理所應當的。","rub.b":"別離開我的視線，接下來可不太好走，你還行嗎？","rub.end":"把所有失去的榮耀親手奪回來……這是我當初立下的誓約。你展現出了能與我並肩的實力，誓奪爪盟歡迎你的到來。","electric.start":"蕾寶們，今天伊伊我也帶著滿分的電力來囉！","electric.help":"接得好！快把鏡頭轉過去！","electric.a":"蕾寶們，你們有沒有看到剛才那一手？很厲害吧！","electric.b":"留言跑得好快喔！但等一下再唸，我不想漏看你的演出。","electric.end":"各位蕾寶們，你們都看到了嗎？今天這場無懈可擊的完美勝利，可是由我和你一起聯手創造的呢～怎麼樣，要不要今晚一起去吃頓大餐，好好當作今天的慶功宴啊？","raku.start":"旅途十分漫長，但總有盡頭的。","raku.end":"只要心中懷抱著堅定的信念，即便穿梭於無數重疊的時空之中，那份深刻的羈絆也總會指引著我們再次相遇——而你此時此刻的到來，正是這一切最好的證明。","raku.b":"回程跟我走吧，我有樣東西想順道找一找。","garoz.start":"交給我就好，我選的路不必旁人置喙。","garoz.a":"走得挺快嘛，你確定沒問題？","garoz.b":"不陪我也沒關係，我會自己前進的。","garoz.end":"哼，真沒想到你竟然能一路跟到這裡來，看在這分上，我姑且承認你的執著確實有點本事。不過接下來要面對的可是一條凶險無比的漫長險路，你……真的還有辦法跟上來嗎？","sugar.start":"幫我留意一下這盤，很快就要出爐了！","sugar.a":"麵糰正好發起來了，你的手可真巧呢。","sugar.end":"香噴噴的現烤麵包剛出爐囉，趕快趁熱嚐嚐味道怎樣！今天真的非常謝謝你抽空來陪我，這份特製的焦糖蜜匣，就讓你當作伴手禮帶回去好好享用吧！","owl.start":"先把動作放穩。告訴我，你看見了什麼？","owl.chain":"俐落，完全沒有多餘的動作。","owl.a":"生命跡象穩定，第一階段完美急救完成。","owl.b":"第二階段清創完成，氣流與節奏都在掌握之中。","owl.end":"共鳴和外科手術其實沒兩樣，冷靜與果斷都是不可或缺的關鍵技能。這次的期中考你已經漂亮地通過了，接下來的期末考也得繼續保持這股氣勢，加油喔！","doutou.start":"起跑時只顧往前看，心無旁鶩！","doutou.help":"穩住，彎道後再追回來！","doutou.a":"疾速如風，輕鬆甩開對手！","doutou.end":"速度挺快的嘛！怎麼樣，明天起要不要考慮加入我們田徑社的晨跑行列？有膽的話就繼續試著在跑道上追趕我吧，我保證，你很快就會無可救藥地愛上這種迎風狂奔、追著我的感覺……","deer.start":"怪了，這線索怎麼會斷在這裡？快來幫我瞧瞧。","deer.help":"好助手，把漏掉的找回來了！","deer.a":"有什麼不太對勁……你也這麼想吧？","deer.end":"只要有你這位頂尖得力助手的全力協助，這世上就沒有我繪靈鹿茲解不開的謎題！走吧，接下來我們要一起去挑戰更加離奇神祕的重大案件喔！","teiner.chain":"快看，底下還連著大莖呢。","teiner.help":"幸好，根還護得住。","teiner.a":"這一片區域已經活過來了，加油。","teiner.b":"只要交給我，即便是荒地也能開出勝利的花朵！","teiner.end":"瞧瞧這片土地，枯萎的絕境裡終於迎來了復甦的契機，而這一切全都是你傾盡全力付出的成果！接下來就讓我們並肩攜手，讓它永遠充滿生機與綠意吧！","fox.start":"把最有把握的那一步做給我看吧。","fox.chain":"這解法值得留下來參考。","fox.help":"善用身邊的幫助，很好。","fox.a":"這一步解得妙，能換個方法再做一次嗎？","fox.end":"你是一個非常有潛力、資質極佳的好學生，我相信等你順利畢業之後，未來一定能成為本校引以為傲的傑出校友，甚至有機會獲頒專屬的殊榮稱號呢！","racoon.start":"同一件事換個角度看，也許會有不同的解讀。","racoon.chain":"這筆可不能漏記。","racoon.end":"歷史的紀錄與世人的評價，向來是由觀察者所定義的，而你今天的表現，無疑在其中寫下了最為璀璨的一頁。放心吧，這份珍貴的紀錄我會親自收錄，並負責在學識之庫中永遠保存下去。","tia.start":"我顧後方，前面一有空檔你就衝吧。","tia.chain":"好，狩獵開始了。","tia.a":"配合得不錯，你很有狩獵的資質。","tia.b":"有我替你顧著，儘管放心出擊吧。","tia.end":"能跟你並肩作戰，真的會讓人打從心底感到無比安心。真希望我們那個少根筋的笨蛋頭領也能多跟你學著點，等這次回去之後，我一定要好好唸他一頓不可！","arashiyama.chain":"呵，眼力真比我好了。","arashiyama.a":"等待是值得的，結果一定不會讓你失望。","arashiyama.b":"天空，終於要放晴了呢。","arashiyama.end":"無論在外頭經歷了多少狂風暴雨，屬於我們的溫暖羈絆，永遠都會在這裡靜靜守候。歡迎回家，快過來坐下，把這一路上的所有見聞與冒險故事都細細說給我聽聽吧。","gorilla.start":"這趟投遞路線由你安排、由我開道。","gorilla.help":"知道了，這鍋我背。","gorilla.a":"還跟著啊？那這份包裹就交給你了。","gorilla.b":"再越過前面的坡就完成了，別鬆懈。","gorilla.end":"任務完成。雖然動作慢了點，但你方才展現出的實力我姑且算是認可了。至少……比起那隻羚羊，你還算個讓人安心的夥伴，期待下次任務再見。","boar.start":"明天就要交件了，手動快一點啊。","boar.help":"趁熱接上！","boar.a":"手別這麼僵，讓槌子自己彈回來啊！","boar.end":"這小子，手腳俐落、辦事效率還算挺像樣的嘛！我們砧鍛坊現在正缺你這種手藝靈光的人才，怎麼樣，有沒有興趣考慮來我這裡打工？我保證絕對會給你留個好位置喔！","kaiden.start":"是新來的釣客嗎？逐潮號見啦！","kaiden.a":"剛才那海風很舒服，讓咱都想下水了！","kaiden.b":"乘風破浪，跟著咱的節奏走就對啦！","kaiden.end":"痛快！這場共鳴簡直就像在大海深處搏浪衝擊一樣過癮！從今天起你就是「炙海獵者」的一員了！……咦？克爾那傢伙在旁邊瞪什麼瞪？別理他，我說了算！","gousuke.start":"是凱登哥找來的新朋友嗎？一起努力吧。","gousuke.chain":"嗯，我懂你的意思了。","gousuke.a":"剛剛那個空檔，是你特地替我留的吧？","gousuke.b":"只差一點了，再努力一下就好！","gousuke.end":"和你並肩而行時，心底總會湧上一股彷彿認識多年的熟悉感，莫名地令人安心。你果斷的執行力更讓我打從心底感到嚮往與佩服……真希望有一天，我也能像你一樣變得那麼優秀、那麼可靠。","chitar.start":"一起在高速中感受風的吹拂吧！","chitar.chain":"追上了！別停下來！","chitar.a":"哎，你在後頭跟得挺緊的嘛，厲害！","chitar.end":"太過癮了！像這樣毫無保留、隨心所欲地在風中放肆奔跑，果然就是最痛快淋漓的事！別停下來，這次我們目標可是要把銳步教授給狠狠甩在後頭！說好了，最後輸的人可是要掏腰包請客的喔！","horse.chain":"對！記住這個訣竅！","horse.help":"我還有力氣，讓我來吧！","horse.a":"你先喘口氣，我還能再帶一段。","horse.end":"互相扶持、彼此幫忙，果然才是通往勝利最快的捷徑！今天真的非常謝謝你鼎力相助，這段並肩作戰的過程讓我安心不少……說好了，下次有機會我們還要再一起組隊挑戰更難的關卡喔！","sinn.start":"今天由你先發號施令，我在這兒聽著。","sinn.help":"放心，有我接著呢。","sinn.a":"剛才那一招，差點讓我以為你是老隊員了。","sinn.end":"真是一位潛力無窮、讓人眼睛一亮的新人啊！來，我們乾一杯慶祝一下，這杯直接算我請你的！接下來也得繼續加把勁，才能幫上普大哥的忙呢！","whissel.start":"別在意我，做你原本的模樣就好。","whissel.chain":"有了！拍到特寫了！","whissel.help":"沒問題，還有辦法。","whissel.a":"拍到了！不過這張還不夠衝擊呢。","whissel.b":"等待是值得的，頭條新聞有著落了！","whissel.end":"幸虧有你一路從旁鼎力相助，我們才能成功捕捉到眼前這幕如此關鍵的決定性瞬間。放心吧，我會把這份獨家真相毫無保留地呈獻給全世界，明天的頭條版面絕對會讓所有人大開眼界！","rin.start":"這股湧上來的地脈力量……我已經不再是過去那個軟弱的雜工了！","rin.chain":"原來這麼簡單嗎……","rin.help":"謝謝，交給我了。","rin.a":"剛才那一下，是你出手的吧？","rin.b":"看好了，這就是我親手握住的全新力量！","rin.end":"呼……呼……直到遇見維賽德大人並觸碰共鳴石的那一刻，我從來都沒想過自己竟然也能掌握如此強大的地脈之力……過去的軟弱已經徹底斬斷了，接下來的暗戰，我會用這雙拳頭和重力開闢屬於我們的道路！","cat.start":"和平的日子，總在不知不覺中消失……","cat.chain":"嗯，這次我有看清楚了。","cat.help":"原來你有聽見我說的話啊。","cat.a":"那邊好像還有些動靜，一起去看看好嗎？","cat.end":"這場共鳴讓我終於明白人與人之間的羈絆，就是這樣在不知不覺中建立起來的。現在的我，已經擁有足夠的勇氣去面對五十嵐老師了，真的非常謝謝你陪著我走過這段艱難的旅程。","cat.b":"我好像明白了，這就是所謂的「期望」嗎？","reva.start":"火山的活動有點奇怪，你能替我去看看嗎。","reva.chain":"原來潛能是相通的！","reva.help":"太好了，還能再來一次。","arc.b":"進入最後關頭了！我要和你一起拿下完勝！","koushou.a":"哈哈！比起死板的課堂，這種實戰真讓人熱血沸騰！","veil.a":"一場賞心悅目的初戰。","zoma.b":"繼續，讓結果如預期落幕吧。","lanlan.b":"都到這兒了，我可以回去睡覺了嗎？","kuzure.help":"由我的鐵拳開路。","raku.chain":"這一跨越，走得真遠。","raku.a":"約定好了，我們要一起拚到最後喔！","garoz.help":"沒力就出聲，別逞強給我看。","sugar.b":"香氣已經散開囉，等等就能好好品嘗了！","doutou.b":"追得上我嗎？前方路還遠著呢！","deer.b":"想法狂湧而出，我有傑作的靈感啦！","teiner.start":"黑土滋壤、綠意萌芽！","racoon.a":"快了，快能夠揭開真相了。","gorilla.chain":"別妨礙我。","boar.b":"想偷懶？沒那麼容易！","chitar.b":"哈哈，這麼輕鬆就跑過去啦！","sinn.b":"目標就在前方，注意啦！","reva.a":"傾聽、感受、揮棒。","reva.b":"看啊，這就是你的脈能啊！","reva.end":"你的表現實在太令我驚艷了。接下來的日子裡，我們一定要一起加倍努力，深入探索並學習更多關於地脈的古老神祕知識……我相信以你的資質，未來的成就絕對會遠遠超越我這把老骨頭的！","leon.a":"疏通戰術奏效，我們要確實保護大家！","leon.b":"進展順利，差最後一哩了！","leon.end":"今天又這樣平安無事地度過啦。多虧有你一路全力相挺、從旁協助，我們才能順利將維那嶺守護得滴水不漏。看著眼前的這份平靜，不知不覺讓我想起那支四處奔波、充滿回憶的「無盡元素」探索隊呢。","leon.start":"水災？先把離現場最近的地方清出來！","leon.help":"幫大忙了，接著快走！","igrahhan.start":"北原十分險峻的，小心為上。","igrahhan.chain":"很好，你沒跟丟。","igrahhan.help":"嗯，族人都跟上了吧。","igrahhan.b":"靠過來點，我的狼群會保護你的。","igrahhan.a":"前鋒的人已經都過去了，跟著足跡吧。","igrahhan.end":"瞧你這副模樣……看來你身上似乎隱藏著相當驚人的地脈操控潛力呢。怎麼樣，有興趣跟著我們一起在北園生活嗎？只要你點頭，白原行族的大門永遠隨時為你敞開，熱烈歡迎你的加入！","touphrin.a":"地脈導流非常順利，輕鬆過關！","touphrin.b":"從這裡往回看，景色完全不一樣耶！","touphrin.start":"那邊，我們去那座山上瞧瞧吧！","touphrin.chain":"呀，這段接起來了！","touphrin.end":"太棒了！只要有你陪在身邊一起冒險，不管到哪裡都熱鬧得不得了，一點也感受不到枯燥乏味呢！怎麼樣，接下來我們要出發去哪邊探索才好呢？","tormunn.a":"對方開始鬆口了，先別笑出來。","tormunn.start":"談生意得先有耐心，總看誰先沉不住氣。","tormunn.end":"多虧有你從旁鼎力協助，這場交易才能談得如此漂亮成功。像你這樣既有眼光又懂精打細算的商業人才實在難得，希望接下來的日子裡，我們還能繼續愉快地合作下去！","grossa.help":"欠你的這筆，我認了。","grossa.a":"哼，這種局面只是小意思而已。","grossa.b":"機會來了，準備開牌大獲全勝吧！","grossa.start":"開價以前，先讓我看看你手裡還有什麼。","grossa.end":"技術確實有兩下子。既然這樣，看來我得動點心思把你留下來替我做事才行。怎麼樣？我給的待遇絕對優渥大方，保證你跟著我混絕對不會有後悔的一天！","eagle.a":"局勢皆在掌握之中，繼續推進吧。","eagle.b":"時機已然成熟，準備迎接最後的飛躍！","eagle.start":"眼觀全局，要找的地方就會顯現出來。","eagle.chain":"時機抓得不錯。","eagle.help":"有你協同，我便放心了。","eagle.end":"你的表現相當沉穩，懂得在最合適的時機運用力量——這正是聚學舍所推崇的智慧。我會繼續在天際之上守望著你們的成長，期待下次在雲端相會。","wesaid.start":"適者生存的法則，正一步步在這片盤面上應驗……","wesaid.chain":"呵，這步有意思。","wesaid.help":"原來你還留了這一手啊。","wesaid.a":"居然這麼守規矩？倒是叫我有些意外。","wesaid.b":"啊，原來你是一直在等這一步呀。","wesaid.end":"精彩絕倫。能在這場充滿規則的對局裡展現出如此算計，你確實有資格成為破詛者的一員。來吧，讓我們一起去看看這座城市表象之下的真實法則……","zaka.start":"火候正好，這股衝勁足以熔穿任何阻礙！","zaka.b":"鐵鎚已經熱了，一口氣敲出最後的勝利吧！","zaka.end":"哈哈！這場共鳴的熱度簡直比艾瑞拉的高溫熔爐還要滾燙啊！多虧有你從旁協助掌控火候，才沒讓這股能量失控炸鍋。怎麼樣，要不要來我的工坊？保證把你練成獨當一面的好手！","hug.start":"哇啊！這速度比我在巴圖利亞的密林裡跑腿還要快呢！","hug.b":"太帥啦！再多讓我抱一下沾沾好運嘛！","hug.end":"你簡直就像傳說中的狼神一樣可靠啊！巴圖利亞的每一條小徑我都熟得很，以後不管要去狼人村還是貓族村，只要一聲令下，我這雙飛毛腿立刻替你帶路！","ermuqi.a":"呼……火候總算穩定下來了，可別突然從背後嚇我啊！","ermuqi.b":"氣味很不錯，這副草藥湯看來確實派上用場了。","ermuqi.end":"你身上沒有半點令人討厭的惡意，反倒有股使人安心的沉穩呢。辛苦了，我剛熬好一鍋藥草湯，雖然苦了點但對恢復精神很有幫助，快過來趁熱喝了吧。","kulu.overload.start":"跟緊我的步伐，別被甩開了！","kulu.overload.b":"配合得不錯。換你走前面，我看得到你。","kulu.overload.end":"……稍微拚得太過火了點。不過，這種程度的深度調和正合我意。看著那片爆發的火光，我承認只有你能跟我打出這種配合。","kulu.overload.extra":"「喂，看剛才你那段表現……下次也能交給你嗎？」","kulu.beach.a":"海水很涼快吧？跟緊我，權能的浪頭才剛要湧上來！","kulu.beach.b":"你散發出的這股熱度……看來已經徹底熱起來了呢。","kulu.beach.start":"你站那麼遠，該不會以為能潑得到我吧？","kulu.beach.end":"……呼，熱氣總算退散了。陽光、海浪，還有全力發動權能還真夠暢快的。我就特別讓你過來陪我一個下午吧，還杵在那裏幹嘛？快點過來啊！","arc.run.start":"呼吸很順暢，沒問題的！","arc.run.b":"好像能刷新紀錄耶，我們並肩衝刺吧！","arc.run.end":"哈啊……哈啊……太暢快了！這種完全將心跳與腳步融為一體的奔馳感真好……你總是能完美配合我的節奏，只要有你在，不管多長的山路我都願意繼續跑下去喔！","arc.run.extra":"「我聽得出來喔，剛才換你帶頭的時候，呼吸比之前順暢呢。」","arc.beach.start":"哇，沙灘踩起來軟綿綿的但好過癮！","arc.beach.b":"在下一道浪來以前……我們一鼓作氣衝向終點線！","arc.beach.end":"呼哈……！在陽光燦爛的海灘上高速奔馳，連耳邊的風聲和浪花都在跟著我們共舞呢！你想……休息一下嗎？來我旁邊吧，我有替你留個好位置喔！","arc.beach.extra":"「別潑我水啦，真是壞心眼！」","takawa.wolf.start":"共鳴石引發的數值超出預期，但還在控制範圍內。","takawa.wolf.b":"這股熱勁停不下來，難道是……","takawa.wolf.a":"嗯，這個氣味我記住了……氣味？","takawa.wolf.end":"獸化的現象居然也發生在我身上了，沒想到我體力也能變這麼好，看來這果然不是普洛特學長的專屬權能呢。不知道五十嵐老師看到我這個樣子會不會嚇一跳呢？","takawa.wolf.extra":"「啊，我不是故意要嗅的，但就有股勁頭……」","koushou.top.a":"體溫飆上來了，這才像樣嘛！","koushou.top.b":"突破再突破，這股熱勁真讓人激動！","koushou.top.start":"我寫了一段我的獨奏譜，先說好，就算彈錯也要聽到最後喔！","koushou.top.end":"在屋頂上的的風吹起來真爽快啊！我就知道只要跟你聯手，就算門檻再高也能輕鬆跨越！走吧，趁著這股熱血還沒退，我們去大吃一頓慶祝怎樣？","koushou.top.extra":"「其實剛才最難的那段，我以前練到這裡總會偷偷轉小聲……」","koushou.summer.b":"手感熱得發燙！這種連環爆發的感覺真過癮！","koushou.summer.end":"哈哈，太痛快了！盛夏就是要這樣水花四濺、釋放熱情才對嘛！嘿，敢把我噴濕就不要跑啊！","koushou.summer.extra":"「你先別動讓我好好瞄準啦！嘿，潑到你了！」","area.king.start":"來自奈落的黑夜魔君，今日要親選一位副手！","area.king.a":"看到了嗎？連虛空都在本魔君的意念下戰慄！","area.king.b":"剩下的領土，全都交給你來命名！","area.king.extra":"「最後的領土，正是街角那間甜點店。快，趁瓦奇瑪發現以前征服它吧！」","area.king.end":"哈哈！靠著我的斷裂權能與你的默契配合，整片奈落都已納入我們的掌控之中！準備好了，下一步要一起進攻瓦奇瑪的甜點神社，把布丁全搶過來！","proto.war.b":"看好了，最後的阻礙我也會瞬間砸個粉碎！","proto.war.start":"讓我先把場子掀了。底下藏了什麼，咱們一起看！","proto.war.end":"痛快！太痛快了！什麼策略算計在絕對的破壞力面前都不值一提！能跟上我這種瘋狂節奏一路殺穿戰場的，全天下就只有你和泊信兩人了，以後我的背後就交給你們啦！","proto.war.extra":"「和你一起衝鋒真痛快。走，這頓學長我請！」","jareth.ramen.b":"肚子開始在叫了，加把勁趕快打完吧！","jareth.ramen.end":"吸溜！你瞧瞧這熬得乳白濃郁的大骨湯底，再鋪上滿滿肥瘦相間的炙燒叉燒……簡直是極致浪漫啊！來，這特盛碗算我請你的，快趁熱大口給它吃下去！","jareth.ramen.extra":"「你挑的那顆溏心蛋，能分我一口嗎？」","kuzure.taiko.a":"能跟上我的打點嗎？這不過是前奏而已！","kuzure.taiko.b":"節拍越來越沉了，跟好我的重擊，一口氣敲碎最後的障礙！","kuzure.taiko.start":"聽好。鼓一響，就照我的步伐走。","kuzure.taiko.end":"咚！荒野焰嵐已經毀了，不再可能復活了！到現在還在執著於過去，真難看。現在是復權的時刻！","kuzure.taiko.extra":"「你總敲得這樣七零八落，但還頗有特色的，哼。」","rub.snow.a":"這點低溫凍不住我的手爪，沒問題的！","rub.snow.b":"是雪崩！但我們一定沒問題的！","rub.snow.start":"無名兄的身影……消失了？","rub.snow.end":"嗚……在這種能把血肉凍僵的暴風雪中，你竟然半步都沒有退縮。這份勇氣實在是太讓人佩服了！我也得把精神拿出來繼續加油才行。來吧，別在這裡耽擱了，是時候出發去把其他夥伴們都找回來了！","rub.snow.extra":"「你突然走在我前頭的時候，我確實鬆了一口氣，謝謝。」","firedragon.start":"先把傷患救出來，嶺上還有人在等消息。","firedragon.end":"「嗯，看來沒事了。走，咱們也下山吧。」","firedragon.warn":"超載珠即將將落下。","icewolf.start":"看清楚雪地上的腳印，牢記先祖走過的地方。","icewolf.end":"「今天在這裡發生的事，我會親口告訴族人，並讓你的名字流傳後世。」","mastiff.start":"我記得那個跑法與姿態……這熟悉的樣貌……","mastiff.end":"「儘管過了這麼久，我總還是會在夜裡夢見同伴們，想與他們一同奔馳……」","biolizard.start":"交易延遲都得照算罰金，快把那條商道給我打通。","biolizard.end":"「這下子往艾瑞拉的路終於暢通無阻，接下來該送你去哪邊『觀光』好呢？」","biolizard.intro":"「盤踞在商道的幽玄蜥噴吐出腐蝕毒氣，快消除吞噬珠！」","biolizard.warn":"吞噬珠會回血，優先清除。","scarlettiger.start":"這……是我嗎？","scarlettiger.end":"「他屁股這麼大，和我一點都不像啊！」","scarlettiger.warn":"留意紅圈，金珠可得高分。","toxicmoth.start":"這裡太陰暗了，讓我先把路照亮嗎？","toxicmoth.end":"「閃耀，閃耀！終於擊倒了嗎？」","worse.start":"沃斯，來，讓我看看你的力量！","worse.end":"「這就是我的王牌，破滅的一擊！」","worse.warn":"黑質珠將落下，留一手技能救援吧。","thornbeast.end":"「好險！這傢伙可凶狠的，有你幫忙真好。」","thornbeast.start":"之前我拿他沒轍，但這次不同了！","thornbeast.warn":"震動與黑質珠將至，先消除大串連鎖預備。","sentinel.start":"我的哨衛可沒那麼好騙，你打算怎麼過去？","sentinel.end":"「你看，他們綠綠的，很可愛吧？」","sentinel.warn":"吞噬珠來得很快，留意綠色。","zepher.start":"沒用的，再幾次結果都一樣。","zepher.end":"「儘管是泰坦，也只能淪落於我的操控之下。」","zepher.warn":"暴風會改變珠子排列，等風停再接手。","wasorm.start":"注意應對，我的浮游機會一起迎戰的。","wasorm.end":"「這種泰坦實在頗具威脅，它們真的存在於過往歷史中嗎？」","lagnor.start":"啊啊！誰也別想擋住我的進路！","lagnor.end":"「你剛才喊我的那聲，整座礦坑都聽到了……嗯，我當然也聽到了，謝謝你。」","lodestone.start":"進了我的領地，還想看清所有東西？","lodestone.end":"「紅酒與音樂真是絕配，把舞台搭在這也不賴嘛。」","lodestone.warn":"幕盲將至，記住夥伴的位置。","dirtywolfy.start":"由我盯著劍，你幫我看牠另一隻手。","dirtywolfy.end":"「你沒事吧？有我在，對付它只是小事一樁。」","dirtywolfy.intro":"「自嘯壁狼神像裂縫滲出的暗影狼人舉起了影之巨劍！」","dirtywolfy.warn":"權能將封印四秒，注意保留權能珠。","dirtywolf.start":"別只盯著他的表面樣貌，注意地上的影子偷襲！","dirtywolf.end":"「這果然不是我們崇敬的狼神……它到底是誰？」","elezero.start":"零件都到齊了！看吧，接下來才是重頭戲！","elezero.end":"「在無垠號與紫電零式的配合之下，這世上沒有到不了的地方！」","elezero.warn":"重力將反轉一秒，先等落點再動。","pair0.0":"你剛才是不是又盤算什麼壞主意了？","pair0.1":"有嗎？我心機哪這麼重！","pair0.2":"少騙了，我才不相信呢，你看尾巴搖得都露餡了！","pair1.0":"這一次，我可有好好將你帶回來囉！","pair1.1":"謝謝你，這是我們永不失效的約定！","pair2.0":"你只是澆個水，怎麼連我都噴濕了啊？","pair2.1":"沒有啦，只是突然想鬧你嘛。啊，別噴我啦！","pair2.2":"嗚……好濕好冷，我需要溫暖的被窩慰藉心靈。","pair3.0":"嘿，這回落地真是多虧了你接住我，謝謝啦。","pair3.1":"這不算什麼啦，但普大哥你該好好休養，別亂動啊，我削個蘋果兔給你吃。","arc.welcome":"以前我總想著跟著阿洛的腳步就好，但有時候我也想試著走在前面，你願意陪我嗎？","kulu.wait":"別輕易放棄，再來一次吧，我會繼續打頭陣的。","kulu.sync":"「這個印有我圖樣的抱枕就給你了，不准退貨！」","zarion.retry":"「在一起……我們要永遠在一起！」","arc.rescue":"「一聽到你的聲音，我就會感到無比安心，可以再呼喚我一次嗎？」"}</script><script>
 /*!
  * matter-js 0.19.0 by @liabru
  * http://brm.io/matter-js/
@@ -455,19 +476,19 @@ function music(i){
 audio.onplay=audio.onpause=refreshAudio;audio.onended=()=>music(prefs.track+1);
 const resumeMenu=()=>{if(S?.phase==='paused')pauseMenu()};
 function settings(){
- pop('音樂與設定','<label for="track" class="label">原聲曲目　/　18</label><select id="track" onchange="music(+this.value)">'+SONGS.map(([name],i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+'　'+name+'</option>').join('')+'</select><div class="row">'+icon('上一首','prev','music(prefs.track-1)')+btn('<span id="song"></span>','music()','primary')+icon('下一首','next','music(prefs.track+1)')+'</div><div class="row">'+btn('音效　'+(prefs.sfx?'開':'關'),'prefs.sfx=!prefs.sfx;savePrefs();settings()')+btn('特效　'+(prefs.light?'精簡':'完整'),'prefs.light=!prefs.light;savePrefs();settings()')+'</div>'+btn('切換介面　'+(prefs.arena?'競技場':'餘燼風格'),'switchStyle()'),resumeMenu);refreshAudio()
+ pop('音樂與設定','<label for="track" class="label">原聲曲目　/　18</label><select id="track" onchange="music(+this.value)">'+SONGS.map(([name],i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+'　'+name+'</option>').join('')+'</select><div class="row">'+icon('上一首','prev','music(prefs.track-1)')+btn('<span id="song"></span>','music()','primary')+icon('下一首','next','music(prefs.track+1)')+'</div><div class="row">'+btn('音效　'+(prefs.sfx?'開':'關'),'prefs.sfx=!prefs.sfx;savePrefs();settings()')+btn('特效　'+(prefs.light?'精簡':'完整'),'prefs.light=!prefs.light;savePrefs();settings()')+'</div>'+btn('切換介面　'+(prefs.arena?'競技場':'標準風格'),'switchStyle()'),resumeMenu);refreshAudio()
 }
 
 const ORBS={
- skill:['權能珠','#ffe0a2','M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z','點一下金環或亮起的隊員頭像，發動對應角色的權能。'],
- gold:['黃金珠','#f8d581','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z M12 8l1 2.8 2.8 1.2-2.8 1.2L12 16l-1-2.8L8.2 12l2.8-1.2Z','正常消除，這顆珠子的分數為 3 倍。'],
- wild:['萬配珠','#ffdaef','M12 2L22 12 12 22 2 12Z','可補進不同角色的連線。一次仍以同一角色搭配萬配珠消除。'],
- time:['延時珠','#d2f5f0','M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3z M12 7v5l3 2','消除時每顆加 5 秒，不是額外分數。'],
- blind:['幕盲珠','#34234d','M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M4 4l16 16','看不見角色頭像，但仍能點選並正常連消。高亮提示可以協助確認。'],
- rock:['黑質珠','#262331','m7 2 12 2 3 9-5 9-12-2-3-10z M8 8l8 8m0-8-8 8','不能正常連消。使用救援或能清障的權能移除。'],
- ice:['冰封珠','#152d59','M12 2v20M3.4 7l17.2 10m0-10L3.4 17M9 4l3 3 3-3m-6 16 3-3 3 3','先點一下解凍。解凍後才與相鄰角色珠正常消除。'],
- drain:['吞噬珠','#0b3426','M12 2c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z M9 15h6','可正常消除。留在盤面時，每 3 秒每顆扣 100 分。','每 3 秒每顆抵銷最多 100 點已造成的傷害，相當於巨獸回血。'],
- bomb:['超載珠','#5b201c','M12 2l10 19H2Z M12 8v5m0 4v.1','可正常消除。15 秒倒數歸零，每顆扣 1,500 分並消失。','倒數歸零，每顆抵銷最多 1,500 點已造成的傷害，相當於巨獸回血。']
+ skill:['權能珠','#ffe0a2','M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z','點一下亮起的角色大珠，發動對應角色的權能。'],
+ gold:['黃金珠','#f8d581','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z M12 8l1 2.8 2.8 1.2-2.8 1.2L12 16l-1-2.8L8.2 12l2.8-1.2Z','消除時，這顆珠子的分數為 3 倍。'],
+ wild:['萬配珠','#ffdaef','M12 2L22 12 12 22 2 12Z','可補進不同角色的連線，並以同一角色搭配萬配珠消除。'],
+ time:['延時珠','#d2f5f0','M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3z M12 7v5l3 2','消除時每顆加 5 秒時長。'],
+ blind:['幕盲珠','#34234d','M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M4 4l16 16','看不見角色頭像，但仍能點選並正常連消，可以利用高亮提示協助確認。'],
+ rock:['黑質珠','#262331','m7 2 12 2 3 9-5 9-12-2-3-10z M8 8l8 8m0-8-8 8','不能正常連消，只可用救援或能清除妨礙的權能移除。'],
+ ice:['冰封珠','#152d59','M12 2v20M3.4 7l17.2 10m0-10L3.4 17M9 4l3 3 3-3m-6 16 3-3 3 3','先點一下解凍，才能與相鄰角色珠正常消除。'],
+ drain:['吞噬珠','#0b3426','M12 2c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z M9 15h6','可正常消除。留在盤面時，每 3 秒每顆扣 100 分。','討伐戰每 3 秒恢復巨獸 100 點血量。'],
+ bomb:['超載珠','#5b201c','M12 2l10 19H2Z M12 8v5m0 4v.1','可正常消除。15 秒倒數後每顆扣 1,500 分並消失。','倒數歸零時，每顆恢復巨獸 1,500 點血量。']
 };
 const ORB_PAINT={skill:['#50350b','#ffd67d',null],gold:['#4e2e0a','#ffdf84','#f9cf825e'],wild:['#50243e','#ffe0f1','#ffdbef80'],time:['#17453e','#c7f6ed','#cff9ee54'],blind:['#f3dcff','#987fba',null],rock:['#f4e9f3','#82778e',null],ice:['#d4eaff','#829bd3','#193563c7'],drain:['#d1ffdf','#639877','#0a3928ae'],bomb:['#ffe4d3','#b97165','#5c211ca8']};
 function orbExample(k){const a=ORBS[k],p=ORB_PAINT[k];return '<span class="orb-example orb-'+k+'" style="--orb:'+a[1]+';--orb-ink:'+p[0]+';--orb-rim:'+p[1]+'" aria-hidden="true">'+(k==='skill'?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+a[2]+'"/></svg>'+({bomb:'<b>15</b>',gold:'<b>×3</b>'}[k]||''))+'</span>'}
@@ -477,8 +498,8 @@ function openGuide(section){
  const back=S?.phase==='paused'?pauseMenu:()=>{};
  const tabs='<nav class="row guide-tabs" aria-label="說明分類">'+btn('基本玩法','guide()',section==='rules'?'on':'')+btn('效果圖鑑','orbGuide()',section==='orbs'?'on':'')+'</nav>';
  const list=Object.entries(ORBS).map(([k,a])=>'<li>'+orbExample(k)+'<div><strong>'+a[0]+'</strong><p>'+a[3]+'</p>'+(a[4]?'<p class="hunt-note">討伐戰：'+a[4]+'</p>':'')+'</div></li>').join('');
- const rules='<p><strong>點一下就消除</strong><br>三顆以上相同角色相連，點其中一顆即可。蓄滿後點金環或亮起的頭像發動權能。每次手動發動權能珠，會先額外清除最多 3 顆妨礙珠，再發動技能；妨礙型夥伴自動發動不適用。解凍、發動權能、使用救援或完成第一次消除都會開始倒數。</p><p><strong>遇到障礙時</strong><br>流星火彈最多清 3 顆並補 5 顆；震巖流最多清 5 顆，並將最多 10 顆轉為萬配珠。分數挑戰停用流星火彈，權能挑戰停用震巖流。妨礙型夥伴蓄滿會自動行動。</p><p class="small">討伐戰選對弱點，傷害 +30%。加演條件不影響通關。鍵盤 1、2 使用救援，Esc 暫停。</p>';
- pop(section==='orbs'?'效果圖鑑':'共鳴指南',tabs+(section==='orbs'?'<p class="small">依形狀和符號辨識；不必只靠顏色。</p><ul class="orb-list">'+list+'</ul>':rules)+btn(S?.phase==='paused'?'回暫停選單':'關閉說明','closePop()','primary'),back);
+ const rules='<p><strong>點一下就消除</strong><br>三顆以上相同角色相連時，點其中一顆即可消除並累積能量，蓄滿後點擊亮起的權能珠發動能力。每次發動權能珠會清除最多 3 顆妨礙珠再發動技能。</p><p><strong>遇到障礙時</strong><br>發動流星火彈最多清除 3 顆妨礙珠並補落 5 顆角色珠；震巖流最多清 5 顆妨礙珠，並將最多 10 顆轉為萬配珠。分數挑戰停用流星火彈，權能挑戰停用震巖流。</p><p class="small">討伐戰選對弱點傷害 +30%。加演條件不影響通關。Esc 暫停。</p>';
+ pop(section==='orbs'?'效果圖鑑':'共鳴指南',tabs+(section==='orbs'?'<p class="small">除了顏色，也可依符號辨識。</p><ul class="orb-list">'+list+'</ul>':rules)+btn(S?.phase==='paused'?'回暫停選單':'關閉說明','closePop()','primary'),back);
  modal.setAttribute('aria-label',section==='orbs'?'效果圖鑑':'共鳴指南');
 }
 function guide(){openGuide('rules')}
@@ -486,7 +507,7 @@ function orbGuide(){openGuide('orbs')}
 const emblem='<svg viewBox="0 0 74 36" fill="currentColor" aria-hidden="true"><path d="M5 17 19 2h11l12 15-5 6L26 9h-4L13 19l4 8h8l5-6 5 6-7 7H12L2 22z"/><path d="m39 10 8-8h15l10 12-3 5-14 15H44L32 19l5-6 11 14h4l9-10-4-8h-8l-5 6z"/></svg>';
 function applyStyle(){
  document.body.dataset.skin=prefs.arena?'arena':'ember';
- if($('styleLabel'))$('styleLabel').textContent=prefs.arena?'競技場':'餘燼風格';
+ if($('styleLabel'))$('styleLabel').textContent=prefs.arena?'競技場':'標準風格';
 }
 function switchStyle(){prefs.arena=!prefs.arena;savePrefs();applyStyle();if(modal.open)settings();if(S?.phase==='paused')resizeBoard()}
 function home(){
@@ -501,13 +522,13 @@ function home(){
 const variant=(c)=>c.routes.length>1, complete=c=>c.routes.filter(r=>record(c,r)?.cleared).length;
 function choose(hunt){ga('Game_Mode_Select',{item_name:hunt?'討伐戰':'共鳴模式',item_id:hunt?'hunt':'resonance',item_type:'chain_burst',outcome:'select'});mode=hunt?'hunt':'res';route=lead.routes[0];category='全部';openPicker(hunt)}
 function openPicker(monster=false){
- const hunt=mode==='hunt',filters=monster?['全部','弱點加成','未完成']:['全部','有挑戰','未通關','最近同行'];
+ const hunt=mode==='hunt',filters=monster?['全部','弱點加成','未完成']:['全部','分支挑戰','未通關','最近同行'];
  category='全部';screen('select','<div class="frame">'+header(monster?'選擇討伐目標':'選擇同行隊長',hunt&&!monster?'openPicker(true)':'home()',hunt?'HUNT　／　討伐戰':'RESONANCE　／　共鳴')+'<div class="select"><div class="picker"><div class="row filters">'+filters.map((s,i)=>'<button id="tab'+i+'">'+s+'</button>').join('')+'</div><div id="roster" class="roster"></div></div><div class="card" id="detail"></div></div></div>');
  const sel=()=>monster?foe:lead;
  const draw=()=>{
   filters.forEach((s,i)=>{$('tab'+i).className=s===category?'on':'';$('tab'+i).onclick=()=>{category=s;draw()}});
   let a=monster?FOES:CAST;
-  if(category==='有挑戰')a=CAST.filter(variant);
+  if(category==='分支挑戰')a=CAST.filter(variant);
   if(category==='未通關')a=CAST.filter(c=>complete(c)<c.routes.length);
   if(category==='最近同行')a=prefs.recent.map(id=>all[id]).filter(Boolean);
   if(category==='未完成')a=FOES.filter(m=>!wins.includes(m.id));
@@ -664,7 +685,7 @@ function tap(b){
  let a=links(b);
  if(a.length<3){sound(1);motion(b,(Math.random()-.5)*3,-4);burst(b.position,4,'#fee');return}
  S.started=true;S.idle=0;S.moves++;S.stuck=0;S.combo=(S.combo+1)%3;S.best=Math.max(S.best,a.length);
- if(S.combo===0)flash('CHAIN BURST','連續三手')
+ if(S.combo===0)flash('CHAIN BURST','連段爆發')
  if(a.length>=6)speak('chain');
  let v=route.id;
  if(!S.hunt){
@@ -721,7 +742,7 @@ function cast(b){
 }
 function ability(c,l){
  if(!l)return c.desc;
- return ({proto:'【摧毀】震碎障礙，降下三顆自己和兩顆小吞噬珠。',kage:'【變質】三秒幕盲，消除發亮的剪影即可提前解除，並獲得金珠。',rub:'【奪取】攔截妨礙六秒，排除超載珠可得金珠。',kokumei:'【混沌】重排妨礙，將四顆珠子變為萬配珠。',kuzure:'【崩壞】震碎障礙，轉化五顆黃金珠。',volt:'【寂滅】引力聚珠並清除四顆障礙。',veil:'【魂命】解除冰封並送出三顆延時珠。',zoma:'【侵染】黑洞聚珠，轉化三顆萬配珠。',osae:'【壓制】縮小部分珠子，轉化五顆黃金珠。',rin:'【重力】反轉重力，暫時放大補珠，落下三顆延時珠。',wesaid:'【地脈操流】黑洞聚珠、落珠大小不定，轉化四顆金珠。',garoz:'【鎔鑄】清除八顆、移除三個障礙並轉化兩顆黃金珠。'})[c.id]||c.desc
+ return ({proto:'【摧毀】震碎障礙，降下三顆角色和兩顆小吞噬珠。',kage:'【變質】三秒幕盲，消除發亮的剪影即可提前解除，並獲得黃金珠。',rub:'【奪取】攔截妨礙六秒，排除超載珠可得黃金珠。',kokumei:'【混沌】重排妨礙，將四顆珠子變為萬配珠。',kuzure:'【崩壞】震碎障礙，轉襲五顆黃金珠。',volt:'【寂滅】引力聚珠並清除四顆妨礙珠。',veil:'【魂命】解除冰封並送出三顆延時珠。',zoma:'【侵染】黑洞聚珠，轉襲三顆萬配珠。',osae:'【壓制】縮小部分珠子，轉襲五顆黃金珠。',rin:'【重力】反轉重力，暫時放大補珠，落下三顆延時珠。',wesaid:'【地脈操流】黑洞聚珠、落珠大小不定，轉襲四顆黃金珠。',garoz:'【鎔鑄】清除八顆、移除三個妨礙珠並轉襲兩顆黃金珠。'})[c.id]||c.desc
 }
 const skillName=(c,l=c===lead)=>{
  const name=ability(c,l).split('】')[0].slice(1);
@@ -732,39 +753,39 @@ const castCopy={
  kulu:['消除 10 顆角色珠與 3 顆妨礙珠','links'],
  arc:['震動盤面，消除 8 顆角色珠與 3 顆妨礙珠','quake'],
  roar:['清除所有妨礙珠，落下 5 顆延時珠','seal'],
- takawa:['守護 8 秒，清除 5 顆妨礙珠','seal'],
- koushou:['妨礙轉萬配，另轉 5 顆黃金珠','shards'],
- igarashi:['風場 1 秒，消除 8 顆角色珠與 3 顆妨礙珠','wind'],
- area:['先反轉再側引，清 3 顆妨礙珠並落下 5 顆萬配珠','lift'],
- wakima:['清 5 顆妨礙珠，轉金珠與萬配珠；短暫引力與漂浮','vortex'],
+ takawa:['恆定守護 8 秒，清除 5 顆妨礙珠','seal'],
+ koushou:['妨礙珠轉萬配珠，另轉襲 5 顆黃金珠','shards'],
+ igarashi:['引發風場 1 秒，消除 8 顆角色珠與 3 顆妨礙珠','wind'],
+ area:['先反轉再側引力，清除 3 顆妨礙珠並落下 5 顆萬配珠','lift'],
+ wakima:['清除 5 顆妨礙珠，轉襲黃金珠與萬配珠；短暫引力與漂浮','vortex'],
  lanlan:['盤面重排並漂浮 1 秒，清除 3 顆妨礙珠','lift'],
- zarion:['放大珠子、轉 5 顆萬配珠，清除 5 顆妨礙珠','shards'],
- jareth:['重排珠子，引力 1 秒，轉 3 顆黃金珠','vortex'],
- raku:['改變珠子大小、轉金珠與萬配珠，清 5 顆妨礙珠','shards'],
- proto:['震動並清 5 顆妨礙珠；落下 3 顆自身珠、2 顆小吞噬珠','quake','震動並落下 3 顆小黑質珠、2 顆小吞噬珠'],
- kokumei:['清 4 顆妨礙珠、重排珠子，轉 4 顆萬配珠','vortex','轉 4 顆吞噬珠；10 秒內補珠大小不定'],
- kuzure:['震動並清 8 顆妨礙珠，轉 5 顆黃金珠','quake','震動並落下 2 顆大黑質珠，另轉吞噬珠與超載珠'],
+ zarion:['放大珠子、轉襲 5 顆萬配珠，清除 5 顆妨礙珠','shards'],
+ jareth:['重排珠子，引力 1 秒，轉襲 3 顆黃金珠','vortex'],
+ raku:['改變珠子大小、轉襲黃金珠與萬配珠，清除 5 顆妨礙珠','shards'],
+ proto:['震動並清除 5 顆妨礙珠；落下 3 顆角色珠、2 顆小吞噬珠','quake','震動並落下 3 顆小黑質珠、2 顆小吞噬珠'],
+ kokumei:['清除 4 顆妨礙珠、重排珠子，轉襲 4 顆萬配珠','vortex','轉襲 4 顆吞噬珠；10 秒內補珠大小不定'],
+ kuzure:['震動並清除 8 顆妨礙珠，轉襲 5 顆黃金珠','quake','震動並落下 2 顆大黑質珠，另轉吞噬珠與超載珠'],
  volt:['引力 1.5 秒，清除 4 顆妨礙珠','vortex','引力 1.5 秒，落下 4 顆小黑質珠'],
  veil:['解除冰封並落下 3 顆延時珠','frost','冰封、黑質與超載珠出現；漂浮 2 秒'],
- zoma:['引力黑洞 2 秒，轉 3 顆萬配珠','vortex','引力黑洞 2 秒，出現黑質珠與超載珠'],
- osae:['縮小珠子，轉 5 顆黃金珠','seal','縮小珠子，8 秒小尺寸補珠，並產生多種妨礙珠'],
- kage:['幕盲 3 秒；消除發亮剪影，可提前解盲並獲金珠','veil','全場幕盲 3 秒，剪影仍可連消'],
+ zoma:['引力黑洞 2 秒，轉襲 3 顆萬配珠','vortex','引力黑洞 2 秒，出現黑質珠與超載珠'],
+ osae:['縮小珠子，轉襲 5 顆黃金珠','seal','縮小珠子，8 秒小尺寸補珠，並產生多種妨礙珠'],
+ kage:['幕盲 3 秒；消除發亮剪影，可提前解盲並獲得黃金珠','veil','全場幕盲 3 秒，剪影仍可連消'],
  rub:['守護 6 秒；消除落下的超載珠可獲金珠','seal','封印權能 6 秒，落下 3 顆超載珠與 2 顆黑質珠'],
- garoz:['清 8 顆角色珠與 3 顆妨礙珠，轉 2 顆黃金珠','meteor','清角色珠和妨礙珠，另轉 2 顆超載珠'],
+ garoz:['清除 8 顆角色珠與 3 顆妨礙珠，轉襲 2 顆黃金珠','meteor','清除角色珠和妨礙珠，另轉襲 2 顆超載珠'],
  rin:['短暫反重力，5 秒放大補珠，落下 3 顆延時珠','lift','震動並反重力，大小改變，落下 3 顆延時珠'],
- wesaid:['引力黑洞、補珠大小不定，轉 4 顆黃金珠','vortex','引力黑洞、補珠大小不定，落下 2 顆超載珠']
+ wesaid:['引力黑洞、補珠大小不定，轉襲 4 顆黃金珠','vortex','引力黑洞、補珠大小不定，落下 2 顆超載珠']
 };
 const commonCast={
  '全屬性':['解除幕盲，短暫風場，轉萬配珠與黃金珠','wind'],
  '光屬性':['解除幕盲，放大珠子並轉萬配珠','links'],
- '闇屬性':['縮小珠子，幕盲 3 秒，轉 3 顆萬配珠','veil'],
+ '闇屬性':['縮小珠子，幕盲 3 秒，轉襲 3 顆萬配珠','veil'],
  '火屬性':['消除 3 顆並放大珠子，轉出 2 顆超載珠','meteor'],
- '雷屬性':['縮小珠子，轉 3 顆黃金珠與 2 顆吞噬珠','links'],
+ '雷屬性':['縮小珠子，轉襲 3 顆黃金珠與 2 顆吞噬珠','links'],
  '冰屬性':['放大部分珠子並冰封 6 顆','frost'],
  '風屬性':['風場 1.5 秒，放大珠子並落下 3 顆延時珠','wind'],
  '重力屬性':['反轉重力 1 秒，縮小珠子並落下 3 顆延時珠','lift'],
- '土屬性':['震動、縮小珠子並轉 3 顆萬配珠','quake'],
- '水屬性':['放大、轉萬配珠；漂浮 2 秒、水流 5 秒','wind']
+ '土屬性':['震動、縮小珠子並轉襲 3 顆萬配珠','quake'],
+ '水屬性':['放大、轉襲萬配珠；漂浮 2 秒、水流 5 秒','wind']
 };
 const castSymbols={quake:'bolt',meteor:'fire',vortex:'full',frost:'full',seal:'pause',veil:'help',lift:'next',wind:'sound',links:'bolt',shards:'bolt'};
 const shortPower={
@@ -773,17 +794,17 @@ const shortPower={
  koushou:['妨礙變萬配，另轉 5 金珠'],igarashi:['起風、消 8 珠、清 3 妨礙'],
  area:['反轉後側拉，補 5 萬配'],wakima:['轉金珠與萬配，聚珠漂浮'],
  lanlan:['重排盤面、短暫漂浮'],zarion:['放大珠子、轉萬配'],
- jareth:['重排聚珠、轉 3 金珠'],raku:['變更珠子大小、轉金珠與萬配'],
+ jareth:['重排聚珠、轉襲 3 金珠'],raku:['變更珠子大小、轉襲金珠與萬配'],
  proto:['清障、補自身珠和小吞噬珠','震動、落黑質與吞噬珠'],
- kokumei:['清障重排、轉 4 萬配','轉 4 吞噬珠、補珠大小不定'],
- kuzure:['震動、清 8 妨礙、轉 5 金珠','震動、落黑質與其他妨礙'],
+ kokumei:['清障重排、轉襲 4 萬配','轉襲 4 吞噬珠、補珠大小不定'],
+ kuzure:['震動、清 8 妨礙、轉襲 5 金珠','震動、落黑質與其他妨礙'],
  volt:['聚珠、清 4 妨礙','聚珠、落 4 小黑質'],
  veil:['解除冰封、補 3 延時','冰封、添妨礙，盤面漂浮'],
- zoma:['黑洞聚珠、轉 3 萬配','黑洞聚珠、添黑質與超載'],
- osae:['縮珠、轉 5 金珠','縮珠並添多種妨礙'],
+ zoma:['黑洞聚珠、轉襲 3 萬配','黑洞聚珠、添黑質與超載'],
+ osae:['縮珠、轉襲 5 金珠','縮珠並添多種妨礙'],
  kage:['消亮起的剪影解盲、獲金珠','全場幕盲 3 秒'],
  rub:['守護；清超載可獲金珠','封印 6 秒、落超載與黑質'],
- garoz:['消 8 珠、清障、轉 2 金珠','消珠清障、轉 2 超載'],
+ garoz:['消 8 珠、清障、轉襲 2 金珠','消珠清障、轉襲 2 超載'],
  rin:['反轉重力、補大珠與延時','震動反重力、補延時'],
  wesaid:['聚珠、補珠大小不定、轉金珠','聚珠、補珠大小不定、落超載']
 };
