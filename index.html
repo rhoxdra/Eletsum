@@ -213,7 +213,10 @@ html,body[data-page="game"] #view,body[data-page="game"] .board,body[data-page="
 @supports(overflow:clip){body[data-page="game"] #view,body[data-page="game"] .board,body[data-page="game"] .intro{overflow:clip}}
 body[data-page="game"] .arena>*{min-inline-size:0}
 body[data-page="game"] #talk{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;max-height:4.95em;overflow-wrap:anywhere}
-.board canvas{cursor:pointer}
+/* Suppress browser double-tap zoom without disabling accessible pinch zoom.
+   #view and the native dialog can each be their own scroll container. */
+html,body,#view,#modal{touch-action:manipulation}
+.board canvas{cursor:pointer;touch-action:manipulation;touch-action:pinch-zoom}
 .guide-tabs{position:sticky;top:0;z-index:1;background:#211917;padding:5px 0}
 .guide-tabs .btn{white-space:nowrap}
 .orb-list{list-style:none;display:grid;gap:2px;margin:0;padding:0}
@@ -227,6 +230,157 @@ body[data-page="game"] #talk{overflow:hidden;display:-webkit-box;-webkit-box-ori
 .homeHead .tools{gap:4px}.homeHead .tools>.btn{max-width:125px;padding-inline:10px;white-space:nowrap}
 @media(max-width:400px){.homeHead .tools>.btn{max-width:100px;font-size:12px;padding-inline:7px}.homeHead .tools .icon{width:31px}}
 @media(max-width:780px) and (orientation:portrait){body[data-page="game"] #talk{-webkit-line-clamp:2;max-height:2.7em}}
+
+dialog{overflow-x:hidden;overflow-y:auto;max-inline-size:calc(100% - 16px)}
+#modal .pop{grid-template-columns:minmax(0,1fr);min-inline-size:0;overflow-wrap:anywhere}
+#modal .pop>*{min-inline-size:0}
+#modal .pop .row{flex-wrap:wrap}
+#modal .pop .btn{min-inline-size:0;max-inline-size:100%}
+#modal .btn.primary::before{transform:none;clip-path:inset(0);background:linear-gradient(108deg,transparent 32%,#fff7 50%,transparent 68%) -100% 0/220% 100% no-repeat;transition:background-position .55s}
+#modal .btn.primary:hover::before{transform:none;background-position:200% 0}
+.power-roster{list-style:none;display:grid;gap:9px;margin:10px 0 0;padding:0}
+.power-roster li{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:9px}
+.power-roster .portrait{width:38px;height:38px}
+.power-roster strong{display:inline-block;margin-right:.45em}
+.power-roster p{line-height:1.4}
+#battleUI{position:absolute;inset:8px 7px auto;z-index:3;pointer-events:none;text-align:center;display:grid;gap:5px;justify-items:center;letter-spacing:0}
+.cast-feed{width:min(100%,390px);display:grid;gap:4px}
+.cast-card{--cast:#fdc97a;display:grid;grid-template-columns:25px minmax(0,1fr);align-items:center;gap:5px;color:#fff8e9;text-align:left;padding:4px 8px;background:linear-gradient(106deg,#372015f2,#151217ec 75%);border-inline-start:3px solid var(--cast);border-block-end:1px solid var(--cast);box-shadow:inset 0 0 18px #ffd5a112,0 3px 10px #0008;animation:cast-in .24s ease-out both}
+.cast-card[data-tone=danger]{--cast:#ff969a;background:linear-gradient(106deg,#472127f2,#191016eb 75%)}
+.cast-card[data-tone=help]{--cast:#a0f2ff;background:linear-gradient(106deg,#173849f2,#101823ed 75%)}
+.cast-card svg{width:22px;height:22px;color:var(--cast);filter:drop-shadow(0 0 5px var(--cast))}
+.cast-card b,.cast-card span{display:block;overflow-wrap:anywhere}
+.cast-card b{font:bold clamp(13px,2.35dvh,19px)/1.23 system-ui;color:var(--cast);letter-spacing:.045em;text-shadow:0 0 10px var(--cast)}
+.cast-card small{font:650 clamp(9px,1.55dvh,12px)/1.15 system-ui;color:#f9e7d6;letter-spacing:0}
+.cast-card span{font:650 clamp(11px,1.9dvh,15px)/1.26 system-ui}
+#battleUI .note{position:static;width:auto;min-width:0;font-weight:650;letter-spacing:0}
+#battleUI .note:has(#over:empty):has(#status:empty){display:none}
+#battleUI #over{font-size:clamp(12px,2dvh,17px)}
+#battleUI #status{font-size:clamp(10px,1.65dvh,13px);letter-spacing:0}
+#battleUI:has(.cast-card) .note{display:none}
+.charge.sealed small{color:#ffc4c7;font-weight:800;white-space:nowrap}
+@keyframes cast-in{from{opacity:.46;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:460px),(max-height:550px){#battleUI{inset:5px 4px auto;gap:3px}.cast-card{padding:3px 5px}.cast-feed{gap:2px}}
+/* Keep the existing art and menu in place; only align the banner above their left-hand column. */
+.homeHead{position:relative;min-height:clamp(44px,5.2vw,75px)}
+.homeHead .tools{margin-inline-start:auto}
+.homeHead .brand{position:absolute;inset-inline-start:calc(2.35vw + clamp(290px,31vw,470px) * .475);width:clamp(174px,17.7vw,280px);max-width:44%;transform:translateX(-50%)}
+.icon.help-mark{color:#fff0a7;background:radial-gradient(circle,#a74a26 0,#50240e 67%,transparent 69%);filter:drop-shadow(0 0 5px #ff9e49)}
+.icon.help-mark svg{filter:drop-shadow(0 0 3px #ff911f);stroke-width:2.15}
+.icon.help-mark:hover,.icon.help-mark:focus-visible{color:#fffbe1;filter:drop-shadow(0 0 9px #ffc46b)}
+#time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-timers{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:center;gap:3px 4px;width:100%;margin:0;padding:0;min-width:0;font:750 clamp(10px,1.56dvh,14px)/1.18 system-ui}
+.fx-timers:empty,.fx-mobile,.cast-compact,.cast-feed:empty{display:none}
+.fx-timers li{flex:none;display:flex;align-items:baseline;gap:.42em;padding:2px 5px;background:#0e1722ee;border:1px solid #718ba8;color:#eef6ff;border-radius:5px;max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fx-timers li span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fx-timers li b{flex:none;color:inherit;min-width:3.75ch;text-align:end}
+.fx-timers li[data-tone=danger]{background:#351319ee;color:#ffd9d9;border-color:#d97677}
+.fx-timers li[data-tone=help]{background:#162c24ee;color:#daffeb;border-color:#76b698}
+.fx-timers li.urgent{box-shadow:inset 0 0 0 1px #ff9e86}
+body[data-page=game] .members>.fx-desktop{margin-block:0 -2px}
+@media(max-width:780px),(orientation:portrait),(hover:none) and (pointer:coarse){
+ .homeHead{display:grid;grid-template-columns:1fr;grid-template-areas:"tools" "brand";justify-items:center;row-gap:3px}
+ .homeHead .brand{position:static;grid-area:brand;transform:none;width:clamp(148px,46vw,220px);max-width:85%}
+ .homeHead .tools{grid-area:tools;justify-self:end}
+ 
+ body[data-page=game] .arena #talk{height:auto;line-height:1.29;min-height:1.29em;max-height:2.58em;-webkit-line-clamp:2;font-size:clamp(12px,3.2vw,13px)}
+ .cast-feed .cast-card:not(:first-child){display:none}
+ .cast-feed .cast-card{display:flex;gap:4px;padding:3px 5px;align-items:center;min-width:0}
+ .cast-feed .cast-card svg{flex:none;width:15px;height:15px}
+ .cast-feed .cast-detail{display:none}
+ .cast-feed .cast-compact{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,2.85vw,13px);line-height:1.18}
+ .cast-compact b{display:inline;font-size:inherit;letter-spacing:0}
+ #battleUI #over,#battleUI #status{display:inline;font-size:11px;letter-spacing:0}
+ #battleUI #over:not(:empty)+#status:not(:empty)::before{content:' · '}
+ #battleUI .note{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;line-height:1.2}
+}
+@media(orientation:portrait),(max-width:780px) and (min-height:551px){
+}
+@media (orientation:landscape) and (max-height:550px){
+ .homeHead{display:flex;min-height:40px}
+ .homeHead .brand{position:absolute;inset-inline-start:23.95%;transform:translateX(-50%);width:clamp(112px,26dvh,173px);max-width:43%}
+}
+@media (orientation:landscape) and (max-height:550px) and (max-width:780px),(orientation:landscape) and (max-height:550px) and (hover:none) and (pointer:coarse){
+ .homeHead .brand{inset-inline-start:25%}
+ .fx-mobile::-webkit-scrollbar{display:none}
+}
+/* Reserve both lines even with no active effects. Neither visibility nor a digit update changes the board geometry. */
+.homeHead .brand{inset-block-start:calc(50% + clamp(5px,1dvh,13px));width:clamp(192px,19.4vw,305px);transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px #0a0505) drop-shadow(0 0 10px #ffb45d42)}
+.fx-section{min-width:0;padding:0 0 3px}
+.fx-section[hidden]{display:none}
+.arena .members .fx-section>.label{display:block;border-block-end:1px solid var(--fine);padding-block-end:5px;margin-block-end:5px}
+.fx-desktop{font:inherit;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.fx-desktop .fx-row{width:100%;min-width:0;display:grid;grid-template-columns:clamp(21px,4.1dvh,35px) minmax(0,1fr) auto;align-items:center;gap:6px;background:#100c0a85;border:1px solid #f8ce9c36;border-radius:3px;padding:3px 5px}
+.fx-desktop .fx-row .portrait,.fx-desktop .fx-symbol{width:clamp(21px,4.1dvh,35px);height:auto;aspect-ratio:1;min-width:0}
+.fx-desktop .fx-row .portrait{border-width:1px}
+.fx-desktop .fx-symbol{display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);color:var(--gold)}
+.fx-desktop .fx-row[data-tone=danger]{background:#361c1bee;border-color:#bd777c77}
+.fx-desktop .fx-row[data-tone=help]{background:#192720ee;border-color:#8eb29a77}
+.fx-desktop .fx-row.urgent{border-color:#ff9e86}
+.fx-desktop .fx-caption{display:grid;gap:0;min-width:0}
+.fx-desktop .fx-caption b{font-family:inherit;font-size:clamp(11px,1.93dvh,15px);font-weight:700;line-height:1.2;letter-spacing:.06em;text-align:start;overflow:hidden;text-overflow:ellipsis}
+.fx-desktop .fx-caption small,.fx-desktop .fx-time{font-size:clamp(10px,1.61dvh,13px);letter-spacing:0;color:#ffecd6;line-height:1.15}
+.fx-desktop .fx-time{min-width:5.7ch;justify-self:end;font-weight:650;font-variant-numeric:tabular-nums}
+.orb-example{color:var(--orb-ink,#fff7e9);border-color:var(--orb-rim,#fff7e998)}
+.orb-example.orb-skill{box-shadow:inset 0 0 0 2px #f8d494,0 0 7px #ffc770}
+@media (max-height:710px) and (min-width:781px) and (orientation:landscape){
+ .fx-desktop .fx-row{grid-template-columns:24px minmax(0,1fr) auto;padding-block:2px}
+ .fx-desktop .fx-row .portrait,.fx-desktop .fx-symbol{width:24px}
+}
+@media(max-width:780px),(orientation:portrait),(hover:none) and (pointer:coarse){
+ body[data-page=game] .arena{--fx-reserve:38px}
+ body[data-page=game] .arena #talk{height:1.3em;min-height:1.3em;max-height:1.3em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ body[data-page=game] .members>.fx-section{display:none}
+ .arena .fx-mobile{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:max-content;justify-content:safe center;align-items:center;order:3;height:var(--fx-reserve);flex:0 0 var(--fx-reserve);margin:0;padding:2px 3px;gap:2px 4px;overflow:auto hidden;scrollbar-width:none;touch-action:manipulation;border-block-end:none}
+ .arena .fx-mobile::-webkit-scrollbar{display:none}
+ .fx-mobile li{padding:1px 5px;line-height:1.05;min-height:0;font-size:11px}
+ .cast-feed .cast-compact{display:grid;grid-template-columns:minmax(0,1fr);line-height:1.18}
+ .cast-compact>b,.cast-compact>span{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cast-feed .cast-card svg{width:17px;height:17px}
+ .homeHead .brand{transform:none;width:clamp(167px,51vw,242px);margin-block-start:4px}
+}
+@media (orientation:landscape) and (max-height:550px){
+ .homeHead .brand{transform:translate(-50%,-50%);width:clamp(120px,29dvh,185px);margin:0;inset-block-start:calc(50% + 3px)}
+}
+@media (orientation:landscape) and (max-height:550px) and (max-width:780px),(orientation:landscape) and (max-height:550px) and (hover:none) and (pointer:coarse){
+ body[data-page=game] .arena{grid-template-areas:"hud fx members" "hud board members" "intro board members" "aid board members";grid-template-rows:var(--fx-reserve) auto 1fr auto;grid-template-columns:minmax(128px,1fr) min(calc((100dvh - 64px)*.70671),42vw) minmax(128px,1fr)}
+ .arena .fx-mobile{grid-area:fx}
+}
+.cut.challenge:before{background:linear-gradient(0deg,#100c0bf7 0%,#160f12dd 23%,#1a1017a6 60%,#190e1680 100%);box-shadow:inset 0 0 28px #130d15bf}
+.cut.challenge .badge{color:#ffcf94}
+.sceneButtons .btn{white-space:nowrap}
+.orb-example.orb-skill{position:relative;background:radial-gradient(circle,#573522 30%,#201916 76%);box-shadow:inset 0 0 0 2px #ffc251,0 0 7px #ffc770}
+.orb-example.orb-skill:before{content:'';position:absolute;inset:5px;border-radius:50%;border:1px dashed #ffce81}
+.art-open{display:none}
+@media (min-width:781px) and (orientation:landscape) and (max-height:800px){
+ body[data-page=game] .arena .members{gap:clamp(3px,.55dvh,6px)}
+ .arena .members .fx-section>.label{padding-block-end:3px;margin-block-end:3px}
+ .arena .fx-desktop{gap:2px}
+ .arena .fx-desktop .fx-row{grid-template-columns:22px minmax(0,1fr) auto;padding:2px 4px}
+ .arena .fx-desktop .fx-row .portrait,.arena .fx-desktop .fx-symbol{width:22px}
+}
+@keyframes game-art-sweep{from{transform:translateX(0) translateZ(0)}to{transform:translateX(-35%) translateZ(0)}}
+@keyframes foe-timer-radiance{0%,100%{box-shadow:inset 0 0 3px #ffbd7540,0 0 4px #ed654888}50%{box-shadow:inset 0 0 6px #ffbd7580,0 0 7px #ed6548a0}}
+@media(orientation:portrait){
+ body[data-page=game]:not([data-art-view]) #art[data-wide="yes"]{width:180%;animation:game-art-sweep 14s ease-in-out infinite alternate}
+}
+@media(max-width:780px),(orientation:portrait),(hover:none) and (pointer:coarse){
+ body[data-page=game] .arena{--mobile-read-size:clamp(12px,3.2vw,13px);--fx-reserve:42px}
+ body[data-page=game] .arena .intro{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;column-gap:5px}
+ body[data-page=game] .arena #talk{font-size:var(--mobile-read-size)}
+ body[data-page=game] .arena #artOpen{display:block;grid-column:2;grid-row:1;min-height:23px;padding:0 5px;font-size:var(--mobile-read-size);font-weight:700;color:#f8ce9c;border-inline-start:1px solid var(--fine);line-height:1.3;white-space:nowrap}
+ .arena .fx-mobile li{font-size:var(--mobile-read-size);padding-block:1px}
+ .arena .fx-mobile li[data-foe]{color:#fff0c8;background:linear-gradient(115deg,#5d2919,#3d1b29);border-color:#da9674;animation:foe-timer-radiance 2s ease-in-out infinite}
+ .arena .fx-mobile li[data-foe] span::before{content:'◆';font-size:.72em;margin-inline-end:.38em;color:#ffb286}
+}
+body[data-art-view] #art{inset:0;width:100%;transform:none;animation:none;background-position:var(--art-x,50%) var(--art-y,50%)}
+body[data-art-view="fit"] #art{background-size:contain;background-repeat:no-repeat}
+body[data-art-view] #shade{visibility:hidden}
+body[data-art-view] #view>*:not(#artViewer){visibility:hidden}
+#artViewer{position:fixed;inset:0;z-index:9;touch-action:none;visibility:visible}
+#artViewer .art-tools{position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+#artViewer .btn{background:#201917eb;border:1px solid var(--fine);min-height:38px;padding:5px 10px;font-size:13px}
+#artViewer .art-caption{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:#fff4de;background:#19100dde;padding:4px 10px;border-radius:10px;font-size:13px}
 </style></head>
 <body><div id="art"></div><div id="shade"></div>
 <main id="view"></main><dialog id="modal"></dialog><audio id="audio" preload="none"></audio>
@@ -261,14 +415,14 @@ const path=c=>'images/'+c.id+'.webp',pic=(c)=>'<img alt="" loading="lazy" class=
 const glyphs={right:'M9 5l7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',sound:'M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4',help:'M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',play:'M5 3v18l15-9z',fight:'M3 3l4 1 12 12-3 3L4 7z M14 19l5-5m-1 4 3 3M14 7l3-3 4-1-1 4-3 3m-9 4-5 5m1-6 7 7',book:'M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3z M12 7v14',fire:'M12 2l2 8 4-4c7 13-3 16-6 16S0 19 5 9l2 3z',bolt:'M14 2 3 14h7l-1 8 12-13h-8z',pause:'M6 4h3v16H6z M15 4h3v16h-3z',close:'M5 5l14 14M5 19 19 5',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',next:'M4 4v16l12-8zM19 4v16',prev:'M20 4v16L8 12zM5 4v16'};
 const ico=i=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="'+glyphs[i]+'"/></svg>';
 const btn=(label,action,cls='')=>'<button class="btn '+cls+'" onclick="'+action+'">'+label+'</button>';
-const icon=(label,i,action)=>'<button title="'+label+'" aria-label="'+label+'" class="icon" onclick="'+action+'">'+ico(i)+'</button>';
+const icon=(label,i,action)=>'<button title="'+label+'" aria-label="'+label+'" class="icon'+(i==='help'?' help-mark':'')+'" onclick="'+action+'">'+ico(i)+'</button>';
 const header=(title,back,subtitle='')=>'<div class="head">'+icon('返回','back',back)+'<div class="grow"><div class="label">'+subtitle+'</div><h2>'+title+'</h2></div><span class="headSeal">'+emblem+'</span>'+icon('玩法說明','help','guide()')+icon('音樂設定','sound','settings()')+'</div>';
 function screen(name,content){if(modal.open)modal.close();document.body.dataset.page=name;view.innerHTML=content;view.scrollTop=0}
 let artTicket=0;
-function bg(url,fallback='images/background.webp'){
+function bg(url,fallback='images/background.webp',wide=true){
  const ticket=++artTicket,img=new Image();
- img.onload=()=>{if(ticket===artTicket)$('art').style.backgroundImage='url("'+asset(url)+'")'};
- img.onerror=()=>{if(ticket===artTicket&&url!==fallback)bg(fallback,fallback)};img.src=asset(url)
+ img.onload=()=>{if(ticket===artTicket){const art=$('art');art.style.backgroundImage='url("'+asset(url)+'")';art.dataset.wide=wide&&img.naturalWidth>=img.naturalHeight?'yes':'no';art.dataset.iw=img.naturalWidth;art.dataset.ih=img.naturalHeight}};
+ img.onerror=()=>{if(ticket===artTicket&&url!==fallback)bg(fallback,fallback,wide)};img.src=asset(url)
 }
 function pop(title,body,back=null){
  popupBack=back;modal.setAttribute('aria-label',title);modal.innerHTML='<section class="gap pop"><div class="between"><h2>'+title+'</h2>'+(back?icon('關閉','close','closePop()'):'')+'</div>'+body+'</section>';
@@ -305,26 +459,27 @@ function settings(){
 }
 
 const ORBS={
- skill:['權能珠','#d89435','M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z','點一下金環或亮起的隊員頭像，發動對應角色的權能。'],
- gold:['黃金珠','#865318','m3 7 9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5m-9 5v10','正常消除，這顆珠子的分數為 3 倍。'],
- wild:['萬配珠','#654196','m12 2 10 10-10 10L2 12z M7 12h10m-5-5v10','可補進不同角色的連線。一次仍以同一角色搭配萬配珠消除。'],
- time:['延時珠','#126464','M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3z M12 7v5l3 2','消除時每顆加 5 秒，不是額外分數。'],
- blind:['幕盲珠','#503572','M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M4 4l16 16','看不見角色頭像，但仍能點選並正常連消。高亮提示可以協助確認。'],
- rock:['黑質珠','#403440','m7 2 12 2 3 9-5 9-12-2-3-10z M8 8l8 8m0-8-8 8','不能正常連消。使用救援或能清障的權能移除。'],
- ice:['冰封珠','#235e99','M12 2v20M3.4 7l17.2 10m0-10L3.4 17M9 4l3 3 3-3m-6 16 3-3 3 3','先點一下解凍。解凍後才與相鄰角色珠正常消除。'],
- drain:['吞噬珠','#176336','M12 2c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z M9 15h6','可正常消除。留在盤面時，每 3 秒每顆扣 100 分。','每 3 秒每顆抵銷最多 100 點已造成的傷害，相當於巨獸回血。'],
- bomb:['超載珠','#9a362b','M12 2l10 19H2Z M12 8v5m0 4v.1','可正常消除。15 秒倒數歸零，每顆扣 1,500 分並消失。','倒數歸零，每顆抵銷最多 1,500 點已造成的傷害，相當於巨獸回血。']
+ skill:['權能珠','#ffe0a2','M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z','點一下金環或亮起的隊員頭像，發動對應角色的權能。'],
+ gold:['黃金珠','#f8d581','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z M12 8l1 2.8 2.8 1.2-2.8 1.2L12 16l-1-2.8L8.2 12l2.8-1.2Z','正常消除，這顆珠子的分數為 3 倍。'],
+ wild:['萬配珠','#ffdaef','M12 2L22 12 12 22 2 12Z','可補進不同角色的連線。一次仍以同一角色搭配萬配珠消除。'],
+ time:['延時珠','#d2f5f0','M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3z M12 7v5l3 2','消除時每顆加 5 秒，不是額外分數。'],
+ blind:['幕盲珠','#34234d','M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z M4 4l16 16','看不見角色頭像，但仍能點選並正常連消。高亮提示可以協助確認。'],
+ rock:['黑質珠','#262331','m7 2 12 2 3 9-5 9-12-2-3-10z M8 8l8 8m0-8-8 8','不能正常連消。使用救援或能清障的權能移除。'],
+ ice:['冰封珠','#152d59','M12 2v20M3.4 7l17.2 10m0-10L3.4 17M9 4l3 3 3-3m-6 16 3-3 3 3','先點一下解凍。解凍後才與相鄰角色珠正常消除。'],
+ drain:['吞噬珠','#0b3426','M12 2c0 0-7 8-7 13a7 7 0 0 0 14 0c0-5-7-13-7-13z M9 15h6','可正常消除。留在盤面時，每 3 秒每顆扣 100 分。','每 3 秒每顆抵銷最多 100 點已造成的傷害，相當於巨獸回血。'],
+ bomb:['超載珠','#5b201c','M12 2l10 19H2Z M12 8v5m0 4v.1','可正常消除。15 秒倒數歸零，每顆扣 1,500 分並消失。','倒數歸零，每顆抵銷最多 1,500 點已造成的傷害，相當於巨獸回血。']
 };
-function orbExample(k){const a=ORBS[k];return '<span class="orb-example orb-'+k+'" style="--orb:'+a[1]+'" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+a[2]+'"/></svg>'+({time:'<b>+5 秒</b>',bomb:'<b>15</b>',gold:'<b>×3</b>'}[k]||'')+'</span>'}
+const ORB_PAINT={skill:['#50350b','#ffd67d',null],gold:['#4e2e0a','#ffdf84','#f9cf825e'],wild:['#50243e','#ffe0f1','#ffdbef80'],time:['#17453e','#c7f6ed','#cff9ee54'],blind:['#f3dcff','#987fba',null],rock:['#f4e9f3','#82778e',null],ice:['#d4eaff','#829bd3','#193563c7'],drain:['#d1ffdf','#639877','#0a3928ae'],bomb:['#ffe4d3','#b97165','#5c211ca8']};
+function orbExample(k){const a=ORBS[k],p=ORB_PAINT[k];return '<span class="orb-example orb-'+k+'" style="--orb:'+a[1]+';--orb-ink:'+p[0]+';--orb-rim:'+p[1]+'" aria-hidden="true">'+(k==='skill'?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+a[2]+'"/></svg>'+({bomb:'<b>15</b>',gold:'<b>×3</b>'}[k]||''))+'</span>'}
 function openGuide(section){
  if(playing())S.phase='paused';
  if(S?.phase==='paused')S.hover=null;
  const back=S?.phase==='paused'?pauseMenu:()=>{};
- const tabs='<nav class="row guide-tabs" aria-label="說明分類">'+btn('基本玩法','guide()',section==='rules'?'on':'')+btn('珠子圖鑑','orbGuide()',section==='orbs'?'on':'')+'</nav>';
+ const tabs='<nav class="row guide-tabs" aria-label="說明分類">'+btn('基本玩法','guide()',section==='rules'?'on':'')+btn('效果圖鑑','orbGuide()',section==='orbs'?'on':'')+'</nav>';
  const list=Object.entries(ORBS).map(([k,a])=>'<li>'+orbExample(k)+'<div><strong>'+a[0]+'</strong><p>'+a[3]+'</p>'+(a[4]?'<p class="hunt-note">討伐戰：'+a[4]+'</p>':'')+'</div></li>').join('');
- const rules='<p><strong>點一下就消除</strong><br>三顆以上相同角色相連，點其中一顆即可。蓄滿後點金環或亮起的頭像發動權能。解凍、發動權能、使用救援或完成第一次消除都會開始倒數。</p><p><strong>遇到障礙時</strong><br>流星火彈最多清 3 顆並補 5 顆；震巖流最多清 5 顆，並將最多 10 顆轉為萬配珠。分數挑戰停用流星火彈，權能挑戰停用震巖流。妨礙型夥伴蓄滿會自動行動。</p><p class="small">討伐戰選對弱點，傷害 +30%。加演條件不影響通關。鍵盤 1、2 使用救援，Esc 暫停。</p>';
- pop(section==='orbs'?'珠子圖鑑':'共鳴指南',tabs+(section==='orbs'?'<p class="small">依形狀和符號辨識；不必只靠顏色。</p><ul class="orb-list">'+list+'</ul>':rules)+btn(S?.phase==='paused'?'回暫停選單':'關閉說明','closePop()','primary'),back);
- modal.setAttribute('aria-label',section==='orbs'?'珠子圖鑑':'共鳴指南');
+ const rules='<p><strong>點一下就消除</strong><br>三顆以上相同角色相連，點其中一顆即可。蓄滿後點金環或亮起的頭像發動權能。每次手動發動權能珠，會先額外清除最多 3 顆妨礙珠，再發動技能；妨礙型夥伴自動發動不適用。解凍、發動權能、使用救援或完成第一次消除都會開始倒數。</p><p><strong>遇到障礙時</strong><br>流星火彈最多清 3 顆並補 5 顆；震巖流最多清 5 顆，並將最多 10 顆轉為萬配珠。分數挑戰停用流星火彈，權能挑戰停用震巖流。妨礙型夥伴蓄滿會自動行動。</p><p class="small">討伐戰選對弱點，傷害 +30%。加演條件不影響通關。鍵盤 1、2 使用救援，Esc 暫停。</p>';
+ pop(section==='orbs'?'效果圖鑑':'共鳴指南',tabs+(section==='orbs'?'<p class="small">依形狀和符號辨識；不必只靠顏色。</p><ul class="orb-list">'+list+'</ul>':rules)+btn(S?.phase==='paused'?'回暫停選單':'關閉說明','closePop()','primary'),back);
+ modal.setAttribute('aria-label',section==='orbs'?'效果圖鑑':'共鳴指南');
 }
 function guide(){openGuide('rules')}
 function orbGuide(){openGuide('orbs')}
@@ -336,11 +491,11 @@ function applyStyle(){
 function switchStyle(){prefs.arena=!prefs.arena;savePrefs();applyStyle();if(modal.open)settings();if(S?.phase==='paused')resizeBoard()}
 function home(){
  S=null;run=null;bg('images/background.webp');
- screen('home','<div class="homeHead"><img class="brand" src="'+asset('images/banner.webp')+'" alt="無限元素"><div class="row tools">'+btn(ico('sound')+'<span id="now">配樂</span>','settings()')+btn('珠子圖鑑','orbGuide()')+icon('玩法說明','help','guide()')+'</div></div>'+
+ screen('home','<div class="homeHead"><img class="brand" src="'+asset('images/banner.webp')+'" alt="無限元素"><div class="row tools">'+btn(ico('sound')+'<span id="now">配樂</span>','settings()')+btn('效果圖鑑','orbGuide()')+icon('玩法說明','help','guide()')+'</div></div>'+
  '<section class="cover"><h1 class="word"><b>CHAIN</b><i>BURST</i></h1><div class="homeRule">'+emblem+'</div>'+
  '<div class="mainmenu">'+btn(ico('bolt')+'開始共鳴'+ico('right'),'choose(false)','primary')+
  '<div class="altmenu"><button onclick="choose(true)">'+ico('fight')+'討伐戰</button><button onclick="gallery(0)">'+ico('book')+'回憶畫廊</button></div></div></section>'+
- '<div class="homeFoot"><button class="row" onclick="switchStyle()"><span class="styleSample"></span>切換介面　<b id="styleLabel"></b></button><span class="subtle">ENDLESS ELEMENT　／　1.0</span></div>');
+ '<div class="homeFoot"><button class="row" onclick="switchStyle()"><span class="styleSample"></span>切換介面　<b id="styleLabel"></b></button><span class="subtle">ENDLESS ELEMENT　／　1.5</span></div>');
  applyStyle();refreshAudio()
 }
 const variant=(c)=>c.routes.length>1, complete=c=>c.routes.filter(r=>record(c,r)?.cleared).length;
@@ -362,11 +517,12 @@ function openPicker(monster=false){
  };
  function detail(){
   const c=sel(),r=route,m=foe,hp=hpFor(m,1),wn=m.weakness.map(w=>all[w]?.name||w).join('、');
-  let image=monster?m.bgImage:c.bgUrl;bg(image);
+  const challenge=!hunt&&!monster&&r.id!=='default';
+  let image=monster?m.bgImage:challenge?(r.bg||c.bgUrl):c.bgUrl;bg(image,c.bgUrl||'images/background.webp');
   let copy=monster?'<p class="talk">'+t(m.id+'.intro')+'</p><p><strong>'+m.skillName+'</strong>　'+m.skillDesc+'</p><p class="small">HP　'+fmt(hp)+' → '+fmt(hpFor(m,2))+'<br>弱點　'+wn+'</p><p>隊長　'+lead.name+(weak(lead,m)?'　<strong>傷害 +30%</strong>':'')+'</p>':
    (!hunt&&variant(c)?'<div class="routes">'+c.routes.map((v,i)=>'<button data-v="'+i+'" class="'+(v===r?'on':'')+'">'+v.title+(record(c,v)?.cleared?' ✓':'')+'</button>').join('')+'</div>':'')+
    '<p class="talk">「'+t(key(c,r)+'.start')+'」</p><p>'+ability(c,true)+'</p><p class="small">'+(hunt?m.name+'　'+(weak(c,m)?'弱點加成 +30%':'一般傷害'):routeGoals(r))+'</p>'+(r.task?'<p class="small"><strong>加演</strong>　'+r.task+'</p>':'');
-  $('detail').innerHTML='<div class="cut" id="cut"><div><span class="badge">'+(monster?'討伐目標':c.element+' · '+(hunt?c.reqLeader:needs(c,r))+' 顆')+'</span><h2>'+c.name+'</h2></div></div><div class="info">'+copy+'</div><div class="row start">'+(monster?btn('換隊長','openPicker(false)'):'')+btn((monster?'展開討伐':'同行出發')+ico('right'),'begin()','primary grow')+'</div>';
+  $('detail').innerHTML='<div class="cut'+(challenge?' challenge':'')+'" id="cut"><div><span class="badge">'+(monster?'討伐目標':c.element)+'</span><h2>'+c.name+'</h2></div></div><div class="info">'+copy+'</div><div class="row start">'+(monster?btn('換隊長','openPicker(false)'):'')+btn((monster?'展開討伐':'同行出發')+ico('right'),'begin()','primary grow')+'</div>';
   $('cut').style.backgroundImage='url("'+asset(image)+'")';
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{route=c.routes[+b.dataset.v];detail()})
  }
@@ -385,7 +541,7 @@ function gallery(idx=galleryTab){
  document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{
   let a=list[+b.dataset.story];if(idx===2)return remember(a.key);
   if(!a.done){if(idx===1){foe=a.c;choose(true)}else{lead=a.c;mode='res';route=a.r;openPicker()}return}
-  story(a.c,a.r,false,false)
+  story(a.c,a.r,false)
  })
 }
 
@@ -407,7 +563,10 @@ function ball(c=actor(),x=35+Math.random()*330,y=-40,kind='',r=0){
 }
 function size(b,r){let k=r/b.r;Body.scale(b,k,k);b.r=r;Sleeping.set(b,false)}
 function motion(b,vx,vy){Sleeping.set(b,false);Body.setVelocity(b,{x:vx,y:vy})}
-function remove(b){let i=S.balls.indexOf(b);if(i<0)return;S.balls.splice(i,1);World.remove(S.engine.world,b)}
+// Wake the supported stack on the same physics step as a removal. Several
+// removals in one skill share a wake pass, without injecting sideways motion.
+function remove(b){let i=S.balls.indexOf(b);if(i<0)return;S.balls.splice(i,1);World.remove(S.engine.world,b);S.wakeStack=true}
+function wakeStack(){if(!S.wakeStack)return;S.wakeStack=false;for(const b of S.balls)if(b.isSleeping)Sleeping.set(b,false)}
 function near(a,b){let dx=a.position.x-b.position.x,dy=a.position.y-b.position.y;return dx*dx+dy*dy<(a.r+b.r+25)**2}
 function links(root){
  if(!root||!good(root))return [];
@@ -468,14 +627,14 @@ function clean(n=100){
 }
 function rescue(ix){
  if(!playing()||!S.items[ix])return;S.items[ix]--;S.aids++;S.assistAt=S.moves;S.started=true;S.idle=0;S.hint=[];S.hover=null;sound(8);clean(ix?5:3);
- if(ix){quake();change(10,'wild',S.balls.filter(b=>!b.kind&&b.c!==foe));flash('震巖流！','萬配珠已就位')}
+ if(ix){quake();change(10,'wild',S.balls.filter(b=>!b.kind&&b.c!==foe));announce('震巖流','亞爾克 · 協助','清最多 5 顆妨礙珠，轉最多 10 顆萬配珠','help','quake',{x:200,y:510},'清 5 妨礙、轉 10 萬配')}
  else{
   const safe=S.team.filter(c=>c.type!=='negative');
   for(let i=0;i<5;i++){
    const r=Math.random(),c=r<.35?safe[0]:r<.6&&safe[1]?safe[1]:r<.8&&safe[2]?safe[2]:random(safe);
    ball(c,40+Math.random()*320,-R-i*30)
   }
-  flash('流星火彈','五顆角色珠增援')
+  announce('流星火彈','亞爾克 · 協助','清最多 3 顆妨礙珠，補 5 顆角色珠','help','meteor',{x:200,y:520},'清 3 妨礙、補 5 珠')
  }
  speak('help');refresh()
 }
@@ -500,7 +659,7 @@ function tap(b){
  if(!playing()||!b||!S.balls.includes(b))return;
  S.hover=null;S.hint=[];
  if(b.kind==='rock'){flash('黑質珠','使用救援清除');return}
- if(b.kind==='ice'){S.started=true;b.kind='';burst(b.position,9,'#adefff');sound(3);flash('冰封珠已解凍','可照常連消');return}
+ if(b.kind==='ice'){S.started=true;b.kind='';burst(b.position,9,'#adefff');sound(3);return}
  if(b.kind==='skill'){cast(b);return}
  let a=links(b);
  if(a.length<3){sound(1);motion(b,(Math.random()-.5)*3,-4);burst(b.position,4,'#fee');return}
@@ -548,107 +707,235 @@ function scoreGroup(group,manual){
  ring(pos,color,Math.min(116,arr.length*11));sound(arr.length);S.fillTime=.24;
  if(!manual)S.sync=false;
  for(let c of power){
-  if(c.type==='negative'&&c!==lead){if(shielded())continue;skill(c,false);flash(c.name,'妨礙 · '+skillName(c))}
-  else {let orb=ball(c,60+Math.random()*280,65,'skill');motion(orb,0,2);if(c===lead)flash(skillName(c),'點金圈或隊長頭像')}
+  if(c.type==='negative'&&c!==lead){if(shielded())continue;skill(c,false)}
+  else {let orb=ball(c,60+Math.random()*280,65,'skill');motion(orb,0,2)}
  }
 }
 function shielded(){if(!S.fx.guard)return false;if(lead.id==='takawa'&&route.id==='wolf'&&!S.hunt)S.special=true;return true}
 function cast(b){
  if(!playing()||!b||b.kind!=='skill'||!S.balls.includes(b))return;
- if(S.fx.seal){flash('權能封印中','解除後即可使用');return}
+ if(S.fx.seal){flash('權能封印中','還有 '+tenths(S.fx.seal)+' 秒解封');return}
  S.started=true;S.hint=[];S.hover=null;S.idle=0;S.sync=false;
  let c=b.c;remove(b);if(c===lead){S.used++;S.after=true;S.hits=0}
- ring(b.position,'#ffce56',160);sound(10);flash(c.name,skillName(c));skill(c,c===lead,b.position);settle()
+ ring(b.position,'#ffce56',160);sound(10);clean(3);skill(c,c===lead,b.position);settle()
 }
 function ability(c,l){
  if(!l)return c.desc;
  return ({proto:'【摧毀】震碎障礙，降下三顆自己和兩顆小吞噬珠。',kage:'【變質】三秒幕盲，消除發亮的剪影即可提前解除，並獲得金珠。',rub:'【奪取】攔截妨礙六秒，排除超載珠可得金珠。',kokumei:'【混沌】重排妨礙，將四顆珠子變為萬配珠。',kuzure:'【崩壞】震碎障礙，轉化五顆黃金珠。',volt:'【寂滅】引力聚珠並清除四顆障礙。',veil:'【魂命】解除冰封並送出三顆延時珠。',zoma:'【侵染】黑洞聚珠，轉化三顆萬配珠。',osae:'【壓制】縮小部分珠子，轉化五顆黃金珠。',rin:'【重力】反轉重力，暫時放大補珠，落下三顆延時珠。',wesaid:'【地脈操流】黑洞聚珠、落珠大小不定，轉化四顆金珠。',garoz:'【鎔鑄】清除八顆、移除三個障礙並轉化兩顆黃金珠。'})[c.id]||c.desc
 }
-const skillName=c=>ability(c,c===lead).split('】')[0].slice(1);
+const skillName=(c,l=c===lead)=>{
+ const name=ability(c,l).split('】')[0].slice(1);
+ // Some elemental users had an attribute label in their raw skill text.
+ return c.element.endsWith('元素')?name.replace(/屬性/g,'元素'):name;
+};
+const castCopy={
+ kulu:['消除 10 顆角色珠與 3 顆妨礙珠','links'],
+ arc:['震動盤面，消除 8 顆角色珠與 3 顆妨礙珠','quake'],
+ roar:['清除所有妨礙珠，落下 5 顆延時珠','seal'],
+ takawa:['守護 8 秒，清除 5 顆妨礙珠','seal'],
+ koushou:['妨礙轉萬配，另轉 5 顆黃金珠','shards'],
+ igarashi:['風場 1 秒，消除 8 顆角色珠與 3 顆妨礙珠','wind'],
+ area:['先反轉再側引，清 3 顆妨礙珠並落下 5 顆萬配珠','lift'],
+ wakima:['清 5 顆妨礙珠，轉金珠與萬配珠；短暫引力與漂浮','vortex'],
+ lanlan:['盤面重排並漂浮 1 秒，清除 3 顆妨礙珠','lift'],
+ zarion:['放大珠子、轉 5 顆萬配珠，清除 5 顆妨礙珠','shards'],
+ jareth:['重排珠子，引力 1 秒，轉 3 顆黃金珠','vortex'],
+ raku:['改變珠子大小、轉金珠與萬配珠，清 5 顆妨礙珠','shards'],
+ proto:['震動並清 5 顆妨礙珠；落下 3 顆自身珠、2 顆小吞噬珠','quake','震動並落下 3 顆小黑質珠、2 顆小吞噬珠'],
+ kokumei:['清 4 顆妨礙珠、重排珠子，轉 4 顆萬配珠','vortex','轉 4 顆吞噬珠；10 秒內補珠大小不定'],
+ kuzure:['震動並清 8 顆妨礙珠，轉 5 顆黃金珠','quake','震動並落下 2 顆大黑質珠，另轉吞噬珠與超載珠'],
+ volt:['引力 1.5 秒，清除 4 顆妨礙珠','vortex','引力 1.5 秒，落下 4 顆小黑質珠'],
+ veil:['解除冰封並落下 3 顆延時珠','frost','冰封、黑質與超載珠出現；漂浮 2 秒'],
+ zoma:['引力黑洞 2 秒，轉 3 顆萬配珠','vortex','引力黑洞 2 秒，出現黑質珠與超載珠'],
+ osae:['縮小珠子，轉 5 顆黃金珠','seal','縮小珠子，8 秒小尺寸補珠，並產生多種妨礙珠'],
+ kage:['幕盲 3 秒；消除發亮剪影，可提前解盲並獲金珠','veil','全場幕盲 3 秒，剪影仍可連消'],
+ rub:['守護 6 秒；消除落下的超載珠可獲金珠','seal','封印權能 6 秒，落下 3 顆超載珠與 2 顆黑質珠'],
+ garoz:['清 8 顆角色珠與 3 顆妨礙珠，轉 2 顆黃金珠','meteor','清角色珠和妨礙珠，另轉 2 顆超載珠'],
+ rin:['短暫反重力，5 秒放大補珠，落下 3 顆延時珠','lift','震動並反重力，大小改變，落下 3 顆延時珠'],
+ wesaid:['引力黑洞、補珠大小不定，轉 4 顆黃金珠','vortex','引力黑洞、補珠大小不定，落下 2 顆超載珠']
+};
+const commonCast={
+ '全屬性':['解除幕盲，短暫風場，轉萬配珠與黃金珠','wind'],
+ '光屬性':['解除幕盲，放大珠子並轉萬配珠','links'],
+ '闇屬性':['縮小珠子，幕盲 3 秒，轉 3 顆萬配珠','veil'],
+ '火屬性':['消除 3 顆並放大珠子，轉出 2 顆超載珠','meteor'],
+ '雷屬性':['縮小珠子，轉 3 顆黃金珠與 2 顆吞噬珠','links'],
+ '冰屬性':['放大部分珠子並冰封 6 顆','frost'],
+ '風屬性':['風場 1.5 秒，放大珠子並落下 3 顆延時珠','wind'],
+ '重力屬性':['反轉重力 1 秒，縮小珠子並落下 3 顆延時珠','lift'],
+ '土屬性':['震動、縮小珠子並轉 3 顆萬配珠','quake'],
+ '水屬性':['放大、轉萬配珠；漂浮 2 秒、水流 5 秒','wind']
+};
+const castSymbols={quake:'bolt',meteor:'fire',vortex:'full',frost:'full',seal:'pause',veil:'help',lift:'next',wind:'sound',links:'bolt',shards:'bolt'};
+const shortPower={
+ kulu:['消 10 珠、清 3 妨礙'],arc:['震開盤面，消 8 珠、清 3 妨礙'],
+ roar:['清全場妨礙、補 5 延時'],takawa:['守護 8 秒、清 5 妨礙'],
+ koushou:['妨礙變萬配，另轉 5 金珠'],igarashi:['起風、消 8 珠、清 3 妨礙'],
+ area:['反轉後側拉，補 5 萬配'],wakima:['轉金珠與萬配，聚珠漂浮'],
+ lanlan:['重排盤面、短暫漂浮'],zarion:['放大珠子、轉萬配'],
+ jareth:['重排聚珠、轉 3 金珠'],raku:['變更珠子大小、轉金珠與萬配'],
+ proto:['清障、補自身珠和小吞噬珠','震動、落黑質與吞噬珠'],
+ kokumei:['清障重排、轉 4 萬配','轉 4 吞噬珠、補珠大小不定'],
+ kuzure:['震動、清 8 妨礙、轉 5 金珠','震動、落黑質與其他妨礙'],
+ volt:['聚珠、清 4 妨礙','聚珠、落 4 小黑質'],
+ veil:['解除冰封、補 3 延時','冰封、添妨礙，盤面漂浮'],
+ zoma:['黑洞聚珠、轉 3 萬配','黑洞聚珠、添黑質與超載'],
+ osae:['縮珠、轉 5 金珠','縮珠並添多種妨礙'],
+ kage:['消亮起的剪影解盲、獲金珠','全場幕盲 3 秒'],
+ rub:['守護；清超載可獲金珠','封印 6 秒、落超載與黑質'],
+ garoz:['消 8 珠、清障、轉 2 金珠','消珠清障、轉 2 超載'],
+ rin:['反轉重力、補大珠與延時','震動反重力、補延時'],
+ wesaid:['聚珠、補珠大小不定、轉金珠','聚珠、補珠大小不定、落超載']
+};
+const compactGeneric={
+ '全屬性':'解盲、起風、轉金珠與萬配','光屬性':'解盲、放大、轉萬配','闇屬性':'縮珠、幕盲、轉萬配',
+ '火屬性':'消珠、放大、轉超載','雷屬性':'縮珠、轉金珠與吞噬','冰屬性':'放大並冰封 6 珠',
+ '風屬性':'起風、放大、落延時','重力屬性':'反轉重力、落延時','土屬性':'震動縮珠、轉萬配','水屬性':'漂浮、水流加分、轉萬配'
+};
+function compactFoe(k){
+ const parts=[];
+ for(const [flag,name] of [['seal','封印'],['black','黑質珠'],['bomb','超載珠'],['green','吞噬珠'],['blind','幕盲'],['freeze','冰封'],['quake','震動'],['gravity','反轉重力'],['wind','風場'],['gold','黃金珠']]){
+  if(k.includes(flag)&&!(flag==='black'&&k==='blackhole'))parts.push(name);
+ }
+ return k==='blackhole'?'黑洞聚珠':parts.join('＋')||'巨獸妨礙';
+}
+
+function announcePower(c,l,from){
+ const hostile=!l&&c.type==='negative',entry=castCopy[c.id]||commonCast[c.element]||['轉 2 顆黃金珠並落下 2 顆萬配珠','shards'];
+ announce(skillName(c,l),c.name+' · '+c.element+(hostile?' · 自動妨礙':''),hostile&&entry[2]?entry[2]:entry[0],hostile?'danger':'power',entry[1],from,shortPower[c.id]?.[hostile?1:0]||compactGeneric[c.element]||'轉金珠、落萬配珠');
+}
+function announce(title,source,sub,tone,visual,pos,short=sub){
+ S.castCards[tone]={title,source,sub,short,tone,visual,id:++S.castSerial,to:S.elapsed+3.2};
+ if(S.fxdraw.filter(e=>e.visual).length<5){
+  const color=tone==='danger'?'#ff9ba9':({quake:'#ffc077',meteor:'#ff973f',vortex:'#cfa7ff',frost:'#addfff',seal:'#f8d580',veil:'#cbadff',lift:'#a7dbff',wind:'#b2f6d7',links:'#ffe9a0',shards:'#ffcb91'})[visual];
+  S.fxdraw.push({visual,pos:{x:clamp(pos.x,35,W-35),y:clamp(pos.y,195,H-75)},color,age:0,life:prefs.light?.34:.76,tone});
+ }
+}
+const fxLabels={
+ seal:['權能封印','danger'],guard:['守護','help'],shade:['幕盲','danger'],
+ up:['重力反轉'],side:['側向牽引'],wind:['風場'],pull:['引力'],
+ float:['漂浮'],water:['水流加分'],mini:['小尺寸補珠'],big:['大尺寸補珠'],mixed:['混合尺寸補珠']
+};
+function setEffect(k,left,owner){
+ S.fx[k]=left;
+ if(left>0)S.fxOwners[k]=owner;
+ else delete S.fxOwners[k];
+}
+function renderFeedback(){
+ const roster=(S.hunt?[{id:'foe',label:foe.skillName,value:S.cd,tone:'danger',who:foe,pinned:true}]:[]).concat(
+  Object.entries(fxLabels).filter(([id])=>S.fx[id]>0).map(([id,[label,tone='normal']])=>({id,label,value:S.fx[id],tone,who:S.fxOwners[id],pinned:false})).sort((a,b)=>a.value-b.value)
+ );
+ const badge=(a,i)=>'<li data-tone="'+a.tone+'"'+(a.pinned?' data-foe=""':'')+'><span>'+html(a.label+(a.pinned?'（巨獸）':''))+'</span><b id="fxMobNum'+i+'"></b></li>';
+ const row=(a,i)=>'<li class="fx-row" data-tone="'+a.tone+'">'+(a.who?pic(a.who):'<span class="fx-symbol" aria-hidden="true">◈</span>')+'<span class="fx-caption"><b>'+html(a.label)+'</b>'+(a.who?'<small>'+html(a.who.name+(a.pinned?' · 巨獸':'') )+'</small>':'')+'</span><b class="fx-time" id="fxPcNum'+i+'"></b></li>';
+ const desktop=roster.slice(0,4);
+ function timerRows(list,id,art,num,prior){
+  const key=list.map(a=>a.id+':'+(a.who?.id||'')).join('|');
+  if(S[prior]!==key){$(id).innerHTML=list.map(art).join('');S[prior]=key}
+  list.forEach((a,i)=>{
+   textAt(num+i,tenths(a.value)+' 秒');
+   const el=$(num+i);
+   el.parentElement?.classList.toggle('urgent',a.tone==='danger'&&a.value<=2);
+  });
+ }
+ timerRows(roster,'fxMobile',badge,'fxMobNum','shownMobile');
+ timerRows(desktop,'fxDesktop',row,'fxPcNum','shownDesktop');
+ $('fxPanel').hidden=desktop.length===0;
+ const cards=Object.values(S.castCards).filter(o=>o.to>S.elapsed).sort((a,b)=>b.id-a.id).slice(0,2);
+ const ids=cards.map(o=>o.id).join(',');
+ if(S.shownCasts!==ids){
+  $('castFeed').innerHTML=cards.map(o=>'<div class="cast-card" data-tone="'+o.tone+'">'+ico(castSymbols[o.visual]||'bolt')+'<div class="cast-detail"><small>'+html(o.source)+'</small><b>'+html(o.title)+'</b><span>'+html(o.sub)+'</span></div><div class="cast-compact"><b>'+html(o.title)+'</b><span>'+html(o.short)+'</span></div></div>').join('');
+  S.shownCasts=ids;
+ }
+}
+
 function skill(c,l,from={x:200,y:380}){
- const f=S.fx,normal=()=>S.balls.filter(b=>!b.kind),trans=(n,k)=>change(n,k,normal(),l?c.id:null),shape=(n,r)=>shuffled(normal()).slice(0,n).forEach(b=>size(b,r)),drop=(n,k,r)=>{for(let i=0;i<n;i++){let b=ball(actor(),42+i*70,-48-Math.random()*37,k,r);b.source=l?c.id:null}};
+ const normal=()=>S.balls.filter(b=>!b.kind),trans=(n,k)=>change(n,k,normal(),l?c.id:null),shape=(n,r)=>shuffled(normal()).slice(0,n).forEach(b=>size(b,r)),drop=(n,k,r)=>{for(let i=0;i<n;i++){let b=ball(actor(),42+i*70,-48-Math.random()*37,k,r);b.source=l?c.id:null}};
  const popN=(n,around=false)=>{let a=normal();if(around)a.sort((a,b)=>Math.hypot(a.position.x-from.x,a.position.y-from.y)-Math.hypot(b.position.x-from.x,b.position.y-from.y));else a=shuffled(a);scoreGroup(a.slice(0,n),false)};
  const mix=()=>{for(let b of normal()){b.c=actor();motion(b,Math.random()*5-2.5,-Math.random()*7)}};
  if(!l&&c.type==='negative'){
   switch(c.id){
    case 'proto':drop(3,'rock',16);drop(2,'drain',16);quake();break;
-   case 'kokumei':trans(4,'drain');f.mixed=10;break;
-   case 'volt':drop(4,'rock',16);f.pull=1.5;break;
-   case 'veil':trans(10,'ice');trans(2,'rock');drop(2,'bomb');f.float=2;break;
-   case 'zoma':trans(3,'rock');drop(2,'bomb');f.pull=2;break;
+   case 'kokumei':trans(4,'drain');setEffect('mixed',10,c);break;
+   case 'volt':drop(4,'rock',16);setEffect('pull',1.5,c);break;
+   case 'veil':trans(10,'ice');trans(2,'rock');drop(2,'bomb');setEffect('float',2,c);break;
+   case 'zoma':trans(3,'rock');drop(2,'bomb');setEffect('pull',2,c);break;
    case 'kuzure':quake();drop(2,'rock',29);trans(1,'drain');trans(1,'bomb');break;
-   case 'osae':f.mini=8;shape(15,16);drop(2,'rock');trans(1,'drain');trans(1,'bomb');trans(1,'ice');break;
-   case 'kage':trans(68,'blind');f.shade=3;break;
-   case 'rub':f.seal=6;drop(3,'bomb');drop(2,'rock');break;
+   case 'osae':setEffect('mini',8,c);shape(15,16);drop(2,'rock');trans(1,'drain');trans(1,'bomb');trans(1,'ice');break;
+   case 'kage':trans(68,'blind');setEffect('shade',3,c);break;
+   case 'rub':setEffect('seal',6,c);drop(3,'bomb');drop(2,'rock');break;
    case 'garoz':clean(3);trans(2,'bomb');popN(8);break;
-   case 'rin':quake();f.up=1;f.big=5;shape(3,17);drop(3,'time');break;
-   case 'wesaid':f.pull=1.5;f.mixed=5;drop(2,'bomb')
-  }return
+   case 'rin':quake();setEffect('up',1,c);setEffect('big',5,c);shape(3,17);drop(3,'time');break;
+   case 'wesaid':setEffect('pull',1.5,c);setEffect('mixed',5,c);drop(2,'bomb')
+  }
+  announcePower(c,false,from);return
  }
  switch(c.id){
   case 'kulu':clean(3);popN(10,true);break;
   case 'arc':clean(3);quake();popN(8);break;
   case 'roar':clean();drop(5,'time');break;
-  case 'takawa':f.guard=8;clean(5);break;
+  case 'takawa':setEffect('guard',8,c);clean(5);break;
   case 'koushou':for(let b of S.balls.filter(bad))b.kind='wild';trans(5,'gold');break;
-  case 'igarashi':clean(3);f.wind=1;popN(8);break;
-  case 'area':clean(3);f.up=1;f.side=2;drop(5,'wild');break;
-  case 'wakima':clean(5);trans(5,'gold');trans(5,'wild');f.pull=1;f.float=3;break;
-  case 'lanlan':clean(3);mix();f.float=1;break;
-  case 'zarion':clean(5);shape(10,28);f.big=8;trans(5,'wild');break;
-  case 'jareth':mix();f.pull=1;trans(3,'gold');break;
+  case 'igarashi':clean(3);setEffect('wind',1,c);popN(8);break;
+  case 'area':clean(3);setEffect('up',1,c);setEffect('side',2,c);drop(5,'wild');break;
+  case 'wakima':clean(5);trans(5,'gold');trans(5,'wild');setEffect('pull',1,c);setEffect('float',3,c);break;
+  case 'lanlan':clean(3);mix();setEffect('float',1,c);break;
+  case 'zarion':clean(5);shape(10,28);setEffect('big',8,c);trans(5,'wild');break;
+  case 'jareth':mix();setEffect('pull',1,c);trans(3,'gold');break;
   case 'raku':shape(10,27);shape(10,18);trans(5,'gold');trans(5,'wild');clean(5);break;
   case 'proto':clean(5);quake();addGroup(3);drop(2,'drain',16);break;
-  case 'kage':{let a=biggest();trans(68,'blind');a.forEach(o=>o.lit=true);f.shade=3;break}
-  case 'rub':f.guard=6;drop(1,'bomb');break;
+  case 'kage':{let a=biggest();trans(68,'blind');a.forEach(o=>o.lit=true);setEffect('shade',3,c);break}
+  case 'rub':setEffect('guard',6,c);drop(1,'bomb');break;
   case 'kokumei':clean(4);mix();trans(4,'wild');break;
   case 'kuzure':clean(8);quake();trans(5,'gold');break;
-  case 'volt':f.pull=1.5;clean(4);break;
+  case 'volt':setEffect('pull',1.5,c);clean(4);break;
   case 'veil':for(let b of S.balls)if(b.kind==='ice')b.kind='';drop(3,'time');break;
-  case 'zoma':f.pull=2;trans(3,'wild');break;
+  case 'zoma':setEffect('pull',2,c);trans(3,'wild');break;
   case 'osae':shape(10,18);trans(5,'gold');break;
-  case 'rin':f.up=1;f.big=5;drop(3,'time');break;
-  case 'wesaid':f.pull=1.5;f.mixed=5;trans(4,'gold');break;
+  case 'rin':setEffect('up',1,c);setEffect('big',5,c);drop(3,'time');break;
+  case 'wesaid':setEffect('pull',1.5,c);setEffect('mixed',5,c);trans(4,'gold');break;
   case 'garoz':clean(3);popN(8);trans(2,'gold');break;
   default:
    clean(5);
    switch(c.element){
-    case '全屬性':for(let b of S.balls)if(b.kind==='blind')b.kind='';f.shade=0;f.wind=1.5;trans(3,'wild');trans(3,'gold');break;
+    case '全屬性':for(let b of S.balls)if(b.kind==='blind')b.kind='';setEffect('shade',0,c);setEffect('wind',1.5,c);trans(3,'wild');trans(3,'gold');break;
     case '光屬性':for(let b of S.balls)if(b.kind==='blind')b.kind='';shape(3,28);trans(3,'wild');break;
-    case '闇屬性':shape(3,17);trans(15,'blind');trans(3,'wild');f.shade=3;break;
+    case '闇屬性':shape(3,17);trans(15,'blind');trans(3,'wild');setEffect('shade',3,c);break;
     case '火屬性':popN(3);shape(3,28);trans(2,'bomb');break;
     case '雷屬性':shape(3,17);trans(3,'gold');trans(2,'drain');break;
     case '冰屬性':shape(3,28);trans(6,'ice');break;
-    case '風屬性':shape(3,28);drop(3,'time');f.wind=1.5;break;
-    case '重力屬性':f.up=1;shape(3,17);drop(3,'time');break;
+    case '風屬性':shape(3,28);drop(3,'time');setEffect('wind',1.5,c);break;
+    case '重力屬性':setEffect('up',1,c);shape(3,17);drop(3,'time');break;
     case '土屬性':quake();shape(3,17);trans(3,'wild');break;
-    case '水屬性':shape(3,28);trans(3,'wild');f.float=2;f.water=5;break;
+    case '水屬性':shape(3,28);trans(3,'wild');setEffect('float',2,c);setEffect('water',5,c);break;
     default:trans(2,'gold');drop(2,'wild')
    }
  }
+ announcePower(c,l,from);
 }
 function attack(){
  S.cd=S.interval;if(shielded()){flash('妨礙已攔截','恆定');return}
- let f=S.fx,k=foe.skillType,arr=shuffled(S.balls.filter(b=>!b.kind&&b.c!==foe));
+ let k=foe.skillType,arr=shuffled(S.balls.filter(b=>!b.kind&&b.c!==foe));
  arr.slice(0,3).forEach(b=>b.c=foe);
  const spawn=(n,k)=>change(n,k,S.balls.filter(b=>!b.kind&&b.c!==foe));
  if(k.includes('black')&&k!=='blackhole')spawn(3,'rock');
  if(k.includes('bomb'))spawn(k==='bomb'?2:1,'bomb');
  if(k.includes('green'))spawn(k==='green'?4:k==='bomb_green'?3:2,'drain');
- if(k.includes('blind')){spawn(10,'blind');f.shade=3}
+ if(k.includes('blind')){spawn(10,'blind');setEffect('shade',3,foe)}
  if(k==='bomb_gold')spawn(2,'gold');
  if(k==='freeze')spawn(6,'ice');
- if(k==='wind')f.wind=1.5;
- if(k==='blackhole')f.pull=1.5;
+ if(k==='wind')setEffect('wind',1.5,foe);
+ if(k==='blackhole')setEffect('pull',1.5,foe);
  if(k==='quake_black')quake();
- if(k==='gravity_black')f.up=1;
- if(k==='seal_black')f.seal=4;
- flash(foe.name,foe.skillName)
+ if(k==='gravity_black')setEffect('up',1,foe);
+ if(k==='seal_black')setEffect('seal',4,foe);
+ announce(foe.skillName,foe.name+' · 巨獸',foe.skillDesc,'danger',k.includes('quake')?'quake':k.includes('bomb')?'meteor':k==='blackhole'?'vortex':k==='freeze'?'frost':k.includes('seal')?'seal':k==='wind'?'wind':k.includes('gravity')?'lift':k.includes('blind')?'veil':'shards',{x:200,y:410},compactFoe(k))
 }
 
 </script><script>
 "use strict";
-const playing=()=>S?.phase==='play', progValue=()=>S.skill?S.used:S.points, progress=()=>Math.min(1,progValue()/S.target), fmt=n=>n.toLocaleString('en-US'),clock=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const playing=()=>S?.phase==='play', progValue=()=>S.skill?S.used:S.points, progress=()=>Math.min(1,progValue()/S.target), fmt=n=>n.toLocaleString('en-US'),toTenth=n=>Math.max(0,Math.ceil(n*10-1e-8)),tenths=n=>(toTenth(n)/10).toFixed(1),clock=n=>{
+ const a=toTenth(n);return Math.floor(a/600)+':'+String(Math.floor(a/10)%60).padStart(2,'0')+'.'+a%10;
+};
 // 依原版 calculateStageTarget、setupMatchPool 與 startHuntStage 共用一份設定
 const originalRules={regular:[42000,63000,84000],score:[47000,70500,94000],skill:[3,5,8]};
 const kindFor=v=>v.skill?'skill':v.id==='default'?'regular':'score';
@@ -679,16 +966,30 @@ function drawTeam(stage){
 function startStage(stage,retry=false){
  if(retry)run.tried=true;
  const team=run.teams[stage-1]||drawTeam(stage),hunt=mode==='hunt',interval=Math.max(3,Math.max(4,foe.skillInterval-4)-(stage===2?3:0));
- S={stage,team,hunt,max:hunt?2:3,skill:!hunt&&route.skill,target:target(stage),phase:'play',engine:physics(),fx:{},fxdraw:[],particles:[],points:0,left:180,elapsed:0,used:0,items:hunt||route.id==="default"?[3,1]:route.skill?[3,0]:[0,1],aids:0,started:false,idle:0,stuck:0,combo:0,best:0,fillTime:0,hint:[],hover:null,balls:[],moves:0,hits:0,relay:[],stats:Object.fromEntries(team.map(c=>[c.id,{max:c===lead?(hunt?c.reqLeader:needs(c,route)):c.reqSupport,count:0}])),interval,cd:interval,acc:0,auto:0,ui:0,flashTime:0,drain:3,said:new Set()};
- bg(hunt?foe.bgImage:lead.bgUrl);
+ S={stage,team,hunt,max:hunt?2:3,skill:!hunt&&route.skill,target:target(stage),phase:'play',engine:physics(),fx:{},fxOwners:{},fxdraw:[],particles:[],points:0,left:180,elapsed:0,used:0,items:hunt||route.id==="default"?[3,1]:route.skill?[3,0]:[0,1],aids:0,started:false,idle:0,stuck:0,combo:0,best:0,fillTime:0,hint:[],hover:null,balls:[],moves:0,hits:0,relay:[],stats:Object.fromEntries(team.map(c=>[c.id,{max:c===lead?(hunt?c.reqLeader:needs(c,route)):c.reqSupport,count:0}])),interval,cd:interval,acc:0,auto:0,ui:0,flashTime:0,castSerial:0,castCards:{},drain:3,said:new Set()};
+ bg(hunt?foe.bgImage:stage===3?(route.bg||lead.bgUrl):lead.bgUrl,'images/background.webp',hunt?foe.isLandscape!==false:(stage===3&&route.isLandscape!=null?route.isLandscape:lead.isLandscape)!==false);
  const special=hunt&&lead.id===foe.partner;
- screen('game','<div class="arena"><aside class="intro"><div class="between"><div class="label">'+(hunt?'HUNT　/　討伐':'RESONANCE　/　'+route.title)+'</div>'+icon('音樂設定','sound','pauseSettings()')+'</div><div class="speaker"><div class="crest">'+pic(lead)+'</div><div><small>'+lead.element+'</small><h2>'+lead.name+'</h2></div></div><div id="talk">「'+t((special?foe.id:key(lead,route))+'.start')+'」</div><div class="power"><b>'+skillName(lead)+'</b>'+ability(lead,true).split('】').pop()+'</div>'+(route.task&&!hunt?'<p id="mission" class="small"><strong>加演</strong>　'+route.task+'</p>':'')+'</aside>'+
+ screen('game','<div class="arena"><aside class="intro"><div class="between"><div class="label">'+(hunt?'HUNT　/　討伐':'RESONANCE　/　'+route.title)+'</div>'+icon('音樂設定','sound','pauseSettings()')+'</div><div class="speaker"><div class="crest">'+pic(lead)+'</div><div><small>'+lead.element+'</small><h2>'+lead.name+'</h2></div></div><div id="talk">「'+t((special?foe.id:key(lead,route))+'.start')+'」</div><button id="artOpen" class="art-open" onclick="openArtViewer()" aria-label="查看與拖曳背景">背景 ↔</button><div class="power"><b>'+skillName(lead)+'</b>'+ability(lead,true).split('】').pop()+'</div>'+(route.task&&!hunt?'<p id="mission" class="small"><strong>加演</strong>　'+route.task+'</p>':'')+'</aside>'+
  '<div class="hud"><b class="stage"><span>STAGE</span>0'+stage+'<small> / '+S.max+'</small></b><div class="grow"><div class="between"><b id="score"></b><span id="meter"></span></div><div class="track"><i id="bar"></i></div></div><b id="time"></b>'+icon('暫停','pause','pauseMenu()')+'</div>'+
- '<div class="board"><div class="seal" aria-hidden="true">'+emblem+'</div><canvas id="balls" aria-label="點擊至少三顆相連的相同角色"></canvas><div class="note"><div id="over"></div><div id="status"></div></div></div>'+
- '<aside class="members"><div class="label">同行夥伴</div>'+team.map((c,i)=>'<button class="charge" id="ch'+i+'" style="--ch:'+rims[i]+'" onclick="useOrb('+i+')" aria-label="'+c.name+' · '+skillName(c)+'">'+pic(c)+'<span><b>'+c.name+'</b><small id="ct'+i+'"></small><i><em id="cf'+i+'"></em></i></span></button>').join('')+'</aside>'+
+ '<ul id="fxMobile" class="fx-timers fx-mobile" aria-label="效果倒數"></ul><div class="board"><div class="seal" aria-hidden="true">'+emblem+'</div><canvas id="balls" aria-label="點擊至少三顆相連的相同角色"></canvas><div id="battleUI"><div id="castFeed" class="cast-feed" aria-live="polite"></div><div class="note"><div id="over"></div><div id="status"></div></div></div></div>'+
+ '<aside class="members"><section id="fxPanel" class="fx-section" aria-label="效果倒數"><div class="label">效果倒數</div><ul id="fxDesktop" class="fx-timers fx-desktop"></ul></section><div class="label">同行夥伴</div>'+team.map((c,i)=>'<button class="charge" id="ch'+i+'" style="--ch:'+rims[i]+'" onclick="useOrb('+i+')" aria-label="'+c.name+' · '+skillName(c)+'">'+pic(c)+'<span><b>'+c.name+'</b><small id="ct'+i+'"></small><i><em id="cf'+i+'"></em></i></span></button>').join('')+'</aside>'+
  '<div class="aid"><div class="label">亞爾克的協助</div>'+['流星火彈','震巖流'].map((a,i)=>'<button class="btn" data-aid id="aid'+i+'" onclick="rescue('+i+')">'+ico(i?'bolt':'fire')+'<span>'+a+'</span> <strong id="left'+i+'"></strong></button>').join('')+'</div></div>');
  const canvas=$('balls');S.ctx=canvas.getContext('2d');resizeBoard();seed();
- canvas.onpointerdown=e=>{if(e.button===0&&e.isPrimary){e.preventDefault();tap(gamePoint(e))}};
+ let touchTap=null;
+ canvas.onpointerdown=e=>{
+  if(e.pointerType==='touch'){
+   touchTap=e.isPrimary&&e.button===0?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+   return;
+  }
+  if(e.button===0&&e.isPrimary){e.preventDefault();tap(gamePoint(e))}
+ };
+ canvas.onpointerup=e=>{
+  if(e.pointerType!=='touch'||touchTap?.id!==e.pointerId)return;
+  const start=touchTap;touchTap=null;
+  if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<=14)tap(gamePoint(e))
+ };
+ canvas.onpointercancel=e=>{if(touchTap?.id===e.pointerId)touchTap=null};
+ canvas.onlostpointercapture=canvas.onpointercancel;
  canvas.onpointermove=e=>{if(e.pointerType==='mouse'&&playing()){S.hover=gamePoint(e)}};
  canvas.onpointerleave=()=>{if(S)S.hover=null};
  for(let c of [...team,...(hunt?[foe]:[])])cachePic(c);
@@ -707,27 +1008,84 @@ function refresh(){
  textAt('score',S.hunt?'HP '+fmt(Math.max(0,S.target-v)):(S.skill?'權能 ':'')+fmt(v)+' / '+fmt(S.target));
  $('bar').style.width=(S.hunt?1-progress():progress())*100+'%';
  textAt('meter','◆'.repeat(S.combo)+'◇'.repeat(3-S.combo));
- textAt('time',clock(Math.ceil(Math.max(0,S.left))));$('time').style.color=S.left<20?'#ff8366':'';
+ textAt('time',clock(S.left));$('time').style.color=S.left<20?'#ff8366':'';
  S.team.forEach((c,i)=>{
   let {count,max}=S.stats[c.id],ready=S.balls.some(o=>o.kind==='skill'&&o.c===c);
   $('ch'+i).classList.toggle('ready',ready);
-  textAt('ct'+i,ready?(f.seal?'封印':'發動'):((i&&c.type==='negative'?'⚠ ':'')+count+'/'+max));
+  const sealed=ready&&!!f.seal;
+  $('ch'+i).classList.toggle('sealed',sealed);
+  textAt('ct'+i,ready?(sealed?'封印 '+tenths(f.seal)+'秒':'可發動'):((i&&c.type==='negative'?'⚠ ':'')+count+'/'+max));
   $('cf'+i).style.width=(ready?100:100*count/max)+'%'
  });
  for(let i=0;i<2;i++){textAt('left'+i,!S.hunt&&route.id!=='default'&&i===+!!route.skill?'停用':'×'+S.items[i]);$('aid'+i).disabled=!S.items[i]}
- let active=Object.entries({guard:'守護',seal:'封印',water:'水流',shade:'幕盲',up:'反轉',wind:'風場',pull:'引力'}).find(([k])=>f[k]>0);
- let status=active?active[1]+' '+Math.ceil(f[active[0]])+'s':S.skill?(S.balls.some(o=>o.kind==='skill'&&o.c===lead)?'點擊隊長發動權能':'隊長蓄力還差 '+(S.stats[lead.id].max-S.stats[lead.id].count)+' 顆'):'';
- let warn=S.hunt&&S.cd<=2&&S.started;
- textAt('over',warn?foe.skillName+'　'+Math.ceil(S.cd):S.flashTime>0?S.flashTitle:!S.started?'點選發亮的角色珠':S.hunt?foe.name+'　'+Math.ceil(S.cd)+'s':S.skill?skillName(lead):'');
- let bottom=warn?(changes[foe.id+'.warn']||LINES[foe.id+'.warn'][3]):S.flashTime>0?S.flashSub:!S.started?'三顆以上相連，點一下消除':status||((S.special||run.special)?'加演已達成':'');
- textAt('status',bottom);$('over').style.color=warn?'#ff9c88':'';
+ renderFeedback();
+ textAt('over',S.flashTime>0?S.flashTitle:!S.started?'點選發亮的角色珠':'');
+ textAt('status',S.flashTime>0?S.flashSub:!S.started?'三顆以上相連，點一下消除':(S.special||run.special)?'加演已達成':'');
  if(!S.hunt&&route.task&&(S.special||run.special))textAt('mission','✓ 加演已達成')
 }
+let artViewerState=null;
+function openArtViewer(){
+ if(artViewerState||!(playing()||document.body.dataset.page==='scene'))return;
+ const art=$('art');
+ const active=playing();
+ if(active){S.phase='paused';S.hover=null}
+ const origin=document.activeElement;
+ const state=artViewerState={active,origin,x:50,y:50,mode:'fit',drag:null};
+ const viewer=document.createElement('div');
+ viewer.id='artViewer';
+ viewer.setAttribute('role','dialog');
+ viewer.setAttribute('aria-modal','true');
+ viewer.setAttribute('aria-label','背景全圖');
+ viewer.innerHTML='<p class="art-caption" id="artCaption">背景全圖</p><div class="art-tools">'+btn('拖曳背景','artViewMode(\'manual\')')+btn('看全圖','artViewMode(\'fit\')')+btn(active?'回到遊戲':'回到結局','closeArtViewer()')+'</div>';
+ Array.from(view.children).forEach(el=>el.inert=true);
+ view.append(viewer);
+ viewer.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+  if(state.mode!=='manual')artViewMode('manual');
+  state.drag={id:e.pointerId,x:e.clientX,y:e.clientY,u:state.x,v:state.y};
+  viewer.setPointerCapture?.(e.pointerId);
+ };
+ viewer.onpointermove=e=>{
+  const d=state.drag;if(!d||d.id!==e.pointerId)return;
+  const imgWidth=Number(art.dataset.iw)||1,imgHeight=Number(art.dataset.ih)||1;
+  const width=viewer.clientWidth||1,height=viewer.clientHeight||1;
+  const scale=Math.max(width/imgWidth,height/imgHeight);
+  state.x=clamp(d.u-(e.clientX-d.x)*100/Math.max(40,imgWidth*scale-width),0,100);
+  state.y=clamp(d.v-(e.clientY-d.y)*100/Math.max(40,imgHeight*scale-height),0,100);
+  art.style.setProperty('--art-x',state.x+'%');art.style.setProperty('--art-y',state.y+'%');
+ };
+ viewer.onpointerup=viewer.onpointercancel=e=>{if(state.drag?.id===e.pointerId)state.drag=null};
+ viewer.onkeydown=e=>{
+  if(e.key==='Escape'){e.stopPropagation();closeArtViewer()}
+  else if(e.key==='Tab'){
+   const buttons=Array.from(viewer.querySelectorAll('button')),i=buttons.indexOf(document.activeElement),n=(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length;
+   e.preventDefault();buttons[n]?.focus()
+  }else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();state.x=clamp(state.x+(e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0),0,100);
+   state.y=clamp(state.y+(e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0),0,100);artViewMode('manual')
+  }
+ };
+ artViewMode('fit');viewer.querySelector('button')?.focus();
+}
+function artViewMode(mode){
+ const state=artViewerState;if(!state)return;
+ const art=$('art');state.mode=mode;document.body.dataset.artView=mode;
+ art.style.setProperty('--art-x',state.x+'%');art.style.setProperty('--art-y',state.y+'%');
+ $('artCaption').textContent=mode==='fit'?'背景全圖':'拖動查看各處';
+}
+function closeArtViewer(){
+ const state=artViewerState;if(!state)return;artViewerState=null;
+ $('artViewer')?.remove();delete document.body.dataset.artView;
+ Array.from(view.children).forEach(el=>el.inert=false);
+ if(state.active&&S?.phase==='paused')resume();
+ state.origin?.focus();
+}
+
 function pauseSettings(){if(playing()){S.phase='paused';settings()}}
 function pauseMenu(){
  if(!S||!['play','paused'].includes(S.phase))return;
  S.phase='paused';
- pop('暫停　·　第 '+S.stage+' 關','<p>'+goal(S.stage)+(S.hunt?'<br>'+foe.skillName+'　'+foe.skillDesc:'')+'</p>'+(route.task&&!S.hunt?'<p><strong>加演</strong>　'+(S.special||run.special?'✓ ':'')+route.task+'</p>':'')+btn('繼續遊戲','resume()','primary')+'<div class="row">'+btn('音樂設定','settings()')+btn('珠子圖鑑','orbGuide()')+btn('玩法說明','guide()')+'</div><details><summary>同行隊伍與權能</summary>'+S.team.map((c,i)=>'<p class="small"><strong>'+c.name+'</strong> '+(i&&c.type==='negative'?'⚠ 自動妨礙 ':'')+ability(c,!i)+'</p>').join('')+'</details><div class="row">'+btn('重試本關','startStage(S.stage,true)')+btn('退出','confirmExit()')+'</div>',resume)
+ pop('暫停　·　第 '+S.stage+' 關','<p>'+goal(S.stage)+(S.hunt?'<br>'+foe.skillName+'　'+foe.skillDesc:'')+'</p>'+(route.task&&!S.hunt?'<p><strong>加演</strong>　'+(S.special||run.special?'✓ ':'')+route.task+'</p>':'')+btn('繼續遊戲','resume()','primary')+'<div class="row">'+btn('音樂設定','settings()')+btn('效果圖鑑','orbGuide()')+btn('玩法說明','guide()')+'</div><details><summary>同行隊伍與權能</summary>'+'<ul class="power-roster">'+S.team.map((c,i)=>'<li>'+pic(c)+'<div><p><strong>'+c.name+'</strong><small>'+c.element+(i&&c.type==='negative'?' · 自動妨礙':!i?' · 隊長':'')+'</small></p><p class="small">'+ability(c,!i)+'</p></div></li>').join('')+'</ul>'+'</details><div class="row">'+btn('重試本關','startStage(S.stage,true)')+btn('退出','confirmExit()')+'</div>',resume)
 }
 function resume(){modal.close();S.phase='play';S.hover=null;resizeBoard();last=performance.now();refresh()}
 function quitRun(){trackGame('Game_End','quit_stage_'+S.stage,S.hunt?Math.max(0,S.target-S.points):S.points);home()}
@@ -745,6 +1103,41 @@ function fragment(k){
  let m=memories[k];return '<div class="mini">'+html(m.title)+'</div>'+m.keys.map(v=>'<p>'+(m.keys.length>1?'<strong>'+html(LINES[v][0])+'</strong>　':'')+t(v)+'</p>').join('')
 }
 function remember(k){pop(all[memories[k].who].name,fragment(k)+btn('回畫廊','closePop()','primary'),()=>{})}
+// A stage-clearing touch can still emit a compatibility click after replacing
+// the canvas's top layer with a dialog. Only a fresh press can use its actions.
+modal.addEventListener('pointerdown',e=>{
+ if(S?.phase==='won'&&S.stage<S.max){
+  S.stagePress=e.target.closest?.('[data-stage-action]')||null;
+ }
+},true);
+modal.addEventListener('pointercancel',()=>{if(S)S.stagePress=null},true);
+modal.addEventListener('click',e=>{
+ const target=e.target.closest?.('[data-stage-action]');
+ if(!target)return;
+ const state=S?.phase==='won'&&S.stage<S.max;
+ if(!state||((e.detail>0||e.pointerType)&&(S.stagePress!==target||performance.now()-S.stageShownAt<240))){
+  e.preventDefault();e.stopImmediatePropagation();return;
+ }
+ S.stagePress=null;
+},true);
+function stageButton(label,action,cls=''){
+ return btn(label,action,cls).replace('<button ','<button data-stage-action ');
+}
+function advanceStage(){
+ if(!modal.open||S?.phase!=='won'||S.stage>=S.max)return;
+ startStage(S.stage+1);
+}
+function stageIntermission(pair){
+ S.stagePress=null;S.stageShownAt=performance.now();
+ const k=key(lead,route)+(S.stage===1?'.a':'.b');
+ const title=(S.hunt?'討伐 · ':'')+'第 '+S.stage+' 關通過';
+ const next=S.hunt?'下一關 · '+goal(S.stage+1):'下一關　'+goal(S.stage+1);
+ pop(title,'<div class="row">'+pic(lead)+'<p>'+lead.name+'「'+t(k)+'」</p></div><p class="small">'+summary(S.stage-1)+'</p>'+
+  (pair>=0?'<details><summary>同行片刻</summary>'+fragment('pair'+pair)+'</details>':'')+
+  '<p><strong>'+html(next)+'</strong></p>'+stageButton('繼續下一關'+ico('right'),'advanceStage()','primary')+
+  stageButton('回標題','confirmBetween()'));
+}
+
 function settle(){
  refresh();if(!playing()||progress()<1)return;
  S.phase='won';paint();trackGame('Game_Stage_Clear','stage_'+S.stage,S.hunt?Math.ceil(S.left):S.points);
@@ -752,10 +1145,7 @@ function settle(){
  run.special||=!!S.special;
  let pair=PAIRS.findIndex(a=>a.includes(lead.id)&&a.every(id=>S.team.includes(all[id])));
  if(pair>=0)addMemory('pair'+pair,'同行片刻 · '+[...new Set(PAIRS[pair])].map(id=>all[id].name).join('與'),PAIRS[pair].map((_,i)=>'pair'+pair+'.'+i));
- if(S.stage<S.max){
-  let k=key(lead,route)+(S.stage===1?'.a':'.b');
-  pop('第 '+S.stage+' 關通過','<div class="row">'+pic(lead)+'<p>'+lead.name+'「'+t(k)+'」</p></div><p class="small">'+summary(S.stage-1)+'</p>'+(pair>=0?'<details><summary>同行片刻</summary>'+fragment('pair'+pair)+'</details>':'')+'<p>下一關　<strong>'+goal(S.stage+1)+'</strong></p>'+btn('繼續'+ico('right'),'startStage(S.stage+1)','primary')+btn('回標題','confirmBetween()'));return
- }
+ if(S.stage<S.max){stageIntermission(pair);return}
  let left=run.done.reduce((z,a)=>z+a.remaining,0),rank=left>=(S.hunt?240:390)?'S':left>=(S.hunt?140:240)?'A':'B';run.rank=rank;trackGame('Game_End','win_'+rank,S.hunt?left:run.done.reduce((total,v)=>total+v.points,0));
  if(S.hunt){
   if(!wins.includes(foe.id))wins.push(foe.id);put(huntID,wins);
@@ -770,20 +1160,25 @@ function settle(){
   if(!obj){obj={};if(lead.hasV){let set=saves[lead.id]??={};(set.variants??=[]).push(obj);obj.id=route.id}else saves[lead.id]=obj}
   obj.cleared=true;if(!obj.bestRank||'SAB'.indexOf(rank)<'SAB'.indexOf(obj.bestRank))obj.bestRank=rank;put(saveID,saves)
  }
- story(S.hunt?foe:lead,S.hunt?null:route,true,false)
+ story(S.hunt?foe:lead,S.hunt?null:route,true)
 }
-function confirmBetween(){let page=modal.innerHTML;pop('離開這一輪？',btn('繼續下一關','startStage(S.stage+1)','primary')+btn('回標題','home()'),()=>{modal.innerHTML=page;modal.showModal()})}
+function confirmBetween(){
+ const page=modal.innerHTML,title=modal.getAttribute('aria-label');
+ S.stagePress=null;S.stageShownAt=performance.now();
+ pop('離開這一輪？',stageButton('繼續下一關','advanceStage()','primary')+stageButton('回標題','home()'),()=>{
+  S.stagePress=null;modal.innerHTML=page;modal.setAttribute('aria-label',title);modal.showModal();modal.scrollTop=0;
+ });
+}
 function summary(i){let a=run.done[i];return '第 '+a.stage+' 關　'+a.time.toFixed(1)+' 秒　'+a.moves+' 手　最長 '+a.best+' 連消　救援 '+a.aids+' 次'}
-function story(c,r,live,legacy){
- const h=!r,main=h?c.id+'.bio':key(c,r)+(legacy?'.old':'.end');
+function story(c,r,live){
+ const h=!r,main=h?c.id+'.bio':key(c,r)+'.end';
  bg(h?c.bgImage:r.bg,c.bgUrl);
- let content='<div class="between"><div><div class="label">'+(h?'HUNT　／　巨獸檔案':legacy?'GALLERY　／　原版':'RESONANCE　／　'+r.title)+'</div><h2>'+c.name+'</h2></div>'+(live?'<b class="rank">'+run.rank+'</b>':'')+'</div>';
+ let content='<div class="between"><div><div class="label">'+(h?'HUNT　／　巨獸檔案':'RESONANCE　／　'+r.title)+'</div><h2>'+c.name+'</h2></div>'+(live?'<b class="rank">'+run.rank+'</b>':'')+'</div>';
  if(live&&h&&lead.id!==foe.partner)content+='<p><strong>'+lead.name+'</strong>「'+t(lead.id+'.chain')+'」</p>';
  content+='<p>'+t(main)+'</p>';
  if(live)content+=run.extras.filter(k=>!k.startsWith('pair')||S.team.includes(all[PAIRS[+k.slice(4)].find(id=>id!==lead.id)])).map(fragment).join('')+'<details><summary>本輪紀錄　·　'+run.done.reduce((n,a)=>n+a.time,0).toFixed(1)+' 秒</summary>'+run.done.map((_,i)=>'<div class="small">'+summary(i)+'</div>').join('')+'</details>';
- const toggle=h?'':btn(legacy?'新版結局':'原版結局','story(all[\''+c.id+'\'],all[\''+c.id+'\'].routes['+c.routes.indexOf(r)+'],'+live+','+!legacy+')');
- content+='<div class="sceneButtons">'+(live?btn('再玩一次','begin()','primary')+btn('換隊長','openPicker(false)'):'')+toggle+btn('回憶畫廊','gallery('+(h?1:0)+')')+btn('回標題','home()')+'</div>'+(live?'<div class="after"><a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;shop&quot;)" href="https://myship.7-11.com.tw/general/detail/GM2608074156966">官方周邊 ↗</a>　<a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;quiz&quot;)" href="https://rhoxdra.github.io/endless-element-quiz/">心理測驗 ↗</a></div>':'');
- screen('scene','<div class="between">'+icon('返回','back',live?'home()':'gallery()')+icon('欣賞全圖','full',"$('story').hidden=!$('story').hidden")+'</div><section id="story" class="panel galleryScene">'+content+'</section>')
+ content+='<div class="sceneButtons">'+(live?btn('再玩一次','begin()','primary')+(h?btn('新討伐','openPicker(true)'):btn('換隊長','openPicker(false)')):'')+btn('回憶畫廊','gallery('+(h?1:0)+')')+btn('回標題','home()')+'</div>'+(live?'<div class="after"><a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;shop&quot;)" href="https://myship.7-11.com.tw/general/detail/GM2608074156966">官方周邊 ↗</a>　<a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;quiz&quot;)" href="https://rhoxdra.github.io/endless-element-quiz/">心理測驗 ↗</a></div>':'');
+ screen('scene','<div class="between">'+icon('返回','back',live?'home()':'gallery()')+icon('欣賞全圖','full','openArtViewer()')+'</div><section id="story" class="panel galleryScene">'+content+'</section>')
 }
 const cache={}, orbPaths=Object.fromEntries(Object.entries(ORBS).map(([k,a])=>[k,new Path2D(a[2])]));
 function cachePic(c){
@@ -806,6 +1201,41 @@ function burst(p,n,color){
  }
 }
 function ring(p,color,r){if(!prefs.light)S.fxdraw.push({pos:{...p},age:0,life:.35,color,r})}
+function drawSkill(g,e,q){
+ const {x,y}=e.pos,t=prefs.light?.38:Math.min(1,q),p=Math.max(0,1-q);
+ g.save();g.globalAlpha=(prefs.light?.68:.93)*p;g.strokeStyle=e.color;g.fillStyle=e.color;g.lineCap='round';g.lineJoin='round';
+ const line=(pts,w=3)=>{g.lineWidth=w;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+ const arc=(x,y,r,a,b,w=4)=>{g.lineWidth=w;g.beginPath();g.arc(x,y,r,a,b);g.stroke()};
+ const glimmer=(x,y,r)=>{line([[x-r,y],[x+r,y]],1.7);line([[x,y-r],[x,y+r]],1.7)};
+ const fx=e.visual;
+ if(fx==='quake'){
+  const cy=Math.min(H-55,Math.max(350,y))+18*t;
+  // The zig-zag fault stays visible across the board, then splits into two traveling waves.
+  line([[0,cy+35],[72,cy+10],[129,cy+18],[167,cy-19],[228,cy+6],[269,cy-26],[329,cy-19],[400,cy-58]],5+4*p);
+  for(let i=0;i<2;i++){const yy=cy-30-i*31-138*t;line([[0,yy+21],[83,yy-8],[149,yy+9],[210,yy-17],[281,yy+3],[400,yy-29]],2.5+2*p)}
+  for(let i=0;i<8;i++)glimmer(18+50*i,cy-100*t+(i%3)*15,4+p*4);
+ }else if(fx==='meteor'){
+  for(let i=0;i<5;i++){let xx=42+i*76+(t-.4)*62, yy=175+Math.min(1,t*2)*310+(i%3)*22;line([[xx-57,yy-112],[xx-22,yy-52],[xx,yy]],6*p+1);glimmer(xx,yy,7+8*p)}
+  if(t>.32)for(let i=0;i<3;i++)arc(70+i*130,515+(i%2)*30,18+88*(t-.32),Math.PI,2*Math.PI,3.5);
+ }else if(fx==='vortex'){
+  for(let j=0;j<3;j++){const a=j*2*Math.PI/3+t*4;line(Array.from({length:24},(_,i)=>{let r=(14+i*6)*(1-t*.4),k=a+i*.20;return [x+Math.cos(k)*r,y+Math.sin(k)*r]}),3+3*p)}
+ }else if(fx==='wind'){
+  for(let i=0;i<5;i++){let yy=272+i*69-42*t,shift=i%2?30:-15;line([[shift,yy+12],[123+shift,yy-21],[246+shift,yy+12],[398+shift,yy-18]],2+i%2)}
+ }else if(fx==='lift'){
+  for(let i=0;i<5;i++){let xx=40+i*80,yy=500-190*t+(i%2)*47;line([[xx,yy+70],[xx,yy],[xx-11,yy+16],[xx,yy],[xx+11,yy+16]],3.8)}
+ }else if(fx==='frost'){
+  for(let j=0;j<6;j++){const a=j*Math.PI/3,dx=Math.cos(a),dy=Math.sin(a),r=44+133*t;line([[x,y],[x+dx*r,y+dy*r]],4);let xx=x+dx*r*.68,yy=y+dy*r*.68;line([[xx-dx*12+dy*17,yy-dy*12-dx*17],[xx,yy],[xx-dx*12-dy*17,yy-dy*12+dx*17]],3)}
+ }else if(fx==='seal'){
+  const r=47+t*77;for(let j=0;j<6;j++){let a=j*Math.PI/3;arc(x,y,r,a+.12,a+.83,4);glimmer(x+Math.cos(a)*r,y+Math.sin(a)*r,7)}
+ }else if(fx==='veil'){
+  for(let i=0;i<4;i++){let yy=y-75+i*44-t*38;line([[0,yy+39],[110,yy+5],[233,yy+27],[400,yy-32]],7*p+2)}
+ }else{
+  for(let j=0;j<7;j++){const a=j*2*Math.PI/7,r=65+100*t,xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r;line([[x+Math.cos(a)*18,y+Math.sin(a)*18],[xx,yy]],2.3);glimmer(xx,yy,6)}
+  arc(x,y,24+t*49,0,2*Math.PI,3);
+ }
+ g.restore();
+}
+
 function paint(){
  let g=S.ctx;g.clearRect(0,0,W,H);
  const charged=[];let hovered=S.hover&&S.balls.includes(S.hover)?links(S.hover):[],hi=hovered.length>=3?hovered:S.hint,now=S.elapsed;
@@ -818,7 +1248,7 @@ function paint(){
   circle(x,y,r,k==='rock'?'#18171c':b.c.color||'#482c20');
   if(pic&&k!=='blind'&&k!=='rock')g.drawImage(pic,x-r+1,y-r+1,2*r-2,2*r-2);
   else if(k!=='rock'&&k!=='blind')label(x,y,b.c.name[0],r*.9);
-  circle(x,y,r-.7,({ice:'#71d9ff91',gold:'#ffbf343a',drain:'#55ec6377',bomb:'#ff443344',wild:'#e4baff6b'})[k],({gold:'#ffcc3b',ice:'#a3eaff',drain:'#74ee73',bomb:'#ff5246',wild:'#fff',rock:'#726a78',skill:'#ffbf37'})[k]||tint,k?3:2);
+  const palette=ORB_PAINT[k];circle(x,y,r-.7,palette?.[2],palette?.[1]||tint,k?3:2);
   if(hint&&!ready)circle(x,y,r+1,'#ffdf831c','#fff5b8',3.7);
   if(ready)charged.push({x,y,r});
 
@@ -826,15 +1256,17 @@ function paint(){
    const tint=ORBS[k][1], center=k==='rock'||k==='blind';
    const y2=center?y:y+r*.49;
    const iconSize=r*(center?1.04:.63);
-   circle(x,y2,r*(center?.78:.50),tint,'#fff8',1.3);
-   g.save();g.translate(x-iconSize*.5,y2-iconSize*.5-(k==='time'||k==='bomb'||k==='gold'?r*.17:0));g.scale(iconSize/24,iconSize/24);
-   g.strokeStyle='#fffbf2';g.lineWidth=2.3;g.lineCap='round';g.lineJoin='round';g.stroke(orbPaths[k]);g.restore();
-   if(k==='time'||k==='bomb'||k==='gold')label(x,y2+r*.23,k==='time'?'+5s':k==='gold'?'×3':String(Math.max(0,Math.ceil(b.bomb))),r*.44);
+   circle(x,y2,r*(center?.78:.50),tint,palette[1],1.3);
+    const orbTimer=k==='bomb'||k==='drain';
+   g.save();g.translate(x-iconSize*.5,y2-iconSize*.5-(orbTimer||k==='gold'?r*.17:0));g.scale(iconSize/24,iconSize/24);
+   g.strokeStyle=palette[0];g.lineWidth=k==='gold'?1.7:2.25;g.lineCap='round';g.lineJoin='round';g.stroke(orbPaths[k]);g.restore();
+   if(orbTimer||k==='gold')label(x,y2+r*.24,k==='gold'?'×3':tenths(k==='bomb'?b.bomb:S.drain),r*(orbTimer?.38:.44),palette[0]);
   }
  }
  // 權能珠外圈最後繪製，避免被相鄰頭像蓋住。精簡模式保留靜態環。
  for(const {x,y,r} of charged){
   g.save();g.translate(x,y);
+  if(S.fx.seal){circle(0,0,r+2,null,'#ff929b',3.5);g.fillStyle='#24151be6';g.fillRect(-11,-9,22,18);label(0,1,'封',14,'#ffd2d5');g.restore();continue}
   const t=prefs.light?0:now,glow=1.5+Math.sin(t*5)*1.5;
   if(!prefs.light){g.shadowColor='#ff9300';g.shadowBlur=9}
   circle(0,0,r-1,null,'#fff5b5',3.2);
@@ -851,6 +1283,7 @@ function paint(){
  for(let e of S.fxdraw){
   let f=e.age/e.life;g.globalAlpha=Math.min(1,(1-f)*2);
   if(e.pts){g.beginPath();for(let p of e.pts)g.lineTo(p.x,p.y);g.strokeStyle=e.color;g.lineWidth=3;g.stroke()}
+  else if(e.visual)drawSkill(g,e,f);
   else if(e.r)circle(e.pos.x,e.pos.y,e.r*Math.sqrt(f),null,e.color,3*(1-f));
   else{let x=clamp(e.pos.x,70,330),y=clamp(e.pos.y-50*f,44,637);
    g.shadowColor='black';g.shadowBlur=5;g.shadowOffsetY=2;
@@ -879,22 +1312,23 @@ function tick(dt){
   if(S.left<=0){timeout();return}
  }
  S.acc=Math.min(S.acc+dt,delay*4);
+ if(S.wakeStack&&S.acc<delay)S.acc=delay;
  while(S.acc>=delay){
   S.acc-=delay;
   e.gravity.y=f.up?-.48:f.float?.15:1.38;e.gravity.x=f.wind?Math.cos(S.elapsed*9)*3:f.side&&!f.up?1.2:0;
   for(let b of S.balls){
    let {x,y}=b.position;
-   if(f.wind||f.up||f.side||f.pull)Sleeping.set(b,false);
+   if((f.wind||f.up||f.side||f.pull||f.float)&&b.isSleeping)Sleeping.set(b,false);
    if(f.pull)Body.applyForce(b,b.position,{x:(200-x)*.000013*b.mass,y:(400-y)*.000013*b.mass});
    if(x<-1||x>401||y>H+3||y<-376){Body.setPosition(b,{x:clamp(x,b.r,W-b.r),y:-120});motion(b,0,2)}
    if(f.up&&y<175&&b.velocity.y<0)motion(b,b.velocity.x,3);
    if(b.speed>19)motion(b,b.velocity.x*19/b.speed,b.velocity.y*19/b.speed)
   }
-  Engine.update(e,1000/60)
+  wakeStack();Engine.update(e,1000/60)
  }
  S.fxdraw=S.fxdraw.filter(o=>(o.age+=dt)<o.life);
  S.particles=S.particles.filter(o=>{o.x+=dt*o.vx;o.y+=dt*o.vy;o.vy+=dt*300;return(o.age+=dt)<o.life});
- if(S.ui<=0){S.ui=.1;refresh()}
+ if(S.ui<=0){S.ui=S.ui>-.1?S.ui+.1:.1;refresh()}
 }
 let last=performance.now();
 function animate(now){
