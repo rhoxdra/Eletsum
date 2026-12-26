@@ -402,6 +402,8 @@ body[data-art-view] #view>*:not(#artViewer){visibility:hidden}
 #artViewer .art-tools{position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 #artViewer .btn{background:#201917eb;border:1px solid var(--fine);min-height:38px;padding:5px 10px;font-size:13px}
 #artViewer .art-caption{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:#fff4de;background:#19100dde;padding:4px 10px;border-radius:10px;font-size:13px}
+
+.save-warning{color:#ffd19a;border-inline-start:2px solid #cf955f;padding-inline-start:.65em;margin-block:.4em;line-height:1.45}
 </style></head>
 <body><div id="art"></div><div id="shade"></div>
 <main id="view"></main><dialog id="modal"></dialog><audio id="audio" preload="none"></audio>
@@ -424,6 +426,10 @@ function shuffled(a){let z=[...a];for(let i=z.length-1;i>0;i--){let j=Math.floor
 const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const saveID='INFINITY_ELEMENTS_CHAIN_BURST_SAVE',huntID='INFINITY_ELEMENTS_HUNT_SAVE',localKey='cb3.settings';
+// Keep unlocked rewards viewable in this session even if the browser rejects a write.
+const progressWriteIssues=new Set();
+function saveProgress(k,v){const ok=put(k,v);if(ok)progressWriteIssues.delete(k);else progressWriteIssues.add(k);return ok}
+function progressNotice(){return progressWriteIssues.size?'<p class="small save-warning" role="status">本次進度已解鎖，但瀏覽器無法儲存；重開網頁後可能不保留。</p>':''}
 const saves=get(saveID,{}),wins=get(huntID,[]),prefs={track:0,sfx:true,light:matchMedia('(prefers-reduced-motion:reduce)').matches,recent:[],...get(localKey,{})}, memories=get('cb3.memories',{});
 const changes=JSON.parse(document.getElementById('release-dialogue').textContent);
 let mode='res',lead=CAST.find(c=>c.id===(new URLSearchParams(location.search).get('leader')||prefs.lead))||all.arc,route=lead.routes[0],foe=all[prefs.foe]||FOES[0],category='全部',galleryTab=0,run=null,S=null,popupBack=null;
@@ -516,7 +522,7 @@ function home(){
  '<section class="cover"><h1 class="word"><b>CHAIN</b><i>BURST</i></h1><div class="homeRule">'+emblem+'</div>'+
  '<div class="mainmenu">'+btn(ico('bolt')+'開始共鳴'+ico('right'),'choose(false)','primary')+
  '<div class="altmenu"><button onclick="choose(true)">'+ico('fight')+'討伐戰</button><button onclick="gallery(0)">'+ico('book')+'回憶畫廊</button></div></div></section>'+
- '<div class="homeFoot"><button class="row" onclick="switchStyle()"><span class="styleSample"></span>切換介面　<b id="styleLabel"></b></button><span class="subtle">ENDLESS ELEMENT　／　1.5</span></div>');
+ '<div class="homeFoot"><button class="row" onclick="switchStyle()"><span class="styleSample"></span>切換介面　<b id="styleLabel"></b></button><span class="subtle">ENDLESS ELEMENT　／　1.5.1</span></div>');
  applyStyle();refreshAudio()
 }
 const variant=(c)=>c.routes.length>1, complete=c=>c.routes.filter(r=>record(c,r)?.cleared).length;
@@ -558,7 +564,7 @@ function gallery(idx=galleryTab){
  if(idx===1)for(let m of FOES){let ok=wins.includes(m.id);if(ok)num++;list.push({c:m,done:ok,label:m.tags.type[0],tag:'✓'})}
  if(idx===2)for(let k in memories){let a=memories[k];if(all[a.who])list.push({c:all[a.who],done:true,label:a.title,tag:'✦',key:k})}
  list.sort((a,b)=>Number(!!b.done)-Number(!!a.done));
- screen('gallery','<div class="frame">'+header('回憶畫廊','home()','GALLERY')+'<div class="filters row">'+['共鳴結局','巨獸檔案','同行片刻'].map((x,i)=>'<button onclick="gallery('+i+')" class="'+(i===idx?'on':'')+'">'+x+(i===idx?'　'+(i===2?list.length:num+' / '+list.length):'')+'</button>').join('')+'</div><div class="book"><div class="books">'+list.map((a,i)=>'<button data-story="'+i+'" class="btn">'+pic(a.c)+'<div class="grow">'+a.c.name+'<br><small>'+a.label+'</small></div><strong>'+(a.done?a.tag:'前往')+'</strong></button>').join('')+'</div>'+(list.length?'':'<p>完成專屬挑戰、與熟悉的對手交手，或遇見特定夥伴，解鎖同行片刻。</p>')+'</div></div>');
+ screen('gallery','<div class="frame">'+header('回憶畫廊','home()','GALLERY')+'<div class="filters row">'+['共鳴結局','巨獸檔案','同行片刻'].map((x,i)=>'<button onclick="gallery('+i+')" class="'+(i===idx?'on':'')+'">'+x+(i===idx?'　'+(i===2?list.length:num+' / '+list.length):'')+'</button>').join('')+'</div><div class="book">'+progressNotice()+'<div class="books">'+list.map((a,i)=>'<button data-story="'+i+'" class="btn">'+pic(a.c)+'<div class="grow">'+a.c.name+'<br><small>'+a.label+'</small></div><strong>'+(a.done?a.tag:'前往')+'</strong></button>').join('')+'</div>'+(list.length?'':'<p>完成專屬挑戰、與熟悉的對手交手，或遇見特定夥伴，解鎖同行片刻。</p>')+'</div></div>');
  document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{
   let a=list[+b.dataset.story];if(idx===2)return remember(a.key);
   if(!a.done){if(idx===1){foe=a.c;choose(true)}else{lead=a.c;mode='res';route=a.r;openPicker()}return}
@@ -1022,7 +1028,8 @@ function useOrb(i){
  if(b)cast(b);else flash(c.name+' · '+skillName(c),(i&&c.type==='negative'?'自動妨礙':'蓄力中')+'　還差 '+(S.stats[c.id].max-S.stats[c.id].count)+' 顆')
 }
 function flash(title,sub){S.flashTime=1.45;S.flashTitle=title;S.flashSub=sub}
-function speak(tag){if(!S.said.has(tag)){S.said.add(tag);if(S.elapsed-(S.spokenAt??-5)<4)return;S.spokenAt=S.elapsed;$('talk').innerHTML='「'+t(lead.id+'.'+tag)+'」'}}
+// A muted reaction can still play on a later eligible trigger; never queue it.
+function speak(tag){if(S.said.has(tag)||S.elapsed-(S.spokenAt??-5)<4)return;S.said.add(tag);S.spokenAt=S.elapsed;$('talk').innerHTML='「'+t(lead.id+'.'+tag)+'」'}
 function textAt(id,x){let el=$(id);if(el.textContent!==x)el.textContent=x}
 function refresh(){
  let v=progValue(),f=S.fx;
@@ -1118,7 +1125,7 @@ function timeout(){
 }
 function addMemory(k,title,keys=[k]){
  if(run.extras.includes(k))return;
- memories[k]={who:lead.id,title,keys};run.extras.push(k);put('cb3.memories',memories)
+ memories[k]={who:lead.id,title,keys};run.extras.push(k);saveProgress('cb3.memories',memories)
 }
 function fragment(k){
  let m=memories[k];return '<div class="mini">'+html(m.title)+'</div>'+m.keys.map(v=>'<p>'+(m.keys.length>1?'<strong>'+html(LINES[v][0])+'</strong>　':'')+t(v)+'</p>').join('')
@@ -1155,7 +1162,7 @@ function stageIntermission(pair){
  const next=S.hunt?'下一關 · '+goal(S.stage+1):'下一關　'+goal(S.stage+1);
  pop(title,'<div class="row">'+pic(lead)+'<p>'+lead.name+'「'+t(k)+'」</p></div><p class="small">'+summary(S.stage-1)+'</p>'+
   (pair>=0?'<details><summary>同行片刻</summary>'+fragment('pair'+pair)+'</details>':'')+
-  '<p><strong>'+html(next)+'</strong></p>'+stageButton('繼續下一關'+ico('right'),'advanceStage()','primary')+
+  progressNotice()+'<p><strong>'+html(next)+'</strong></p>'+stageButton('繼續下一關'+ico('right'),'advanceStage()','primary')+
   stageButton('回標題','confirmBetween()'));
 }
 
@@ -1169,7 +1176,7 @@ function settle(){
  if(S.stage<S.max){stageIntermission(pair);return}
  let left=run.done.reduce((z,a)=>z+a.remaining,0),rank=left>=(S.hunt?240:390)?'S':left>=(S.hunt?140:240)?'A':'B';run.rank=rank;trackGame('Game_End','win_'+rank,S.hunt?left:run.done.reduce((total,v)=>total+v.points,0));
  if(S.hunt){
-  if(!wins.includes(foe.id))wins.push(foe.id);put(huntID,wins);
+  if(!wins.includes(foe.id))wins.push(foe.id);saveProgress(huntID,wins);
   if(lead.id===foe.partner)addMemory(foe.id+'.end',foe.story)
  }else{
   const k=key(lead,route);
@@ -1179,7 +1186,7 @@ function settle(){
   if(!run.special&&lead.id==='zarion'&&run.tried)addMemory('zarion.retry','留到最後');
   let obj=record(lead,route);
   if(!obj){obj={};if(lead.hasV){let set=saves[lead.id]??={};(set.variants??=[]).push(obj);obj.id=route.id}else saves[lead.id]=obj}
-  obj.cleared=true;if(!obj.bestRank||'SAB'.indexOf(rank)<'SAB'.indexOf(obj.bestRank))obj.bestRank=rank;put(saveID,saves)
+  obj.cleared=true;if(!obj.bestRank||'SAB'.indexOf(rank)<'SAB'.indexOf(obj.bestRank))obj.bestRank=rank;saveProgress(saveID,saves)
  }
  story(S.hunt?foe:lead,S.hunt?null:route,true)
 }
@@ -1198,7 +1205,7 @@ function story(c,r,live){
  if(live&&h&&lead.id!==foe.partner)content+='<p><strong>'+lead.name+'</strong>「'+t(lead.id+'.chain')+'」</p>';
  content+='<p>'+t(main)+'</p>';
  if(live)content+=run.extras.filter(k=>!k.startsWith('pair')||S.team.includes(all[PAIRS[+k.slice(4)].find(id=>id!==lead.id)])).map(fragment).join('')+'<details><summary>本輪紀錄　·　'+run.done.reduce((n,a)=>n+a.time,0).toFixed(1)+' 秒</summary>'+run.done.map((_,i)=>'<div class="small">'+summary(i)+'</div>').join('')+'</details>';
- content+='<div class="sceneButtons">'+(live?btn('再玩一次','begin()','primary')+(h?btn('新討伐','openPicker(true)'):btn('換隊長','openPicker(false)')):'')+btn('回憶畫廊','gallery('+(h?1:0)+')')+btn('回標題','home()')+'</div>'+(live?'<div class="after"><a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;shop&quot;)" href="https://myship.7-11.com.tw/general/detail/GM2608074156966">官方周邊 ↗</a>　<a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;quiz&quot;)" href="https://rhoxdra.github.io/endless-element-quiz/">心理測驗 ↗</a></div>':'');
+ content+=progressNotice()+'<div class="sceneButtons">'+(live?btn('再玩一次','begin()','primary')+(h?btn('新討伐','openPicker(true)'):btn('換隊長','openPicker(false)')):'')+btn('回憶畫廊','gallery('+(h?1:0)+')')+btn('回標題','home()')+'</div>'+(live?'<div class="after"><a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;shop&quot;)" href="https://myship.7-11.com.tw/general/detail/GM2608074156966">官方周邊 ↗</a>　<a target="_blank" rel="noopener" onclick="trackEndingLink(&quot;quiz&quot;)" href="https://rhoxdra.github.io/endless-element-quiz/">心理測驗 ↗</a></div>':'');
  screen('scene','<div class="between">'+icon('返回','back',live?'home()':'gallery()')+icon('欣賞全圖','full','openArtViewer()')+'</div><section id="story" class="panel galleryScene">'+content+'</section>')
 }
 const cache={}, orbPaths=Object.fromEntries(Object.entries(ORBS).map(([k,a])=>[k,new Path2D(a[2])]));
